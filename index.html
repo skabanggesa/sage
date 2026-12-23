@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAGE INSIGHT V6 · SK Abang Gesa</title>
+<style>
+:root{--navy:#101c3a;--navy2:#263e6a;--gold:#d9ad54;--ink:#17233d;--muted:#68758d;--bg:#f3f6fb;--line:#e5eaf2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}.shell{display:flex;min-height:100vh}.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:linear-gradient(180deg,#101c3a,#0c1630);color:#fff;padding:24px 17px}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 25px;border-bottom:1px solid #ffffff25}.logo{width:43px;height:43px;border-radius:11px;overflow:hidden;flex:none;background:#102448;display:grid;place-items:center;box-shadow:0 2px 8px #0003}.logo img{width:100%;height:100%;display:block;object-fit:cover}.brand b{letter-spacing:1.5px}.brand small{display:block;color:#aebbd4;font-size:10px;letter-spacing:1.3px;margin-top:4px}.navlabel{font-size:10px;color:#8393b2;letter-spacing:1.6px;margin:25px 10px 9px}.nav a{display:flex;gap:12px;text-decoration:none;color:#c3cde0;padding:11px 12px;border-radius:10px;font-size:13px;margin:3px 0}.nav a.active,.nav a:hover{background:#ffffff14;color:#fff}.nav a.active{border-left:3px solid var(--gold);padding-left:9px}.ico{width:18px;text-align:center}.sidefoot{margin:35px 8px;padding-top:18px;border-top:1px solid #ffffff25;color:#91a0bc;font-size:11px;line-height:1.7}.main{margin-left:250px;width:calc(100% - 250px);padding:27px 32px 45px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;gap:12px}.crumb{font-size:12px;color:var(--muted)}.topright{display:flex;align-items:center;gap:10px}.status{font-size:10px;background:#e7f5ef;color:#21765e;padding:8px 11px;border-radius:30px;font-weight:800}.year{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px;font-weight:700;color:var(--ink)}.hero{background:linear-gradient(115deg,#142448,#263e6a 70%,#405783);border-radius:18px;color:white;padding:29px 30px;position:relative;overflow:hidden}.hero:after{content:'S';position:absolute;right:5%;top:-65px;font-size:260px;font-weight:900;color:#ffffff09}.eyebrow{font-size:10px;letter-spacing:2px;color:#f0d18a;font-weight:800}.hero h1{font-size:28px;margin:10px 0 7px}.hero p{margin:0;color:#d2dced;font-size:13px;line-height:1.6;max-width:660px}.herofoot{display:flex;gap:18px;flex-wrap:wrap;margin-top:21px;color:#c1cde1;font-size:11px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:27px 0 13px;gap:10px}.sectionhead h2{font-size:17px;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:5px 0 0}.pill{font-size:10px;font-weight:800;padding:6px 9px;border-radius:20px;background:#e9effa;color:#4166a1}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:0 4px 13px #1c31500a}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.metric-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#edf2fb}.metric strong{display:block;font-size:28px;margin:12px 0 3px;letter-spacing:-1px}.metric small{font-size:10px;color:var(--muted)}.split{display:grid;grid-template-columns:1.25fr .75fr;gap:13px;margin-top:14px}.panel h3{margin:0;font-size:14px}.sub{font-size:10px;color:var(--muted);margin-top:5px}.barlist{margin-top:17px;display:grid;gap:11px}.barrow{display:grid;grid-template-columns:112px 1fr 25px;gap:9px;align-items:center;font-size:11px}.bartrack{height:9px;background:#edf1f7;border-radius:20px;overflow:hidden}.bar{height:100%;border-radius:20px;background:linear-gradient(90deg,#527fc8,#86a8dc)}.barrow b{text-align:right}.gender{display:flex;align-items:center;gap:19px;margin-top:20px}.donut{width:110px;height:110px;border-radius:50%;background:conic-gradient(#4778c7 0 44.8%,#d7a94d 44.8% 100%);position:relative;flex:none}.donut:after{content:'261';position:absolute;inset:15px;background:white;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:800}.legend{display:grid;gap:12px;font-size:11px}.legend span{display:flex;align-items:center;gap:8px;color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.houses,.units{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.house{padding:13px 10px;border-radius:11px;background:#f6f8fc;text-align:center}.house i{width:25px;height:25px;border-radius:8px;display:block;margin:0 auto 8px}.house b{font-size:11px}.house small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.unit{border:1px solid var(--line);border-radius:11px;padding:13px}.unit strong{font-size:21px;display:block}.unit span{font-size:10px;color:var(--muted);line-height:1.4}.sourcegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.source{background:white;border:1px dashed #cbd5e4;border-radius:14px;padding:17px;min-height:145px}.sourcehead{display:flex;justify-content:space-between;align-items:center;gap:7px}.sourcehead b{font-size:12px}.pending{font-size:9px;background:#fff4df;color:#9a6b1d;padding:5px 8px;border-radius:20px;font-weight:800;white-space:nowrap}.source p{font-size:11px;color:var(--muted);line-height:1.55;margin:12px 0}.slot{height:8px;background:#f0f3f8;border-radius:10px;margin:7px 0}.slot.short{width:63%}.sourcefoot{font-size:9px;color:#8b96a9;margin-top:13px}.footer{border-top:1px solid var(--line);margin-top:27px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;color:#8490a4;font-size:10px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.sourcegrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.sidebar{width:62px;padding:17px 8px}.brand{padding:0 1px 18px}.brand>div:last-child,.navlabel,.nav a span:last-child,.sidefoot{display:none}.nav a{justify-content:center;padding:12px 4px}.nav a.active{padding-left:2px}.ico{font-size:17px}.main{margin-left:62px;width:calc(100% - 62px);padding:18px 13px 30px}.hero{padding:22px}.hero h1{font-size:23px}.split{grid-template-columns:1fr}.sourcegrid{grid-template-columns:1fr}.topbar{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}}@media(max-width:430px){.grid{gap:8px}.metric{padding:12px}.metric strong{font-size:24px}.metric-top{font-size:10px}.barrow{grid-template-columns:86px 1fr 22px}.house{padding:10px 4px}.unit{padding:10px 6px}}
+
+/* SAGE INSIGHT automatic splash screen */
+#sageSplash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+ background:#07152d url('a_polished_cinematic_high_contrast_branded_splas.png') center/cover no-repeat;
+ opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease;overflow:hidden}
+#sageSplash:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06132a22,#06132a44 65%,#06132a88)}
+#sageSplash:after{content:"";position:absolute;inset:-20%;pointer-events:none;
+ background:linear-gradient(110deg,transparent 38%,#ffffff0b 48%,#ffffff20 50%,#ffffff0b 52%,transparent 62%);
+ transform:translateX(-65%);animation:splashShimmer 3.2s ease-in-out infinite}
+#sageSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{position:relative;z-index:1;text-align:center;color:#fff;padding:25px;
+ animation:splashRise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.splash-caption{font-size:11px;letter-spacing:4px;color:#f3d68e;
+ text-shadow:0 2px 12px #000;margin-top:min(42vh,360px)}
+.splash-loading{width:150px;height:3px;background:#ffffff35;border-radius:10px;margin:24px auto 0;overflow:hidden}
+.splash-loading:after{content:"";display:block;height:100%;width:35%;border-radius:10px;
+ background:linear-gradient(90deg,#d6a64c,#fff0b5);animation:loadingSweep 2.7s ease-in-out forwards}
+.splash-note{font-size:10px;color:#d7e3f4;margin-top:12px;letter-spacing:.5px}
+@keyframes splashRise{from{opacity:0;transform:translateY(15px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splashShimmer{0%{transform:translateX(-65%)}100%{transform:translateX(65%)}}
+@keyframes loadingSweep{0%{width:0}100%{width:100%}}
+@media(max-width:600px){#sageSplash{background-position:center center}.splash-caption{font-size:9px;letter-spacing:2px}}
+
+
+/* Audited attendance source cards */
+.audit-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.audit-tags span{font-size:9px;font-weight:700;color:#365f9b;background:#eaf1fc;padding:6px 8px;border-radius:20px}
+.panitia-card{border-style:solid;border-color:#d6e1f2;background:linear-gradient(145deg,#f7faff,#fff)}
+.panitia-card .sourcehead b{color:#18345e}
+.panitia-card .sourcefoot{line-height:1.5}
+
+
+.page-view{display:none;animation:pageIn .32s ease both}
+.page-view.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.map-panel{padding:12px;overflow:hidden}
+.map-frame{height:430px;border-radius:11px;overflow:hidden;background:#e7edf5}
+.map-frame iframe{width:100%;height:100%;border:0;display:block}
+.map-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 5px 3px}
+.map-meta strong{display:block;font-size:13px}.map-meta span{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.map-meta a{font-size:11px;color:#4166a1;text-decoration:none;font-weight:700}
+.dashboard-note{display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,#edf3ff,#fff8e9);border:1px solid #e1e8f4;border-radius:13px;padding:16px;margin-top:15px}
+.note-icon{width:34px;height:34px;border-radius:10px;background:#fff0c9;color:#9c702b;display:grid;place-items:center}
+.dashboard-note b{font-size:12px}.dashboard-note p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.nav a{cursor:pointer}
+@media(max-width:650px){.map-frame{height:340px}.map-meta{align-items:flex-start;flex-direction:column}}
+
+
+/* SAGE INSIGHT V6 domain pages */
+.domain-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 18px}
+.domain-intro p{font-size:11px;color:var(--muted);line-height:1.6;margin:6px 0 0;max-width:760px}
+.subnav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.subnav button{border:1px solid var(--line);background:#fff;color:#52627d;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}
+.subnav button.active,.subnav button:hover{background:#172b50;color:#fff;border-color:#172b50}
+.insight-section{display:none;animation:pageIn .25s ease both}
+.insight-section.active{display:block}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}
+.info-card h3{font-size:13px;margin:0 0 7px}.info-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+.info-list{display:grid;gap:8px;margin-top:12px}.info-list div{font-size:11px;padding:9px 10px;background:#f6f8fc;border-radius:8px;color:#52627d}
+.status-audited{font-size:9px;background:#e7f5ef;color:#21765e;padding:5px 8px;border-radius:20px;font-weight:800;white-space:nowrap}
+.status-mock{font-size:9px;background:#fff4df;color:#9a6b1d;padding:5px 8px;border-radius:20px;font-weight:800;white-space:nowrap}
+.placeholder-note{border:1px dashed #cbd5e4;border-radius:12px;padding:16px;color:var(--muted);font-size:11px;line-height:1.6;background:#fbfcfe}
+@media(max-width:720px){.domain-intro{flex-direction:column}.subnav{gap:5px}.subnav button{padding:8px 9px}}
+
+
+/* V6: splash artwork as a subtle, persistent background on every content page */
+.main{position:relative;isolation:isolate;background:transparent;min-height:100vh}
+.main:before{content:"";position:fixed;z-index:-2;top:0;left:250px;right:0;bottom:0;background:url('a_polished_cinematic_high_contrast_branded_splas.png') center center/cover no-repeat;opacity:.45;pointer-events:none}
+.main:after{content:"";position:fixed;z-index:-1;top:0;left:250px;right:0;bottom:0;background:linear-gradient(135deg,rgba(245,248,253,.74),rgba(238,243,251,.70));pointer-events:none}
+.sage2-link{background:rgba(217,173,84,.12);border:1px solid rgba(217,173,84,.28);color:#f2d28c!important;font-weight:800}
+.sage2-link:hover{background:rgba(217,173,84,.22)!important;color:#fff!important}
+.external-mark{margin-left:auto;font-size:11px;opacity:.8}
+@media(max-width:720px){.main:before,.main:after{left:62px}}
+
+</style></head><body>
+
+<div id="sageSplash" aria-label="SAGE INSIGHT sedang dimulakan">
+ <div class="splash-inner">
+  <div class="splash-caption">SK ABANG GESA · BELAWAI, SARAWAK</div>
+  <div class="splash-loading"></div>
+  <div class="splash-note">Memuatkan School Intelligence Portal...</div>
+ </div>
+</div>
+</div>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="logo"><img src="assets/logo-sage-insight.webp" alt="Logo SAGE INSIGHT"></div><div><b>SAGE INSIGHT</b><small>SCHOOL INTELLIGENCE</small></div></div>
+ <div class="navlabel">MENU UTAMA</div>
+ <nav class="nav">
+  <a class="active" href="#profil" data-page="profil"><span class="ico">⌂</span><span>Profil Sekolah</span></a>
+  <a href="#enrolmen" data-page="enrolmen"><span class="ico">▦</span><span>Enrolmen Murid</span></a>
+  <a href="#akademik" data-page="akademik"><span class="ico">▤</span><span>Akademik</span></a>
+  <a href="#kehadiran" data-page="kehadiran"><span class="ico">◷</span><span>Kehadiran</span></a>
+  <a href="#kokurikulum" data-page="kokurikulum"><span class="ico">⚑</span><span>Kokurikulum</span></a>
+ </nav>
+ <div class="navlabel">PENGURUSAN SUMBER</div>
+ <nav class="nav"><a href="#sumber" data-page="sumber"><span class="ico">▣</span><span>Integrasi Sumber Data</span></a></nav>
+ <div class="navlabel">AKSES SISTEM</div>
+ <nav class="nav"><a class="sage2-link" href="https://skabanggesa.github.io/sagev2" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span><span>SAGE 2.0</span><span class="external-mark">↗</span></a></nav>
+ <div class="sidefoot">SK ABANG GESA<br>Belawai, Sarawak<br><br>School intelligence portal<br>Data agregat sahaja</div>
+</aside>
+<main class="main" id="utama"><div class="topbar"><div class="crumb">SAGE INSIGHT / <b>Profil Sekolah</b></div><div class="topright"><span class="status">● DATA AUDIT portal-8368</span><select class="year"><option>2027</option><option>2028 · Persediaan</option></select></div></div>
+
+<section class="page-view" id="page-enrolmen" data-view="enrolmen">
+<div class="sectionhead" id="enrolmen"><div><h2>Ringkasan Enrolmen 2027</h2><p>Data agregat daripada <b>enrolment_analytics</b> · Status: published</p></div><span class="pill">PORTAL-8368</span></div><section class="grid"><div class="metric"><div class="metric-top">Jumlah murid <span class="metric-icon">♙</span></div><strong>261</strong><small>Rekod enrolmen aktif</small></div><div class="metric"><div class="metric-top">Murid lelaki <span class="metric-icon">♂</span></div><strong>117</strong><small>44.8% daripada jumlah murid</small></div><div class="metric"><div class="metric-top">Murid perempuan <span class="metric-icon">♀</span></div><strong>144</strong><small>55.2% daripada jumlah murid</small></div><div class="metric"><div class="metric-top">Kelas berdaftar <span class="metric-icon">▤</span></div><strong>13</strong><small>Kelas yang mempunyai rekod enrolmen</small></div></section>
+<section class="split"><div class="panel"><h3>Taburan Murid Mengikut Kelas</h3><div class="sub">Bilangan murid berdasarkan rekod enrolmen 2027</div><div class="barlist">
+<div class="barrow"><span>1 Cemerlang</span><div class="bartrack"><div class="bar" style="width:81.5%"></div></div><b>22</b></div><div class="barrow"><span>1 Gemilang</span><div class="bartrack"><div class="bar" style="width:51.9%"></div></div><b>14</b></div><div class="barrow"><span>2 Cemerlang</span><div class="bartrack"><div class="bar" style="width:100%"></div></div><b>27</b></div><div class="barrow"><span>2 Gemilang</span><div class="bartrack"><div class="bar" style="width:88.9%"></div></div><b>24</b></div><div class="barrow"><span>3 Cemerlang</span><div class="bartrack"><div class="bar" style="width:92.6%"></div></div><b>25</b></div><div class="barrow"><span>3 Gemilang</span><div class="bartrack"><div class="bar" style="width:81.5%"></div></div><b>22</b></div><div class="barrow"><span>4 Cemerlang</span><div class="bartrack"><div class="bar" style="width:66.7%"></div></div><b>18</b></div><div class="barrow"><span>4 Gemilang</span><div class="bartrack"><div class="bar" style="width:66.7%"></div></div><b>18</b></div><div class="barrow"><span>5 Cemerlang</span><div class="bartrack"><div class="bar" style="width:63%"></div></div><b>17</b></div><div class="barrow"><span>5 Gemilang</span><div class="bartrack"><div class="bar" style="width:63%"></div></div><b>17</b></div><div class="barrow"><span>6 Cemerlang</span><div class="bartrack"><div class="bar" style="width:59.3%"></div></div><b>16</b></div><div class="barrow"><span>6 Gemilang</span><div class="bartrack"><div class="bar" style="width:59.3%"></div></div><b>16</b></div><div class="barrow"><span>PPKI</span><div class="bartrack"><div class="bar" style="width:92.6%"></div></div><b>25</b></div></div></div>
+<div class="panel"><h3>Komposisi Jantina</h3><div class="sub">Keseluruhan enrolmen 2027</div><div class="gender"><div class="donut"></div><div class="legend"><span><i class="dot" style="background:#4778c7"></i> Lelaki <b>117</b></span><span><i class="dot" style="background:#d7a94d"></i> Perempuan <b>144</b></span><small style="color:#8490a4">Jumlah: 261 murid</small></div></div><div style="margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.6">Nota: Dua kelas prasekolah dikenal pasti dalam koleksi <b>classes</b>, tetapi data enrolmen prasekolah belum tersedia dalam analitik ini.</div></div></section>
+
+</section>
+<section class="page-view active" id="page-profil" data-view="profil">
+<style>
+/* Profil Sekolah – V6 */
+.profile-wrap{display:grid;gap:18px}
+.school-identity{background:linear-gradient(120deg,#101c3a 0%,#263e6a 68%,#344e78 100%);color:#fff;border-radius:18px;padding:24px;display:flex;align-items:center;gap:22px;position:relative;overflow:hidden;min-height:190px}
+.school-identity:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.10);border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)}
+.school-crest{width:116px;height:142px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;flex:none;z-index:1}
+.school-identity-copy{z-index:1;max-width:680px}
+.school-identity-copy .eyebrow{color:#f0d18a;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.school-identity-copy h1{font-size:clamp(23px,3vw,34px);margin:8px 0 5px;line-height:1.15}
+.school-identity-copy p{color:#e0e7f2;font-size:13px;line-height:1.7;margin:8px 0 14px}
+.school-motto{display:inline-flex;background:rgba(217,173,84,.16);border:1px solid rgba(240,209,138,.35);color:#f7d991;padding:7px 12px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.4px}
+.profile-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:8px 0 12px}
+.profile-section-title h2{font-size:17px;margin:0 0 4px}
+.profile-section-title p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+.profile-tag{font-size:9px;font-weight:800;letter-spacing:.7px;color:#52617a;background:#e9eef7;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.school-gallery{position:relative;border-radius:17px;overflow:hidden;background:#111c33;min-height:260px;box-shadow:0 8px 24px rgba(22,39,72,.10)}
+.school-gallery img{display:block;width:100%;height:clamp(250px,37vw,430px);object-fit:cover;opacity:1;transition:opacity .35s ease}
+.gallery-shade{position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(5,13,29,.78));pointer-events:none}
+.gallery-caption{position:absolute;left:22px;bottom:20px;color:#fff;z-index:2}
+.gallery-caption b{display:block;font-size:16px;margin-bottom:4px}
+.gallery-caption span{font-size:11px;color:#e4eaf4}
+.gallery-controls{position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;z-index:3}
+.gallery-arrow{width:34px;height:34px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(12,24,48,.5);color:white;font-size:18px;cursor:pointer}
+.gallery-dots{display:flex;gap:5px;align-items:center;margin-right:5px}
+.gallery-dot{width:7px;height:7px;border:0;border-radius:50%;background:rgba(255,255,255,.55);padding:0;cursor:pointer}
+.gallery-dot.active{width:19px;border-radius:8px;background:#f0cf83}
+.profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.profile-stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 3px 12px rgba(25,45,78,.035)}
+.profile-stat .stat-label{font-size:10px;color:var(--muted);margin-bottom:8px}
+.profile-stat strong{font-size:27px;letter-spacing:-.8px}
+.profile-stat small{display:block;color:var(--muted);font-size:9px;margin-top:5px;line-height:1.5}
+.history-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}
+.history-intro{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 20px;max-width:850px}
+.history-list{position:relative;display:grid;gap:0}
+.history-item{display:grid;grid-template-columns:94px 22px 1fr;gap:12px;min-height:76px}
+.history-year{font-size:11px;font-weight:800;color:#9a702d;padding-top:3px;text-align:right}
+.history-track{position:relative;display:flex;justify-content:center}
+.history-track:before{content:"";position:absolute;top:8px;bottom:-8px;width:2px;background:#e6eaf1}
+.history-item:last-child .history-track:before{display:none}
+.history-track:after{content:"";position:relative;z-index:1;width:10px;height:10px;border-radius:50%;background:#d9ad54;border:3px solid #fff;box-shadow:0 0 0 1px #d9ad54}
+.history-copy{padding:0 0 20px}
+.history-copy b{font-size:12px;display:block;margin-bottom:5px}
+.history-copy p{font-size:11px;color:var(--muted);line-height:1.65;margin:0}
+.founder-box{margin-top:12px;padding:14px;border-radius:11px;background:#f6f8fc;border:1px solid #e9edf4}
+.founder-box b{font-size:11px}
+.founder-box p{font-size:11px;line-height:1.7;color:var(--muted);margin:6px 0 0}
+.profile-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.profile-value{border-radius:14px;padding:19px;background:#fff;border:1px solid var(--line);min-height:160px}
+.profile-value .value-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#edf2fb;color:#344e78;font-size:18px;margin-bottom:12px}
+.profile-value h3{font-size:13px;margin:0 0 8px}
+.profile-value p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+.profile-location{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.profile-location .map-frame{height:220px}
+.location-copy{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.location-copy h3{font-size:14px;margin:0 0 8px}
+.location-copy p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px}
+.location-copy a{font-size:11px;color:#315b98;font-weight:700;text-decoration:none}
+@media(max-width:850px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-values{grid-template-columns:1fr}.profile-location{grid-template-columns:1fr}}
+@media(max-width:560px){.school-identity{align-items:flex-start;padding:18px;gap:14px}.school-crest{width:82px;height:112px}.school-identity-copy h1{font-size:21px}.gallery-caption{left:14px;bottom:64px}.gallery-controls{right:12px;bottom:13px}.history-item{grid-template-columns:72px 18px 1fr;gap:8px}.history-panel{padding:15px}}
+</style>
+<div class="profile-wrap">
+ <section class="school-identity">
+  <img class="school-crest" src="assets/logo-sk-abang-gesa.webp" alt="Lencana rasmi Sekolah Kebangsaan Abang Gesa">
+  <div class="school-identity-copy">
+   <div class="eyebrow">Profil Digital Sekolah</div>
+   <h1>SEKOLAH KEBANGSAAN ABANG GESA</h1>
+   <div style="font-size:12px;color:#e0e7f2">Belawai, Sarawak</div>
+   <p>Mengenali identiti, sejarah dan perkembangan sebuah komuniti pendidikan yang dibina atas kesedaran terhadap kepentingan ilmu.</p>
+   <span class="school-motto">BERILMU · TERUS MAJU</span>
+  </div>
+ </section>
+
+ <section>
+  <div class="profile-section-title"><div><h2>Wajah SK Abang Gesa</h2><p>Rakaman udara persekitaran dan bangunan sekolah.</p></div><span class="profile-tag">GALERI SEKOLAH</span></div>
+  <div class="school-gallery" id="schoolGallery">
+   <img id="schoolGalleryImage" src="assets/sekolah-aerial-01.webp" alt="Pandangan udara bangunan SK Abang Gesa">
+   <div class="gallery-shade"></div>
+   <div class="gallery-caption"><b id="schoolGalleryTitle">Bangunan sekolah</b><span id="schoolGalleryDesc">Pandangan udara SK Abang Gesa, Belawai.</span></div>
+   <div class="gallery-controls">
+    <div class="gallery-dots" id="schoolGalleryDots" aria-label="Pilih gambar galeri"></div>
+    <button class="gallery-arrow" id="schoolGalleryPrev" type="button" aria-label="Gambar sebelumnya">‹</button>
+    <button class="gallery-arrow" id="schoolGalleryNext" type="button" aria-label="Gambar seterusnya">›</button>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="profile-section-title"><div><h2>SK Abang Gesa dalam Angka</h2><p>Maklumat sekolah dan statistik struktur yang telah diberikan.</p></div><span class="profile-tag">PROFIL SEKOLAH</span></div>
+  <div class="profile-stats">
+   <div class="profile-stat"><div class="stat-label">Jumlah murid</div><strong>301</strong><small>Data KPM · 5 Oktober 2026</small></div>
+   <div class="profile-stat"><div class="stat-label">Jumlah guru</div><strong>31</strong><small>Data KPM · 5 Oktober 2026</small></div>
+   <div class="profile-stat"><div class="stat-label">Jumlah kelas dalam daftar</div><strong>15</strong><small>Termasuk 2 kelas prasekolah · portal-8368</small></div>
+   <div class="profile-stat"><div class="stat-label">Rumah sukan</div><strong>3</strong><small>Biru, Kuning dan Merah</small></div>
+   <div class="profile-stat"><div class="stat-label">Unit kokurikulum</div><strong>22</strong><small>Jumlah unit dalam daftar · portal-8368</small></div>
+   <div class="profile-stat"><div class="stat-label">Unit kokurikulum aktif</div><strong>16</strong><small>4 beruniform · 7 kelab · 5 sukan</small></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="profile-section-title"><div><h2>Jejak Sejarah Sekolah</h2><p>Sejarah penubuhan dan perkembangan SK Abang Gesa berdasarkan maklumat yang dibekalkan.</p></div><span class="profile-tag">SEJARAH</span></div>
+  <div class="history-panel">
+   <p class="history-intro">Nama SK Abang Gesa diambil sempena tokoh tempatan, Encik Abang Gesa bin Telajui. Penubuhannya bermula daripada kesedaran penduduk kampung tentang kepentingan pendidikan, dengan galakan ketua kampung ketika itu.</p>
+   <div class="history-list">
+    <div class="history-item"><div class="history-year">Permulaan</div><div class="history-track"></div><div class="history-copy"><b>Inisiatif penduduk kampung</b><p>Penubuhan sekolah digerakkan oleh kesedaran masyarakat setempat dan galakan Encik Haji Abang bin Hasyim.</p></div></div>
+    <div class="history-item"><div class="history-year">Tahun pertama</div><div class="history-track"></div><div class="history-copy"><b>15 murid dan guru pertama</b><p>Buku daftar merekodkan 15 orang murid berketurunan Melanau Islam. Cikgu Ledek bin Haji Taha, yang berasal dari Kuching dan menetap di Bintangor, direkodkan sebagai guru pertama.</p></div></div>
+    <div class="history-item"><div class="history-year">Pembiayaan awal</div><div class="history-track"></div><div class="history-copy"><b>Kerjasama masyarakat dan bantuan</b><p>Pembiayaan pada awalnya ditanggung penduduk kampung. Kemudian kerajaan Charles Vyner Brooke menyalurkan RM10.00 sebulan dan murid menyumbang RM0.30 seorang.</p></div></div>
+    <div class="history-item"><div class="history-year">1939–1945</div><div class="history-track"></div><div class="history-copy"><b>Zaman pemerintahan Jepun</b><p>Sekolah berada dalam tempoh pemerintahan Jepun.</p></div></div>
+    <div class="history-item"><div class="history-year">1945–1963</div><div class="history-track"></div><div class="history-copy"><b>Pentadbiran British</b><p>Selepas 1945, kawasan ini beralih kepada British Military Administration dan seterusnya British Colony bagi tempoh 1946 hingga 1963.</p></div></div>
+    <div class="history-item"><div class="history-year">Hari ini</div><div class="history-track"></div><div class="history-copy"><b>SK Abang Gesa masa kini</b><p>Menurut maklumat KPM bertarikh 5 Oktober 2026 yang dibekalkan, sekolah mempunyai 301 murid dan 31 guru.</p></div></div>
+   </div>
+   <div class="founder-box"><b>Nama-nama yang direkodkan melapor awal</b><p>Encik Bujang bin Glen · Encik Jais bin Boh · Encik Lieu bin Buan · Encik Setia bin Mamat · Encik Suhaili bin Daggok · Encik Man bin Lai.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="profile-section-title"><div><h2>Hala Tuju Sekolah</h2><p>Visi, misi dan falsafah SK Abang Gesa.</p></div><span class="profile-tag">IDENTITI SEKOLAH</span></div>
+  <div class="profile-values">
+   <div class="profile-value"><div class="value-icon">◎</div><h3>Visi</h3><p>Menjadi sekolah cemerlang menjelang tahun 2050.</p></div>
+   <div class="profile-value"><div class="value-icon">⌖</div><h3>Misi</h3><p>Mengangkat mutu sekolah secara menyeluruh melalui pendidikan bermutu berlandaskan dasar pendidikan negara.</p></div>
+   <div class="profile-value"><div class="value-icon">✦</div><h3>Falsafah</h3><p>Pengurusan serta pembelajaran yang tersusun membantu mengasah bakat murid demi aspirasi negara.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="profile-section-title"><div><h2>Lokasi Sekolah</h2><p>SK Abang Gesa, Belawai, Sarawak.</p></div><span class="profile-tag">LOKASI</span></div>
+  <div class="profile-location">
+   <div class="panel map-panel"><div class="map-frame"><iframe title="Peta lokasi SK Abang Gesa, Belawai" loading="lazy" src="https://maps.google.com/maps?q=SK+Abang+Gesa+Belawai+Sarawak&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
+   <div class="location-copy"><h3>Sekolah Kebangsaan Abang Gesa</h3><p>Belawai, Sarawak, Malaysia.</p><p>Halaman ini menghimpunkan identiti, sejarah dan maklumat ringkas sekolah dalam satu paparan digital.</p><a href="https://www.google.com/maps/search/?api=1&query=SK+Abang+Gesa+Belawai+Sarawak" target="_blank" rel="noopener">Buka lokasi dalam Google Maps ↗</a></div>
+  </div>
+ </section>
+</div>
+</section>
+
+<section class="page-view" id="page-akademik" data-view="akademik">
+<div class="sectionhead"><div><h2>Akademik</h2><p>Pusat analitik pengajaran, pentaksiran dan pencapaian murid.</p></div><span class="pill">eRPH + MyEASy</span></div>
+<div class="subnav" data-tabs="akademik"><button class="active" data-tab="akademik-overview">Gambaran Keseluruhan</button><button data-tab="erph">eRPH Insight</button><button data-tab="myeasy">MyEASy Insight</button></div>
+<div class="insight-section active" id="akademik-overview"><div class="grid"><div class="metric"><div class="metric-top">Sumber akademik <span class="metric-icon">▤</span></div><strong>2</strong><small>eRPH dan MyEASy</small></div><div class="metric"><div class="metric-top">Jenis pentaksiran <span class="metric-icon">✓</span></div><strong>4</strong><small>UPSA · UASA · Matrik T4 · UPDLP</small></div><div class="metric"><div class="metric-top">Rekod eRPH <span class="metric-icon">▣</span></div><strong>—</strong><small>Menunggu sambungan sumber</small></div><div class="metric"><div class="metric-top">Rekod penilaian <span class="metric-icon">▤</span></div><strong>—</strong><small>Menunggu sambungan sumber</small></div></div><div class="split"><div class="info-card"><h3>eRPH Insight</h3><p>Analisis penghantaran RPH dan liputan pengajaran. Satu penghantaran guru dikira sebagai satu rekod induk walaupun mengandungi beberapa RPH.</p><div class="info-list"><div>Jumlah penghantaran mengikut guru</div><div>Liputan minggu dan tahun</div><div>Status penghantaran</div></div></div><div class="info-card"><h3>MyEASy Insight</h3><p>Analisis PBD dan penilaian berdasarkan data sedia ada dalam helaian sumber.</p><div class="info-list"><div>Taburan TP1 hingga TP6</div><div>Pencapaian mengikut kelas dan mata pelajaran</div><div>UPSA, UASA, Matrik T4 dan UPDLP</div></div></div></div></div>
+<div class="insight-section" id="erph"><div class="domain-intro"><div><h3>eRPH Insight</h3><p>Sumber analitik pengajaran. Data sebenar belum disambungkan dalam prototaip ini.</p></div><span class="status-audited">STRUKTUR PERNIAGAAN DIKENAL PASTI</span></div><div class="grid"><div class="metric"><div class="metric-top">Jumlah penghantaran <span class="metric-icon">▣</span></div><strong>—</strong><small>Rekod induk penghantaran</small></div><div class="metric"><div class="metric-top">Guru menghantar <span class="metric-icon">♙</span></div><strong>—</strong><small>Guru unik</small></div><div class="metric"><div class="metric-top">Liputan RPH <span class="metric-icon">▤</span></div><strong>—</strong><small>Bilangan RPH dalam penghantaran</small></div><div class="metric"><div class="metric-top">Tahun data <span class="metric-icon">◷</span></div><strong>—</strong><small>Mengikut tahun operasi</small></div></div><div class="placeholder-note" style="margin-top:14px">Nota audit: satu penghantaran guru = satu rekod induk. Beberapa RPH yang terkandung dalam penghantaran tersebut tidak boleh dikira sebagai beberapa rekod penghantaran.</div></div>
+<div class="insight-section" id="myeasy"><div class="domain-intro"><div><h3>MyEASy Insight</h3><p>Sumber Google Sheets: helaian <b>pbd</b> dan <b>penilaian</b>.</p></div><span class="status-audited">AUDIT STRUKTUR AWAL SELESAI</span></div><div class="grid"><div class="metric"><div class="metric-top">Jenis pentaksiran <span class="metric-icon">▤</span></div><strong>4</strong><small>UPSA · UASA · Matrik T4 · UPDLP</small></div><div class="metric"><div class="metric-top">Sumber PBD <span class="metric-icon">✓</span></div><strong>pbd</strong><small>TP1 hingga TP6</small></div><div class="metric"><div class="metric-top">Sumber penilaian <span class="metric-icon">▣</span></div><strong>penilaian</strong><small>Markah, peratus dan status</small></div><div class="metric"><div class="metric-top">Status lulus/gagal <span class="metric-icon">✓</span></div><strong>Asal</strong><small>Gunakan nilai sedia ada</small></div></div><div class="split"><div class="info-card"><h3>PBD</h3><p>Tahap penguasaan murid mengikut mata pelajaran, kelas, jenis ujian dan tahun.</p></div><div class="info-card"><h3>Penilaian</h3><p>Baca jumlah markah, peratus dan status daripada helaian. Tiada pengiraan semula status LULUS/GAGAL atau peratus sumber.</p></div></div></div>
+</section>
+<section class="page-view" id="page-kehadiran" data-view="kehadiran">
+<div class="sectionhead"><div><h2>Kehadiran</h2><p>Pusat analitik kehadiran murid dan guru dengan dataset serta kaedah pengiraan berasingan.</p></div><span class="pill">SAGESSA + eHADIR</span></div>
+<div class="subnav" data-tabs="kehadiran"><button class="active" data-tab="kehadiran-overview">Gambaran Keseluruhan</button><button data-tab="murid-att">Kehadiran Murid</button><button data-tab="guru-att">Kehadiran Guru</button></div>
+<div class="insight-section active" id="kehadiran-overview"><div class="grid"><div class="metric"><div class="metric-top">Domain kehadiran <span class="metric-icon">◷</span></div><strong>2</strong><small>Murid dan guru</small></div><div class="metric"><div class="metric-top">Sumber murid <span class="metric-icon">♙</span></div><strong>attendance</strong><small>Firestore · panitia-5be3a</small></div><div class="metric"><div class="metric-top">Sumber guru <span class="metric-icon">♙</span></div><strong>teacher_attendance</strong><small>Firestore · panitia-5be3a</small></div><div class="metric"><div class="metric-top">Data analitik 2027 <span class="metric-icon">◷</span></div><strong>—</strong><small>Perlu rekod tahun berkenaan</small></div></div><div class="split"><div class="info-card"><h3>Kehadiran Murid · SAGESSA</h3><p>Analisis menggunakan koleksi <b>attendance</b>. Tarikh dan tahun perlu ditentukan mengikut medan sumber yang telah diaudit.</p></div><div class="info-card"><h3>Kehadiran Guru · eHadir</h3><p>Analisis menggunakan koleksi <b>teacher_attendance</b>. Status kehadiran guru dikekalkan mengikut nilai asal.</p></div></div></div>
+<div class="insight-section" id="murid-att"><div class="domain-intro"><div><h3>Kehadiran Murid</h3><p>SAGESSA · Firestore <b>panitia-5be3a / attendance</b>.</p></div><span class="status-audited">STRUKTUR DIAUDIT</span></div><div class="placeholder-note">Rekod yang diaudit sebelum ini termasuk data 2026. Statistik 2027 hanya akan dipaparkan selepas rekod 2027 tersedia. Koleksi lain di luar skop audit tidak digunakan.</div></div>
+<div class="insight-section" id="guru-att"><div class="domain-intro"><div><h3>Kehadiran Guru</h3><p>eHadir · Firestore <b>panitia-5be3a / teacher_attendance</b>.</p></div><span class="status-audited">STRUKTUR DIAUDIT</span></div><div class="placeholder-note">Analitik akan menggunakan rekod teacher_attendance sahaja bagi skop yang telah ditetapkan. Data kehadiran murid tidak dicampurkan dengan data guru.</div></div>
+</section>
+<section class="page-view" id="page-kokurikulum" data-view="kokurikulum">
+<div class="sectionhead"><div><h2>Kokurikulum</h2><p>Pusat analitik kokurikulum bersepadu: Master Data SAGE 2.0 dan rekod operasi KMS.</p></div><span class="pill">PORTAL-8368 + KMS</span></div>
+<div class="subnav" data-tabs="kokurikulum"><button class="active" data-tab="ko-overview">Gambaran Keseluruhan</button><button data-tab="ko-unit">Pengurusan Unit</button><button data-tab="ko-plan">Perancangan Aktiviti</button><button data-tab="ko-report">Pelaporan Aktiviti</button><button data-tab="ko-att">Kehadiran Kokurikulum</button><button data-tab="ko-merit">Merit Kokurikulum</button></div>
+<div class="insight-section active" id="ko-overview"><div class="grid"><div class="metric"><div class="metric-top">Rumah sukan <span class="metric-icon">⚑</span></div><strong>3</strong><small>Biru · Kuning · Merah</small></div><div class="metric"><div class="metric-top">Unit aktif <span class="metric-icon">✦</span></div><strong>16</strong><small>4 beruniform · 7 kelab · 5 sukan</small></div><div class="metric"><div class="metric-top">Aktiviti dirancang <span class="metric-icon">▤</span></div><strong>—</strong><small>KMS annual_plans · belum disambung</small></div><div class="metric"><div class="metric-top">Laporan aktiviti <span class="metric-icon">▣</span></div><strong>—</strong><small>KMS reports · belum disambung</small></div></div><div class="split"><div class="panel"><h3>Rumah Sukan</h3><div class="sub">Master Data daripada portal-8368</div><div class="houses"><div class="house"><i style="background:#3c79d8"></i><b>Biru</b><small>Aktif</small></div><div class="house"><i style="background:#e6bf43"></i><b>Kuning</b><small>Aktif</small></div><div class="house"><i style="background:#d64b53"></i><b>Merah</b><small>Aktif</small></div></div></div><div class="info-card"><h3>Gabungan sumber</h3><p>Keahlian dan identiti murid daripada Firestore portal-8368. Perancangan, laporan, kehadiran aktiviti dan merit daripada helaian KMS.</p></div></div></div>
+<div class="insight-section" id="ko-unit"><div class="domain-intro"><div><h3>Pengurusan Unit</h3><p>Master Data SAGE 2.0 · Paparan read-only.</p></div><span class="status-audited">AUDIT MASTER DATA SELESAI</span></div><div class="grid"><div class="metric"><div class="metric-top">Unit beruniform <span class="metric-icon">⚑</span></div><strong>4</strong><small>Aktif 2027</small></div><div class="metric"><div class="metric-top">Kelab & persatuan <span class="metric-icon">✦</span></div><strong>7</strong><small>Aktif 2027</small></div><div class="metric"><div class="metric-top">Sukan & permainan <span class="metric-icon">⚽</span></div><strong>5</strong><small>Aktif 2027</small></div><div class="metric"><div class="metric-top">Unit tidak aktif <span class="metric-icon">—</span></div><strong>6</strong><small>Status penawaran 2027</small></div></div><div class="placeholder-note" style="margin-top:14px">Senarai keahlian murid, guru penasihat dan penugasan unit dirujuk daripada Master Data SAGE 2.0. Tidak disalin ke Google Sheets KMS.</div></div>
+<div class="insight-section" id="ko-plan"><div class="domain-intro"><div><h3>Perancangan Aktiviti</h3><p>Sumber KMS: <b>annual_plans</b>.</p></div><span class="status-audited">STRUKTUR DIKENAL PASTI</span></div><div class="placeholder-note">Analisis dirancang: jumlah aktiviti, taburan mengikut unit dan bulan, serta status pelaksanaan. Nilai sebenar hanya dipaparkan selepas capaian Google Sheets disediakan.</div></div>
+<div class="insight-section" id="ko-report"><div class="domain-intro"><div><h3>Pelaporan Aktiviti</h3><p>Sumber KMS: <b>reports</b>, termasuk medan <b>plan_id</b>.</p></div><span class="status-audited">STRUKTUR DIKENAL PASTI</span></div><div class="placeholder-note">Laporan akan dipadankan dengan perancangan menggunakan reports.plan_id → annual_plans.doc_id. Bukti gambar dan senarai murid dipaparkan sebagai butiran laporan. Elakkan mengira names dan rekod kehadiran sebagai dua kumpulan penyertaan berasingan.</div></div>
+<div class="insight-section" id="ko-att"><div class="domain-intro"><div><h3>Kehadiran Kokurikulum</h3><p>Sumber KMS: <b>KMS_ReportAttendance</b>.</p></div><span class="status-mock">SAMPEL MOCK SAHAJA</span></div><div class="placeholder-note">Data contoh yang diberikan ialah mock dan tidak boleh digunakan untuk menghasilkan statistik kehadiran sebenar. Apabila data sebenar tersedia, rekod dipadankan melalui report_id dan plan_id. Identiti murid dipadankan melalui id_murid.</div></div>
+<div class="insight-section" id="ko-merit"><div class="domain-intro"><div><h3>Merit Kokurikulum</h3><p>Sumber KMS: <b>KMS_MeritBase</b> dan <b>KMS_MeritLevelConfig</b>.</p></div><span class="status-audited">STRUKTUR DIKENAL PASTI</span></div><div class="split"><div class="info-card"><h3>Rekod merit</h3><p>KMS_MeritBase menyimpan mata merit murid, tahun, sumber dan unit. Nilai points dibaca seperti sedia ada; SAGE INSIGHT tidak mengira semula merit.</p></div><div class="info-card"><h3>Konfigurasi peringkat</h3><p>KMS_MeritLevelConfig menyimpan mata bagi Sekolah, Daerah, Bahagian, Negeri, Kebangsaan dan Antarabangsa. Status konfigurasi global atau tahunan perlu disahkan.</p></div></div></div>
+</section>
+<section class="page-view" id="page-sumber" data-view="sumber">
+<div class="sectionhead"><div><h2>Integrasi Sumber Data</h2><p>Registry audit dan status kesediaan sumber untuk dibaca oleh SAGE INSIGHT.</p></div><span class="pill">READ-ONLY ARCHITECTURE</span></div><section class="sourcegrid">
+<div class="source panitia-card"><div class="sourcehead"><b>SAGESSA · Kehadiran Murid</b><span class="status-audited">DIAUDIT</span></div><p>Koleksi <b>attendance</b> dalam projek Firestore panitia-5be3a. Skop audit terhad kepada koleksi yang dipersetujui.</p><div class="audit-tags"><span>✓ Struktur diaudit</span><span>Data 2027 perlu disahkan</span></div><div class="sourcefoot">Firestore: panitia-5be3a / attendance</div></div>
+<div class="source panitia-card"><div class="sourcehead"><b>eHadir · Kehadiran Guru</b><span class="status-audited">DIAUDIT</span></div><p>Koleksi <b>teacher_attendance</b>. Rekod status kehadiran guru kekal berasingan daripada kehadiran murid.</p><div class="audit-tags"><span>✓ Struktur diaudit</span><span>Data 2027 perlu disahkan</span></div><div class="sourcefoot">Firestore: panitia-5be3a / teacher_attendance</div></div>
+<div class="source"><div class="sourcehead"><b>eRPH</b><span class="status-audited">AUDIT DATA AWAL</span></div><p>Data penghantaran RPH. Satu penghantaran guru ialah satu rekod induk walaupun mengandungi beberapa RPH.</p><div class="sourcefoot">Sumber: Sistem eRPH · Kaedah capaian belum ditetapkan</div></div>
+<div class="source"><div class="sourcehead"><b>MyEASy</b><span class="status-audited">AUDIT STRUKTUR AWAL</span></div><p>Helaian <b>pbd</b> dan <b>penilaian</b>. Status, peratus dan markah dibaca daripada nilai sumber.</p><div class="sourcefoot">Sumber: Google Sheets / MyEASy</div></div>
+<div class="source"><div class="sourcehead"><b>KMS</b><span class="status-audited">AUDIT STRUKTUR AWAL</span></div><p><b>annual_plans</b>, <b>reports</b>, <b>KMS_ReportAttendance</b>, <b>KMS_MeritBase</b> dan <b>KMS_MeritLevelConfig</b>.</p><div class="sourcefoot">Sumber: Google Sheets / KMS · Kehadiran contoh ialah mock</div></div>
+<div class="source"><div class="sourcehead"><b>SAGE 2.0 · Master Data</b><span class="status-audited">DIAUDIT</span></div><p>Identiti murid, kelas, unit, keahlian mengikut tahun dan maklumat berkaitan yang telah diaudit dalam portal-8368.</p><div class="sourcefoot">Firestore: portal-8368</div></div>
+</section><div class="placeholder-note" style="margin-top:15px">Status “diaudit” bermaksud struktur atau sampel telah diperiksa; ia tidak bermaksud sumber sudah disambungkan secara langsung. Kaedah capaian, kebenaran baca dan pengesahan data sebenar masih perlu dilaksanakan sebelum angka analitik dipaparkan.</div>
+</section>
+<div class="footer"><span>© 2027 SK Abang Gesa · SAGE INSIGHT</span><span>Data agregat sahaja · Paparan konsep / mock page</span></div></main></div>
+<script>
+(function(){
+ document.body.style.overflow='hidden';
+ const splash=document.getElementById('sageSplash');
+ window.addEventListener('load',function(){
+   window.setTimeout(function(){
+     splash.classList.add('hide');
+     document.body.style.overflow='auto';
+     window.setTimeout(function(){ if(splash.parentNode) splash.remove(); },950);
+   },4000);
+ });
+})();
+</script>
+
+
+<script>
+(function(){
+ const links=[...document.querySelectorAll('.nav a[data-page]')];
+ const views=[...document.querySelectorAll('.page-view[data-view]')];
+ const crumb=document.querySelector('.crumb');
+ const names={enrolmen:'Enrolmen Murid',profil:'Profil Sekolah',akademik:'Akademik',kehadiran:'Kehadiran',kokurikulum:'Kokurikulum',sumber:'Integrasi Sumber Data'};
+ function showPage(name){
+   views.forEach(v=>v.classList.toggle('active',v.dataset.view===name));
+   links.forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+   if(crumb) crumb.innerHTML='SAGE INSIGHT / <b>'+ (names[name]||'Profil Sekolah') +'</b>';
+   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ links.forEach(a=>a.addEventListener('click',function(e){e.preventDefault();showPage(this.dataset.page||'profil')}));
+ document.querySelectorAll('.subnav').forEach(nav=>{
+   const buttons=[...nav.querySelectorAll('button[data-tab]')];
+   buttons.forEach(btn=>btn.addEventListener('click',()=>{
+     buttons.forEach(b=>b.classList.toggle('active',b===btn));
+     const page=nav.dataset.tabs;
+     const parent=document.querySelector('[data-view="'+page+'"]');
+     if(parent) parent.querySelectorAll('.insight-section').forEach(sec=>sec.classList.toggle('active',sec.id===btn.dataset.tab));
+   }));
+ });
+ showPage('profil');
+})();
+</script>
+
+
+<script>
+(function(){
+ const slides=[
+  {src:'assets/sekolah-aerial-01.webp',title:'Pandangan udara sekolah',desc:'Pemandangan udara kawasan dan blok bangunan SK Abang Gesa.'},
+  {src:'assets/sekolah-aerial-02.webp',title:'Padang sekolah',desc:'Padang SK Abang Gesa sebagai ruang aktiviti sukan dan kokurikulum.'},
+  {src:'assets/sekolah-aerial-03.webp',title:'Taman SPBT Gesa Kesatria',desc:'Landskap dan sudut Taman SPBT di persekitaran sekolah.'},
+  {src:'assets/sekolah-aerial-04.webp',title:'Identiti SK Abang Gesa',desc:'Paparan bangunan dan identiti Sekolah Kebangsaan Abang Gesa, Belawai.'}
+ ];
+ const img=document.getElementById('schoolGalleryImage');
+ const title=document.getElementById('schoolGalleryTitle');
+ const desc=document.getElementById('schoolGalleryDesc');
+ const dots=document.getElementById('schoolGalleryDots');
+ const gallery=document.getElementById('schoolGallery');
+ const prev=document.getElementById('schoolGalleryPrev');
+ const next=document.getElementById('schoolGalleryNext');
+ if(!img||!dots||!gallery) return;
+ let current=0,timer=null;
+ slides.forEach((slide,i)=>{
+  const dot=document.createElement('button');
+  dot.type='button';dot.className='gallery-dot'+(i===0?' active':'');
+  dot.setAttribute('aria-label','Papar gambar '+(i+1));
+  dot.addEventListener('click',()=>show(i));
+  dots.appendChild(dot);
+ });
+ function show(index){
+  current=(index+slides.length)%slides.length;
+  img.style.opacity='.25';
+  window.setTimeout(()=>{
+   const slide=slides[current];img.src=slide.src;img.alt=slide.title+' – SK Abang Gesa';
+   title.textContent=slide.title;desc.textContent=slide.desc;img.style.opacity='1';
+   [...dots.children].forEach((dot,i)=>dot.classList.toggle('active',i===current));
+  },140);
+ }
+ function start(){stop();timer=window.setInterval(()=>show(current+1),6000)}
+ function stop(){if(timer){window.clearInterval(timer);timer=null}}
+ if(prev)prev.addEventListener('click',()=>{show(current-1);start()});
+ if(next)next.addEventListener('click',()=>{show(current+1);start()});
+ gallery.addEventListener('mouseenter',stop);
+ gallery.addEventListener('mouseleave',start);
+ gallery.addEventListener('focusin',stop);
+ gallery.addEventListener('focusout',start);
+ start();
+})();
+</script>
+
+</body></html>
