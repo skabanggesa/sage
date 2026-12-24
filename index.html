@@ -72,9 +72,207 @@
 .main:before{content:"";position:fixed;z-index:-2;top:0;left:250px;right:0;bottom:0;background:url('a_polished_cinematic_high_contrast_branded_splas.png') center center/cover no-repeat;opacity:.45;pointer-events:none}
 .main:after{content:"";position:fixed;z-index:-1;top:0;left:250px;right:0;bottom:0;background:linear-gradient(135deg,rgba(245,248,253,.74),rgba(238,243,251,.70));pointer-events:none}
 .sage2-link{background:rgba(217,173,84,.12);border:1px solid rgba(217,173,84,.28);color:#f2d28c!important;font-weight:800}
+.sage2-menu-logo{width:27px;height:27px;object-fit:contain;display:block;flex:none;border-radius:5px}
 .sage2-link:hover{background:rgba(217,173,84,.22)!important;color:#fff!important}
 .external-mark{margin-left:auto;font-size:11px;opacity:.8}
 @media(max-width:720px){.main:before,.main:after{left:62px}}
+
+
+/* SAGE INSIGHT attendance live integration */
+.att-live{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.att-live-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.att-live h3{font-size:13px;margin:0}.att-live p{font-size:11px;color:var(--muted);line-height:1.55}
+.att-live-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.att-live-stat{background:#f5f7fb;border-radius:10px;padding:12px}.att-live-stat small{display:block;color:var(--muted);font-size:10px}.att-live-stat b{display:block;font-size:21px;margin-top:5px}
+.att-live-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.att-btn{border:0;border-radius:9px;padding:10px 13px;background:#203d6d;color:white;font-weight:700;font-size:11px;cursor:pointer}.att-btn.secondary{background:#edf2fa;color:#29466f}.att-btn:disabled{opacity:.55;cursor:not-allowed}
+.att-note{font-size:10px;color:var(--muted);margin-top:10px}.att-msg{font-size:11px;margin-top:9px;padding:9px 11px;border-radius:8px;background:#f1f5fb;color:#40536f}.att-msg.error{background:#fff0ef;color:#a33b35}.att-msg.good{background:#eaf7f0;color:#267451}
+@media(max-width:850px){.att-live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.daily-analysis input,.daily-analysis select{font:inherit;color:var(--text);background:#fff}.daily-analysis table th{white-space:nowrap}.daily-analysis .att-live-grid{margin-top:12px}.daily-analysis h4,.daily-analysis h5{color:var(--navy)}@media(max-width:650px){.daily-analysis .daily-filters{grid-template-columns:1fr!important}.daily-analysis table{min-width:560px}}
+/* SAGE INSIGHT attendance analytics refinement */
+.att-chart-pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:14px;margin:14px 0}
+.att-chart-card{background:#fff;border:1px solid #e4eaf2;border-radius:14px;padding:16px;box-shadow:0 4px 16px rgba(24,42,76,.045);min-width:0}
+.att-chart-card h4{font-size:14px;margin:0 0 14px;color:#17233f}
+.att-chart-note{font-size:11px;color:#778196;margin-top:10px;line-height:1.5}
+.att-pie-layout{display:flex;align-items:center;justify-content:center;gap:18px;min-height:190px;flex-wrap:wrap}
+.att-pie{width:158px;height:158px;border-radius:50%;position:relative;flex:0 0 158px}
+.att-pie:after{content:"";position:absolute;inset:28%;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #edf0f5}
+.att-pie-legend{display:grid;gap:9px;min-width:125px;flex:1}
+.att-pie-legend-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:11px;color:#46516a}
+.att-pie-swatch{width:9px;height:9px;border-radius:3px}
+.att-pie-legend-row b{font-size:11px;color:#17233f}
+.att-bar-list{display:grid;gap:11px}
+.att-bar-row{display:grid;grid-template-columns:minmax(95px,1fr) minmax(100px,3fr) 58px;gap:10px;align-items:center;font-size:11px}
+.att-bar-label{font-weight:700;color:#46516a;overflow-wrap:anywhere}
+.att-bar-track{height:12px;border-radius:20px;background:#edf1f7;overflow:hidden}
+.att-bar-fill{height:100%;border-radius:20px;background:#263b68}
+.att-bar-value{text-align:right;font-weight:800;color:#17233f;font-variant-numeric:tabular-nums}
+.att-table-wrap{overflow:auto;border:1px solid #e4eaf2;border-radius:12px;background:#fff;margin-top:10px}
+.att-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:650px}
+.att-table thead th{background:#eef3fa;color:#34415e;font-size:11px;text-transform:uppercase;letter-spacing:.035em;padding:12px 13px;text-align:right;white-space:nowrap;border-bottom:1px solid #dfe6f0}
+.att-table thead th:first-child{text-align:left}
+.att-table tbody td,.att-table tfoot th{padding:11px 13px;border-bottom:1px solid #edf0f5;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.att-table tbody td:first-child,.att-table tfoot th:first-child{text-align:left}
+.att-table tbody tr:nth-child(even){background:#fafbfd}
+.att-table tbody tr:hover{background:#f3f6fb}
+.att-table tbody td:first-child{font-weight:700;color:#273653}
+.att-table tfoot th{background:#f0f4fa;color:#17233f;font-weight:800;border-bottom:0}
+.att-rate{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:5px 8px;border-radius:7px;background:#edf3ff;color:#243d70;font-weight:800}
+@media(max-width:760px){.att-chart-pair{grid-template-columns:1fr}.att-pie-layout{justify-content:flex-start}.att-chart-card{padding:13px}.att-bar-row{grid-template-columns:minmax(85px,1fr) minmax(70px,2fr) 52px}}
+
+
+/* eRPH Insight: Emerald / Teal / Purple / Amber */
+.erph-source-state{font-size:10px;font-weight:800;padding:7px 10px;border-radius:20px;background:#e8f6f3;color:#16796f}
+.erph-source-state.error{background:#fff0ef;color:#b34b45}
+.erph-reload{border:0;border-radius:9px;padding:9px 13px;background:#167f75;color:#fff;font-weight:800;font-size:11px;cursor:pointer}
+.erph-filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f0f8f6;border:1px solid #d9eee9;border-radius:12px;padding:12px 14px;margin:14px 0}
+.erph-filterbar label{font-size:10px;font-weight:900;letter-spacing:.06em;color:#286b65}
+.erph-filterbar select{border:1px solid #cfe5df;background:#fff;border-radius:8px;padding:8px 11px;font-weight:800;color:#245b56}
+.erph-filterbar span{font-size:11px;color:#6c8581}
+.erph-kpis .metric-icon{background:#e8f6f3;color:#167f75}
+.erph-section-title{display:flex;justify-content:space-between;align-items:end;margin:25px 0 10px}
+.erph-section-title h3{font-size:15px;margin:0;color:#214f4b}
+.erph-section-title p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.erph-chart-pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.9fr);gap:14px}
+.erph-chart-card{background:#fff;border:1px solid #dcece8;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(20,100,90,.045);min-width:0}
+.erph-chart-card h4{font-size:13px;margin:0 0 14px;color:#214f4b}
+.erph-bar-list{display:grid;gap:10px}
+.erph-bar-row{display:grid;grid-template-columns:minmax(76px,105px) minmax(70px,1fr) 55px;gap:9px;align-items:center;font-size:11px}
+.erph-bar-label{font-weight:700;color:#526b68;overflow-wrap:anywhere}
+.erph-bar-track{height:11px;background:#edf4f2;border-radius:20px;overflow:hidden}
+.erph-bar-fill{height:100%;border-radius:20px;background:#168c83}
+.erph-bar-value{text-align:right;font-weight:800;color:#244d49;font-variant-numeric:tabular-nums}
+.erph-pie-layout{display:flex;align-items:center;justify-content:center;gap:18px;min-height:190px;flex-wrap:wrap}
+.erph-pie{width:154px;height:154px;border-radius:50%;position:relative;flex:0 0 154px}
+.erph-pie:after{content:"";position:absolute;inset:29%;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #e8f0ee}
+.erph-legend{display:grid;gap:9px;min-width:120px;flex:1}
+.erph-legend-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:10px;color:#526b68}
+.erph-swatch{width:9px;height:9px;border-radius:3px}
+.erph-legend-row b{font-size:10px;color:#214f4b}
+.erph-chart-note{font-size:10px;color:#80918e;margin-top:10px;line-height:1.5}
+.erph-table-wrap{overflow:auto;border:1px solid #dcece8;border-radius:12px;background:#fff;margin-top:10px}
+.erph-table{width:100%;border-collapse:separate;border-spacing:0;min-width:440px;font-size:11px}
+.erph-table thead th{background:#eaf5f2;color:#315e59;text-transform:uppercase;letter-spacing:.035em;font-size:10px;padding:11px 13px;text-align:right;white-space:nowrap;border-bottom:1px solid #d7e9e4}
+.erph-table thead th:first-child{text-align:left}
+.erph-table tbody td,.erph-table tfoot th{padding:10px 13px;border-bottom:1px solid #edf3f1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.erph-table tbody td:first-child,.erph-table tfoot th:first-child{text-align:left;font-weight:700;color:#31534f}
+.erph-table tbody tr:nth-child(even){background:#fafdfc}
+.erph-table tfoot th{background:#f0f8f6;color:#214f4b;font-weight:900;border:0}
+.erph-rate{display:inline-block;padding:4px 8px;border-radius:7px;background:#e8f6f3;color:#16796f;font-weight:800}
+.erph-empty{grid-column:1/-1;padding:22px;text-align:center;color:#7c918d;background:#fff;border:1px dashed #cbded9;border-radius:12px;font-size:12px}
+.erph-footnote{font-size:10px;color:#82918f;margin-top:16px}
+@media(max-width:760px){.erph-chart-pair{grid-template-columns:1fr}.erph-chart-card{padding:13px}.erph-pie-layout{justify-content:flex-start}.erph-filterbar{align-items:flex-start}.erph-filterbar span{width:100%}}
+
+
+/* eRPH Insight refinement v2: one global year filter, bar charts only */
+.erph-filterbar,.erph-pie-layout,.erph-pie,.erph-legend,.erph-table-wrap{display:none!important}
+.erph-chart-pair{display:block;margin:12px 0}
+.erph-chart-card{background:rgba(255,255,255,.96);border:1px solid #dcece8;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(20,100,90,.045);min-width:0}
+.erph-chart-card h4{font-size:13px;margin:0 0 14px;color:#214f4b}
+.erph-bar-list{display:flex;align-items:stretch;gap:10px;overflow-x:auto;padding:8px 2px 12px;min-height:205px}
+.erph-bar-row{display:flex;flex:0 0 48px;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;font-size:10px;min-height:180px}
+.erph-bar-label{font-weight:800;color:#526b68;order:3;white-space:nowrap}
+.erph-bar-track{height:145px;width:24px;background:#edf4f2;border-radius:8px 8px 3px 3px;overflow:hidden;display:flex;align-items:flex-end;order:2}
+.erph-bar-fill{width:100%;height:0;border-radius:7px 7px 2px 2px;background:#168c83;transition:height .25s ease}
+.erph-bar-value{order:1;font-weight:800;color:#244d49;font-variant-numeric:tabular-nums;min-height:14px}
+.erph-chart-note{font-size:10px;color:#80918e;margin-top:8px;line-height:1.5}
+.erph-section-title{display:flex;justify-content:space-between;align-items:end;margin:24px 0 10px}
+.erph-section-title h3{font-size:15px;margin:0;color:#214f4b}
+.erph-section-title p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.erph-source-state{font-size:10px;font-weight:800;padding:7px 10px;border-radius:20px;background:#e8f6f3;color:#16796f}
+.erph-source-state.error{background:#fff0ef;color:#b34b45}
+.erph-reload{border:0;border-radius:9px;padding:9px 13px;background:#167f75;color:#fff;font-weight:800;font-size:11px;cursor:pointer}
+.erph-footnote{font-size:10px;color:#82918f;margin-top:16px}
+@media(max-width:760px){.erph-chart-card{padding:12px}.erph-bar-row{flex-basis:42px}.erph-bar-track{height:125px}}
+
+
+/* eRPH analytics dashboard v3 */
+.erph-source-state{font-size:10px;font-weight:800;padding:7px 10px;border-radius:20px;background:#e8f6f3;color:#16796f}
+.erph-source-state.error{background:#fff0ef;color:#b34b45}
+.erph-reload{border:0;border-radius:9px;padding:9px 13px;background:#167f75;color:#fff;font-weight:800;font-size:11px;cursor:pointer}
+.erph-top-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.8fr);gap:14px;margin:16px 0}
+.erph-panel{background:rgba(255,255,255,.97);border:1px solid #dcece8;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(20,100,90,.045);min-width:0}
+.erph-panel h4{font-size:13px;margin:0 0 12px;color:#214f4b}
+.erph-subtitle{font-size:10px;color:#80918e;margin:0 0 12px;line-height:1.5}
+.erph-pie-content{min-height:220px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.erph-year-pie{width:174px;height:174px;flex:0 0 174px;border-radius:50%;position:relative}
+.erph-year-pie:after{content:"";position:absolute;inset:28%;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #e8f0ee}
+.erph-pie-legend{display:grid;gap:10px;min-width:110px;flex:1}
+.erph-pie-legend-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:10px;color:#526b68}
+.erph-pie-swatch{width:9px;height:9px;border-radius:3px}
+.erph-pie-legend-row b{font-size:10px;color:#214f4b}
+.erph-line-content{width:100%;min-height:220px;overflow:hidden}
+.erph-line-content svg{width:100%;height:220px;display:block;overflow:visible}
+.erph-line-grid{stroke:#e8efed;stroke-width:1}
+.erph-line-path{fill:none;stroke:#8064b5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.erph-line-dot{fill:#8064b5;stroke:#fff;stroke-width:2}
+.erph-line-label{font-size:10px;fill:#657b77}
+.erph-line-value{font-size:9px;fill:#57477e;font-weight:700}
+.erph-week-panel{margin:0 0 12px}
+.erph-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.erph-total-chip{display:flex;align-items:baseline;gap:5px;padding:7px 10px;border-radius:9px;background:#e8f6f3;color:#16796f;white-space:nowrap}
+.erph-total-chip span{font-weight:900;font-size:16px}
+.erph-total-chip small{font-size:9px}
+.erph-week-content{width:100%;overflow-x:auto;padding:10px 2px 6px}
+.erph-week-bars{display:flex;align-items:flex-end;gap:8px;min-height:230px;width:max-content;min-width:100%;border-bottom:1px solid #dfeae7;padding:0 4px}
+.erph-week-col{display:flex;flex:0 0 34px;flex-direction:column;align-items:center;justify-content:flex-end;height:220px;gap:6px}
+.erph-week-value{font-size:9px;font-weight:800;color:#315e59;min-height:12px}
+.erph-week-track{height:180px;width:22px;background:#edf4f2;border-radius:7px 7px 2px 2px;display:flex;align-items:flex-end;overflow:hidden}
+.erph-week-fill{width:100%;background:#168c83;border-radius:6px 6px 2px 2px}
+.erph-week-label{font-size:9px;font-weight:800;color:#526b68;white-space:nowrap}
+.erph-footnote{font-size:10px;color:#82918f;margin-top:12px}
+.erph-empty{padding:18px;text-align:center;color:#7c918d;background:#fbfdfc;border:1px dashed #cbded9;border-radius:10px;font-size:11px}
+@media(max-width:760px){.erph-top-layout{grid-template-columns:1fr}.erph-panel{padding:13px}.erph-pie-content{min-height:180px}.erph-year-pie{width:145px;height:145px;flex-basis:145px}.erph-line-content,.erph-line-content svg{min-height:190px;height:190px}.erph-week-bars{min-height:200px}.erph-week-col{height:190px}.erph-week-track{height:150px}}
+
+
+/* MyEASy Insight - violet / coral / jade identity */
+.my-source-state{font-size:10px;font-weight:800;padding:7px 10px;border-radius:20px;background:#f1ebfa;color:#7251a3}
+.my-source-state.error{background:#fff0ef;color:#b34b45}
+.my-reload{border:0;border-radius:9px;padding:9px 13px;background:#7655a6;color:white;font-size:11px;font-weight:800;cursor:pointer}
+.my-filter-panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;background:#f7f3fb;border:1px solid #e9e0f2;border-radius:13px;margin:15px 0}
+.my-filter{display:grid;gap:6px}.my-filter label{font-size:9px;font-weight:900;letter-spacing:.06em;color:#70538f}
+.my-filter select{width:100%;border:1px solid #ded2eb;background:#fff;border-radius:8px;padding:9px;color:#49365f;font-weight:700;font-size:11px}
+.my-source-toggle{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.my-source-toggle button{border:1px solid #ded2eb;background:#fff;color:#71568e;border-radius:20px;padding:7px 15px;font-size:11px;font-weight:800;cursor:pointer}
+.my-source-toggle button.active{background:#7655a6;border-color:#7655a6;color:#fff}
+.my-source-toggle span{font-size:10px;color:#89909d;margin-left:5px}
+.my-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.my-kpi{background:#fff;border:1px solid #e8e1ef;border-radius:12px;padding:13px;box-shadow:0 3px 12px rgba(90,60,120,.04)}
+.my-kpi small{display:block;font-size:10px;color:#858091;margin-bottom:7px}.my-kpi strong{font-size:23px;color:#49365f;font-weight:900}
+.my-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0}
+.my-chart-card{background:#fff;border:1px solid #e8e1ef;border-radius:14px;padding:15px;box-shadow:0 4px 14px rgba(90,60,120,.045);min-width:0}
+.my-chart-card h4{font-size:13px;color:#49365f;margin:0 0 13px}
+.my-chart-body{min-height:205px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+.my-donut{width:160px;height:160px;border-radius:50%;position:relative;flex:0 0 160px}
+.my-donut:after{content:"";position:absolute;inset:29%;background:#fff;border-radius:50%}
+.my-legend{display:grid;gap:10px;min-width:120px;flex:1}
+.my-legend-row{display:grid;grid-template-columns:10px 1fr auto;gap:7px;align-items:center;font-size:10px;color:#686174}
+.my-swatch{width:9px;height:9px;border-radius:3px}.my-legend-row b{color:#49365f}
+.my-bars{width:100%;display:grid;gap:11px}
+.my-bar-row{display:grid;grid-template-columns:minmax(70px,1fr) minmax(80px,2.5fr) 64px;gap:9px;align-items:center;font-size:11px}
+.my-bar-label{font-weight:700;color:#635a70}.my-bar-track{height:12px;border-radius:20px;background:#f0edf4;overflow:hidden}
+.my-bar-fill{height:100%;border-radius:20px;background:#7655a6}.my-bar-value{text-align:right;font-weight:800;color:#49365f}
+.my-gpmp-card{margin-top:12px}.my-gpmp-body{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.my-gpmp-value{font-size:36px;font-weight:900;color:#7655a6}.my-gpmp-explain{font-size:11px;color:#777184;line-height:1.6}
+.my-empty{width:100%;padding:22px;text-align:center;color:#898493;border:1px dashed #ddd5e6;border-radius:10px;font-size:11px}
+.my-footnote{font-size:10px;color:#898493;margin-top:14px}
+@media(max-width:760px){.my-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.my-chart-grid{grid-template-columns:1fr}.my-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Monthly attendance audit reminder */
+.att-reminder-backdrop{position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;padding:18px}
+.att-reminder-backdrop.show{display:flex}
+.att-reminder-modal{width:min(520px,100%);background:#fff;border:1px solid #e4e9f1;border-radius:18px;box-shadow:0 24px 80px rgba(15,23,42,.25);padding:24px;color:#17233f}
+.att-reminder-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.att-reminder-icon{width:44px;height:44px;border-radius:13px;background:#fff4df;color:#a96508;display:grid;place-items:center;font-size:22px;flex:none}
+.att-reminder-modal h3{font-size:19px;margin:0 0 4px}
+.att-reminder-modal p{font-size:13px;line-height:1.65;color:#5c667a;margin:8px 0}
+.att-reminder-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.att-reminder-meta span{font-size:11px;font-weight:700;border-radius:20px;background:#f2f5fa;padding:6px 10px;color:#46516a}
+.att-reminder-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:18px}
+.att-reminder-actions button{border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
+.att-reminder-later{background:#f1f4f8;color:#475569}.att-reminder-go{background:#263b68;color:#fff}
+@media(max-width:520px){.att-reminder-modal{padding:19px}.att-reminder-actions{display:grid;grid-template-columns:1fr}.att-reminder-actions button{width:100%}}
 
 </style></head><body>
 
@@ -88,6 +286,7 @@
 </div>
 <div class="shell">
 <aside class="sidebar">
+ <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Kembangkan menu" title="Kembangkan menu"><span>☰</span></button>
  <div class="brand"><div class="logo"><img src="assets/logo-sage-insight.webp" alt="Logo SAGE INSIGHT"></div><div><b>SAGE INSIGHT</b><small>SCHOOL INTELLIGENCE</small></div></div>
  <div class="navlabel">MENU UTAMA</div>
  <nav class="nav">
@@ -100,10 +299,10 @@
  <div class="navlabel">PENGURUSAN SUMBER</div>
  <nav class="nav"><a href="#sumber" data-page="sumber"><span class="ico">▣</span><span>Integrasi Sumber Data</span></a></nav>
  <div class="navlabel">AKSES SISTEM</div>
- <nav class="nav"><a class="sage2-link" href="https://skabanggesa.github.io/sagev2" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span><span>SAGE 2.0</span><span class="external-mark">↗</span></a></nav>
+ <nav class="nav"><a class="sage2-link" href="https://skabanggesa.github.io/sagev2" target="_blank" rel="noopener noreferrer"><img class="sage2-menu-logo" src="assets/sage2-favicon.webp" alt="Logo SAGE 2.0"><span>SAGE 2.0</span><span class="external-mark">↗</span></a></nav>
  <div class="sidefoot">SK ABANG GESA<br>Belawai, Sarawak<br><br>School intelligence portal<br>Data agregat sahaja</div>
 </aside>
-<main class="main" id="utama"><div class="topbar"><div class="crumb">SAGE INSIGHT / <b>Profil Sekolah</b></div><div class="topright"><span class="status">● DATA AUDIT portal-8368</span><select class="year"><option>2027</option><option>2028 · Persediaan</option></select></div></div>
+<main class="main" id="utama"><div class="topbar"><div class="crumb">SAGE INSIGHT / <b>Profil Sekolah</b></div><div class="topright"><span class="status">● DATA AUDIT portal-8368</span><label class="year-label" style="font-size:11px;color:var(--muted);font-weight:700">TAHUN OPERASI</label><select class="year" id="globalYearSelect" aria-label="Tahun operasi SAGE INSIGHT"><option value="2026">2026</option><option value="2027" selected>2027</option></select></div></div>
 
 <section class="page-view" id="page-enrolmen" data-view="enrolmen">
 <div class="sectionhead" id="enrolmen"><div><h2>Ringkasan Enrolmen 2027</h2><p>Data agregat daripada <b>enrolment_analytics</b> · Status: published</p></div><span class="pill">PORTAL-8368</span></div><section class="grid"><div class="metric"><div class="metric-top">Jumlah murid <span class="metric-icon">♙</span></div><strong>261</strong><small>Rekod enrolmen aktif</small></div><div class="metric"><div class="metric-top">Murid lelaki <span class="metric-icon">♂</span></div><strong>117</strong><small>44.8% daripada jumlah murid</small></div><div class="metric"><div class="metric-top">Murid perempuan <span class="metric-icon">♀</span></div><strong>144</strong><small>55.2% daripada jumlah murid</small></div><div class="metric"><div class="metric-top">Kelas berdaftar <span class="metric-icon">▤</span></div><strong>13</strong><small>Kelas yang mempunyai rekod enrolmen</small></div></section>
@@ -118,7 +317,7 @@
 .profile-wrap{display:grid;gap:18px}
 .school-identity{background:linear-gradient(120deg,#101c3a 0%,#263e6a 68%,#344e78 100%);color:#fff;border-radius:18px;padding:24px;display:flex;align-items:center;gap:22px;position:relative;overflow:hidden;min-height:190px}
 .school-identity:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.10);border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)}
-.school-crest{width:116px;height:142px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;flex:none;z-index:1}
+.school-crest{width:132px;height:132px;object-fit:contain;background:transparent;border-radius:0;padding:0;flex:none;z-index:1}
 .school-identity-copy{z-index:1;max-width:680px}
 .school-identity-copy .eyebrow{color:#f0d18a;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
 .school-identity-copy h1{font-size:clamp(23px,3vw,34px);margin:8px 0 5px;line-height:1.15}
@@ -171,7 +370,7 @@
 .location-copy p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px}
 .location-copy a{font-size:11px;color:#315b98;font-weight:700;text-decoration:none}
 @media(max-width:850px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-values{grid-template-columns:1fr}.profile-location{grid-template-columns:1fr}}
-@media(max-width:560px){.school-identity{align-items:flex-start;padding:18px;gap:14px}.school-crest{width:82px;height:112px}.school-identity-copy h1{font-size:21px}.gallery-caption{left:14px;bottom:64px}.gallery-controls{right:12px;bottom:13px}.history-item{grid-template-columns:72px 18px 1fr;gap:8px}.history-panel{padding:15px}}
+@media(max-width:560px){.school-identity{align-items:flex-start;padding:18px;gap:14px}.school-crest{width:92px;height:92px}.school-identity-copy h1{font-size:21px}.gallery-caption{left:14px;bottom:64px}.gallery-controls{right:12px;bottom:13px}.history-item{grid-template-columns:72px 18px 1fr;gap:8px}.history-panel{padding:15px}}
 </style>
 <div class="profile-wrap">
  <section class="school-identity">
@@ -248,17 +447,83 @@
 
 <section class="page-view" id="page-akademik" data-view="akademik">
 <div class="sectionhead"><div><h2>Akademik</h2><p>Pusat analitik pengajaran, pentaksiran dan pencapaian murid.</p></div><span class="pill">eRPH + MyEASy</span></div>
-<div class="subnav" data-tabs="akademik"><button class="active" data-tab="akademik-overview">Gambaran Keseluruhan</button><button data-tab="erph">eRPH Insight</button><button data-tab="myeasy">MyEASy Insight</button></div>
-<div class="insight-section active" id="akademik-overview"><div class="grid"><div class="metric"><div class="metric-top">Sumber akademik <span class="metric-icon">▤</span></div><strong>2</strong><small>eRPH dan MyEASy</small></div><div class="metric"><div class="metric-top">Jenis pentaksiran <span class="metric-icon">✓</span></div><strong>4</strong><small>UPSA · UASA · Matrik T4 · UPDLP</small></div><div class="metric"><div class="metric-top">Rekod eRPH <span class="metric-icon">▣</span></div><strong>—</strong><small>Menunggu sambungan sumber</small></div><div class="metric"><div class="metric-top">Rekod penilaian <span class="metric-icon">▤</span></div><strong>—</strong><small>Menunggu sambungan sumber</small></div></div><div class="split"><div class="info-card"><h3>eRPH Insight</h3><p>Analisis penghantaran RPH dan liputan pengajaran. Satu penghantaran guru dikira sebagai satu rekod induk walaupun mengandungi beberapa RPH.</p><div class="info-list"><div>Jumlah penghantaran mengikut guru</div><div>Liputan minggu dan tahun</div><div>Status penghantaran</div></div></div><div class="info-card"><h3>MyEASy Insight</h3><p>Analisis PBD dan penilaian berdasarkan data sedia ada dalam helaian sumber.</p><div class="info-list"><div>Taburan TP1 hingga TP6</div><div>Pencapaian mengikut kelas dan mata pelajaran</div><div>UPSA, UASA, Matrik T4 dan UPDLP</div></div></div></div></div>
-<div class="insight-section" id="erph"><div class="domain-intro"><div><h3>eRPH Insight</h3><p>Sumber analitik pengajaran. Data sebenar belum disambungkan dalam prototaip ini.</p></div><span class="status-audited">STRUKTUR PERNIAGAAN DIKENAL PASTI</span></div><div class="grid"><div class="metric"><div class="metric-top">Jumlah penghantaran <span class="metric-icon">▣</span></div><strong>—</strong><small>Rekod induk penghantaran</small></div><div class="metric"><div class="metric-top">Guru menghantar <span class="metric-icon">♙</span></div><strong>—</strong><small>Guru unik</small></div><div class="metric"><div class="metric-top">Liputan RPH <span class="metric-icon">▤</span></div><strong>—</strong><small>Bilangan RPH dalam penghantaran</small></div><div class="metric"><div class="metric-top">Tahun data <span class="metric-icon">◷</span></div><strong>—</strong><small>Mengikut tahun operasi</small></div></div><div class="placeholder-note" style="margin-top:14px">Nota audit: satu penghantaran guru = satu rekod induk. Beberapa RPH yang terkandung dalam penghantaran tersebut tidak boleh dikira sebagai beberapa rekod penghantaran.</div></div>
-<div class="insight-section" id="myeasy"><div class="domain-intro"><div><h3>MyEASy Insight</h3><p>Sumber Google Sheets: helaian <b>pbd</b> dan <b>penilaian</b>.</p></div><span class="status-audited">AUDIT STRUKTUR AWAL SELESAI</span></div><div class="grid"><div class="metric"><div class="metric-top">Jenis pentaksiran <span class="metric-icon">▤</span></div><strong>4</strong><small>UPSA · UASA · Matrik T4 · UPDLP</small></div><div class="metric"><div class="metric-top">Sumber PBD <span class="metric-icon">✓</span></div><strong>pbd</strong><small>TP1 hingga TP6</small></div><div class="metric"><div class="metric-top">Sumber penilaian <span class="metric-icon">▣</span></div><strong>penilaian</strong><small>Markah, peratus dan status</small></div><div class="metric"><div class="metric-top">Status lulus/gagal <span class="metric-icon">✓</span></div><strong>Asal</strong><small>Gunakan nilai sedia ada</small></div></div><div class="split"><div class="info-card"><h3>PBD</h3><p>Tahap penguasaan murid mengikut mata pelajaran, kelas, jenis ujian dan tahun.</p></div><div class="info-card"><h3>Penilaian</h3><p>Baca jumlah markah, peratus dan status daripada helaian. Tiada pengiraan semula status LULUS/GAGAL atau peratus sumber.</p></div></div></div>
+<div class="subnav" data-tabs="akademik"><button class="active" data-tab="erph">eRPH Insight</button><button data-tab="myeasy">MyEASy Insight</button></div>
+<div class="insight-section active" id="erph">
+ <div class="domain-intro">
+  <div><h3>eRPH Insight</h3><p>Analisis penghantaran, status semakan dan trend mingguan RPH.</p></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="erph-source-state" id="erphSourceState">Belum dimuatkan</span><button type="button" id="erphReload" class="erph-reload">Muat Semula Data</button></div>
+ </div>
+ <div class="erph-top-layout">
+  <section class="erph-panel erph-year-panel">
+   <h4>Jumlah Keseluruhan Penghantaran eRPH</h4>
+   <div id="erphYearPie" class="erph-pie-content"><div class="erph-empty">Menunggu data.</div></div>
+  </section>
+  <section class="erph-panel erph-review-panel">
+   <h4>Trend RPH Telah Disemak Mengikut Minggu</h4>
+   <p class="erph-subtitle">Bilangan RPH berstatus <b>Telah Disemak</b> bagi setiap minggu dalam tahun operasi yang dipilih.</p>
+   <div id="erphReviewedLine" class="erph-line-content"><div class="erph-empty">Menunggu data.</div></div>
+  </section>
+ </div>
+ <section class="erph-panel erph-week-panel">
+  <div class="erph-panel-heading"><div><h4>Penghantaran RPH Mengikut Minggu</h4><p class="erph-subtitle">Jumlah keseluruhan penghantaran bagi setiap minggu. Label minggu disusun dari M1 hingga minggu terakhir.</p></div><div class="erph-total-chip"><span id="erphTotal">—</span><small>penghantaran</small></div></div>
+  <div id="erphWeeklyBars" class="erph-week-content"><div class="erph-empty">Menunggu data.</div></div>
+ </section>
+ <p class="erph-footnote">Sumber: Google Sheets · Rekod_RPH. Semua analisis ditapis menggunakan Tahun Operasi di bahagian atas.</p>
+</div>
+<div class="insight-section" id="myeasy">
+ <div class="domain-intro"><div><h3>MyEASy Insight</h3><p>Analisis pencapaian akademik daripada helaian <b>pbd</b> dan <b>penilaian</b>.</p></div><div style="display:flex;gap:8px;align-items:center"><span id="myeasySourceState" class="my-source-state">Belum dimuatkan</span><button id="myeasyReload" class="my-reload" type="button">Muat Semula</button></div></div>
+ <div class="my-filter-panel">
+  <div class="my-filter"><label for="myYear">TAHUN</label><select id="myYear"><option value="">Memuatkan…</option></select></div>
+  <div class="my-filter"><label for="myType">JENIS UJIAN</label><select id="myType" disabled><option value="">Pilih jenis ujian</option></select></div>
+  <div class="my-filter"><label for="mySubject">MATA PELAJARAN</label><select id="mySubject" disabled><option value="">Semua mata pelajaran</option></select></div>
+  <div class="my-filter"><label for="myClass">KELAS</label><select id="myClass" disabled><option value="">Semua kelas</option></select></div>
+ </div>
+ <div class="my-source-toggle"><button type="button" class="active" data-mysource="penilaian">Penilaian</button><button type="button" data-mysource="pbd">PBD</button><span>Jenis ujian, mata pelajaran dan kelas ditapis mengikut tahun yang dipilih.</span></div>
+ <div class="my-kpis">
+  <div class="my-kpi"><small>Jumlah murid dianalisis</small><strong id="myCount">—</strong></div>
+  <div class="my-kpi"><small>Lulus</small><strong id="myPass">—</strong></div>
+  <div class="my-kpi"><small>Gagal</small><strong id="myFail">—</strong></div>
+  <div class="my-kpi"><small>GPMP</small><strong id="myGpmp">—</strong></div>
+ </div>
+ <div id="myAssessmentView">
+  <div class="my-chart-grid">
+   <section class="my-chart-card"><h4>Bilangan Lulus dan Gagal</h4><div id="myPassPie" class="my-chart-body"></div></section>
+   <section class="my-chart-card"><h4>Peratus Lulus dan Gagal</h4><div id="myPassBars" class="my-chart-body"></div></section>
+  </div>
+  <section class="my-chart-card my-gpmp-card"><h4>Analisis GPMP</h4><div id="myGpmpView" class="my-gpmp-body"></div></section>
+ </div>
+ <div id="myPbdView" hidden>
+  <div class="my-chart-grid">
+   <section class="my-chart-card"><h4>Taburan Tahap Penguasaan TP1–TP6</h4><div id="myPbdBars" class="my-chart-body"></div></section>
+   <section class="my-chart-card"><h4>Peratus Tahap Penguasaan</h4><div id="myPbdPie" class="my-chart-body"></div></section>
+  </div>
+ </div>
+ <p class="my-footnote">Sumber: Google Sheets · pbd dan penilaian. Data asal dibaca sahaja. Status dan peratus sedia ada dalam penilaian tidak diubah.</p>
+</div>
 </section>
 <section class="page-view" id="page-kehadiran" data-view="kehadiran">
 <div class="sectionhead"><div><h2>Kehadiran</h2><p>Pusat analitik kehadiran murid dan guru dengan dataset serta kaedah pengiraan berasingan.</p></div><span class="pill">SAGESSA + eHADIR</span></div>
-<div class="subnav" data-tabs="kehadiran"><button class="active" data-tab="kehadiran-overview">Gambaran Keseluruhan</button><button data-tab="murid-att">Kehadiran Murid</button><button data-tab="guru-att">Kehadiran Guru</button></div>
-<div class="insight-section active" id="kehadiran-overview"><div class="grid"><div class="metric"><div class="metric-top">Domain kehadiran <span class="metric-icon">◷</span></div><strong>2</strong><small>Murid dan guru</small></div><div class="metric"><div class="metric-top">Sumber murid <span class="metric-icon">♙</span></div><strong>attendance</strong><small>Firestore · panitia-5be3a</small></div><div class="metric"><div class="metric-top">Sumber guru <span class="metric-icon">♙</span></div><strong>teacher_attendance</strong><small>Firestore · panitia-5be3a</small></div><div class="metric"><div class="metric-top">Data analitik 2027 <span class="metric-icon">◷</span></div><strong>—</strong><small>Perlu rekod tahun berkenaan</small></div></div><div class="split"><div class="info-card"><h3>Kehadiran Murid · SAGESSA</h3><p>Analisis menggunakan koleksi <b>attendance</b>. Tarikh dan tahun perlu ditentukan mengikut medan sumber yang telah diaudit.</p></div><div class="info-card"><h3>Kehadiran Guru · eHadir</h3><p>Analisis menggunakan koleksi <b>teacher_attendance</b>. Status kehadiran guru dikekalkan mengikut nilai asal.</p></div></div></div>
-<div class="insight-section" id="murid-att"><div class="domain-intro"><div><h3>Kehadiran Murid</h3><p>SAGESSA · Firestore <b>panitia-5be3a / attendance</b>.</p></div><span class="status-audited">STRUKTUR DIAUDIT</span></div><div class="placeholder-note">Rekod yang diaudit sebelum ini termasuk data 2026. Statistik 2027 hanya akan dipaparkan selepas rekod 2027 tersedia. Koleksi lain di luar skop audit tidak digunakan.</div></div>
-<div class="insight-section" id="guru-att"><div class="domain-intro"><div><h3>Kehadiran Guru</h3><p>eHadir · Firestore <b>panitia-5be3a / teacher_attendance</b>.</p></div><span class="status-audited">STRUKTUR DIAUDIT</span></div><div class="placeholder-note">Analitik akan menggunakan rekod teacher_attendance sahaja bagi skop yang telah ditetapkan. Data kehadiran murid tidak dicampurkan dengan data guru.</div></div>
+<div class="subnav" data-tabs="kehadiran"><button class="active" data-tab="murid-att">Kehadiran Murid</button><button data-tab="guru-att">Kehadiran Guru</button></div>
+<div class="insight-section active" id="murid-att"><div class="domain-intro"><div><h3>Kehadiran Murid</h3><p>SAGESSA · Firestore <b>panitia-5be3a / attendance</b>.</p></div><span class="status-audited">STRUKTUR DIAUDIT</span></div><div class="placeholder-note">Rekod yang diaudit sebelum ini termasuk data 2026. Statistik 2027 hanya akan dipaparkan selepas rekod 2027 tersedia. Koleksi lain di luar skop audit tidak digunakan.</div><div class="att-live" id="studentLivePanel"><div class="att-live-head"><h3>Statistik Kehadiran Murid</h3><div style="display:flex;gap:8px;align-items:center"><label for="studentYearSelect" style="font-size:11px;color:var(--muted);font-weight:700">TAHUN REKOD</label><select id="studentYearSelect" aria-label="Tahun rekod kehadiran murid" style="padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff"><option value="">Tahun</option></select><span class="pill" id="studentLiveState">Menyediakan sambungan…</span></div></div><div class="att-live-grid"><div class="att-live-stat"><small>Jumlah rekod</small><b id="studentTotal">—</b></div><div class="att-live-stat"><small>Hari / tarikh direkodkan</small><b id="studentDays">—</b></div><div class="att-live-stat"><small>Kumpulan calon pendua</small><b id="studentDupes">—</b></div><div class="att-live-stat"><small>Tarikh tidak sah</small><b id="studentBadDates">—</b></div></div><p id="studentBreakdown">Statistik agregat akan dipaparkan selepas pentadbir menerbitkan laporan.</p>
+<div class="daily-analysis" id="studentDailyAnalysis" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+ <h4 style="margin:0 0 12px">Analisis Kehadiran Mengikut Tarikh</h4><p style="font-size:12px;color:var(--muted);margin:0 0 12px">Jumlah murid berdasarkan penempatan aktif portal-8368; rekod kehadiran daripada attendance. Tidak hadir dianggarkan daripada murid berdaftar tanpa rekod pada tarikh dipilih.</p>
+ <div class="daily-filters" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end">
+  <label style="font-size:12px;font-weight:700">Tarikh analisis<input id="studentDateFilter" type="date" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px"></label>
+  <label style="font-size:12px;font-weight:700">Kelas<select id="studentClassFilter" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px"><option value="">Semua kelas</option></select></label>
+  <label style="font-size:12px;font-weight:700">Sesi<select id="studentSessionFilter" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px"><option value="">Semua sesi</option></select></label>
+  <button id="studentRunDaily" type="button" style="padding:11px 16px;border:0;border-radius:9px;background:var(--navy);color:white;font-weight:800;cursor:pointer">Jana Analisis</button>
+ </div>
+ <p class="muted" style="font-size:11px">Nota: Pengiraan tidak hadir mengandaikan semua murid dalam penempatan aktif dijangka hadir pada tarikh/sesi dipilih. Semak hari persekolahan, cuti dan kelengkapan rekod sebelum menggunakan angka sebagai laporan rasmi.</p><div id="studentDailyResult" style="margin-top:14px"></div>
+</div></div></div>
+<div class="insight-section" id="guru-att"><div class="domain-intro"><div><h3>Kehadiran Guru</h3><p>eHadir · Firestore <b>panitia-5be3a / teacher_attendance</b>.</p></div><span class="status-audited">STRUKTUR DIAUDIT</span></div><div class="placeholder-note">Analitik akan menggunakan rekod teacher_attendance sahaja bagi skop yang telah ditetapkan. Data kehadiran murid tidak dicampurkan dengan data guru.</div><div class="att-live" id="teacherLivePanel"><div class="att-live-head"><h3>Statistik Kehadiran Guru</h3><div style="display:flex;gap:8px;align-items:center"><label for="teacherYearSelect" style="font-size:11px;color:var(--muted);font-weight:700">TAHUN REKOD</label><select id="teacherYearSelect" aria-label="Tahun rekod kehadiran guru" style="padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff"><option value="">Tahun</option></select><span class="pill" id="teacherLiveState">Menyediakan sambungan…</span></div></div><div class="att-live-grid"><div class="att-live-stat"><small>Jumlah rekod</small><b id="teacherTotal">—</b></div><div class="att-live-stat"><small>Hari / tarikh direkodkan</small><b id="teacherDays">—</b></div><div class="att-live-stat"><small>Kumpulan calon pendua</small><b id="teacherDupes">—</b></div><div class="att-live-stat"><small>Tarikh tidak sah</small><b id="teacherBadDates">—</b></div></div><p id="teacherBreakdown">Statistik agregat akan dipaparkan selepas pentadbir menerbitkan laporan.</p>
+<div class="daily-analysis" id="teacherDailyAnalysis" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+ <h4 style="margin:0 0 12px">Analisis Kehadiran Mengikut Tarikh</h4>
+ <div class="daily-filters" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end">
+  <label style="font-size:12px;font-weight:700">Tarikh analisis<input id="teacherDateFilter" type="date" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px"></label>
+  <button id="teacherRunDaily" type="button" style="padding:11px 16px;border:0;border-radius:9px;background:var(--navy);color:white;font-weight:800;cursor:pointer">Jana Analisis</button>
+ </div>
+ <div id="teacherDailyResult" style="margin-top:14px"></div>
+</div></div></div>
 </section>
 <section class="page-view" id="page-kokurikulum" data-view="kokurikulum">
 <div class="sectionhead"><div><h2>Kokurikulum</h2><p>Pusat analitik kokurikulum bersepadu: Master Data SAGE 2.0 dan rekod operasi KMS.</p></div><span class="pill">PORTAL-8368 + KMS</span></div>
@@ -278,9 +543,25 @@
 <div class="source"><div class="sourcehead"><b>MyEASy</b><span class="status-audited">AUDIT STRUKTUR AWAL</span></div><p>Helaian <b>pbd</b> dan <b>penilaian</b>. Status, peratus dan markah dibaca daripada nilai sumber.</p><div class="sourcefoot">Sumber: Google Sheets / MyEASy</div></div>
 <div class="source"><div class="sourcehead"><b>KMS</b><span class="status-audited">AUDIT STRUKTUR AWAL</span></div><p><b>annual_plans</b>, <b>reports</b>, <b>KMS_ReportAttendance</b>, <b>KMS_MeritBase</b> dan <b>KMS_MeritLevelConfig</b>.</p><div class="sourcefoot">Sumber: Google Sheets / KMS · Kehadiran contoh ialah mock</div></div>
 <div class="source"><div class="sourcehead"><b>SAGE 2.0 · Master Data</b><span class="status-audited">DIAUDIT</span></div><p>Identiti murid, kelas, unit, keahlian mengikut tahun dan maklumat berkaitan yang telah diaudit dalam portal-8368.</p><div class="sourcefoot">Firestore: portal-8368</div></div>
-</section><div class="placeholder-note" style="margin-top:15px">Status “diaudit” bermaksud struktur atau sampel telah diperiksa; ia tidak bermaksud sumber sudah disambungkan secara langsung. Kaedah capaian, kebenaran baca dan pengesahan data sebenar masih perlu dilaksanakan sebelum angka analitik dipaparkan.</div>
 </section>
-<div class="footer"><span>© 2027 SK Abang Gesa · SAGE INSIGHT</span><span>Data agregat sahaja · Paparan konsep / mock page</span></div></main></div>
+<div class="att-live" id="attendancePublisher">
+ <div class="att-live-head"><div><h3>Pusat Penerbitan Statistik Kehadiran</h3><p style="margin:5px 0 0">Pengurusan dilindungi oleh akaun Firebase pentadbir yang ditetapkan.</p></div><span class="pill" id="publisherAuthState">Belum disahkan</span></div>
+ <div id="publisherLoginArea"><p>Log masuk menggunakan e-mel dan kata laluan akaun pentadbir Firebase. Pengunjung biasa tidak perlu log masuk.</p><div class="att-live-actions"><input id="publisherEmail" type="email" autocomplete="username" placeholder="E-mel pentadbir" style="padding:10px;border:1px solid var(--line);border-radius:8px;min-width:210px"><input id="publisherPassword" type="password" autocomplete="current-password" placeholder="Kata laluan" style="padding:10px;border:1px solid var(--line);border-radius:8px;min-width:180px"><button class="att-btn" id="publisherLoginBtn">Log masuk pentadbir</button></div></div>
+ <div id="publisherAdminArea" hidden><p>Akaun pentadbir disahkan. Proses ini membaca semua dokumen dalam dua koleksi sumber, mengira statistik agregat dan menerbitkan satu dokumen bagi setiap tahun. Tiada data individu diterbitkan.</p><div class="att-live-actions"><button class="att-btn" id="runAttendanceAuditBtn">Audit & Terbitkan Statistik</button><button class="att-btn secondary" id="publisherLogoutBtn">Keluar</button></div></div>
+ <div class="att-note">Sumber: attendance dan teacher_attendance sahaja. Proses penerbitan memerlukan Firestore Rules yang telah dikunci dengan betul. Jangan aktifkan kepada pengguna awam sebelum Rules diuji.</div><div class="att-msg" id="publisherMessage" role="status">Sambungan belum dimulakan.</div>
+</div>
+<div class="placeholder-note" style="margin-top:15px">Audit membaca terus koleksi attendance dan teacher_attendance apabila pentadbir menjalankan penerbitan. Paparan awam hanya membaca statistik agregat yang diterbitkan.</div>
+</section>
+<div class="att-reminder-backdrop" id="attendanceReminder" role="dialog" aria-modal="true" aria-labelledby="attendanceReminderTitle">
+ <div class="att-reminder-modal">
+  <div class="att-reminder-top"><div class="att-reminder-icon">◷</div><div><h3 id="attendanceReminderTitle">Makluman Kemaskini Data Kehadiran</h3><div style="font-size:11px;color:#a96508;font-weight:800;letter-spacing:.04em">MAKLUMAN SAGE INSIGHT</div></div></div>
+  <p id="attendanceReminderText">Data kehadiran murid dan guru sedang menunggu proses pengesahan dan penerbitan oleh pihak pentadbir sekolah.</p>
+  <div class="att-reminder-meta"><span>Kehadiran Murid</span><span>Kehadiran Guru</span></div>
+  <p>Paparan analisis akan dikemaskini selepas proses tersebut selesai. Terima kasih atas perhatian anda.</p>
+  <div class="att-reminder-actions"><button class="att-reminder-later" id="attendanceReminderLater">Faham</button></div>
+ </div>
+</div>
+<div class="footer"><span>© 2027 SK Abang Gesa · SAGE INSIGHT</span><span>Data agregat sahaja · Analisis harian dan tahunan</span></div></main></div>
 <script>
 (function(){
  document.body.style.overflow='hidden';
@@ -366,6 +647,608 @@
  gallery.addEventListener('focusout',start);
  start();
 })();
+</script>
+
+
+
+<style id="sage-sidebar-collapse-v1">
+.sidebar{transition:width .22s ease,padding .22s ease;z-index:50;overflow-x:hidden;overflow-y:auto}.main{transition:margin-left .22s ease,width .22s ease}.sidebar-toggle{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 0 12px auto;border:1px solid #ffffff30;border-radius:9px;background:#ffffff12;color:#fff;font-size:17px;cursor:pointer}.sidebar-toggle:hover{background:#ffffff24}.sidebar.is-collapsed{width:76px;padding:18px 10px}.sidebar.is-collapsed .brand{justify-content:center;padding:4px 0 20px}.sidebar.is-collapsed .brand>div:last-child,.sidebar.is-collapsed .navlabel,.sidebar.is-collapsed .nav a span:not(.ico),.sidebar.is-collapsed .sidefoot{display:none}.sidebar.is-collapsed .nav a{justify-content:center;padding:12px 4px;gap:0}.sidebar.is-collapsed .nav a.active{padding-left:2px}.sidebar.is-collapsed .ico{font-size:18px;width:100%}.sidebar.is-collapsed .sage2-menu-logo{margin:0}.sidebar.is-collapsed .sidebar-toggle{margin:0 auto 12px}.sidebar.is-collapsed~.main{margin-left:76px;width:calc(100% - 76px)}
+@media(max-width:720px){.sidebar{width:76px;padding:17px 10px}.sidebar .brand{justify-content:center;padding:0 0 18px}.sidebar .brand>div:last-child,.sidebar .navlabel,.sidebar .nav a span:not(.ico),.sidebar .sidefoot{display:none}.sidebar .nav a{justify-content:center;padding:12px 4px}.sidebar .ico{width:100%}.main{margin-left:76px;width:calc(100% - 76px)}.sidebar:not(.is-collapsed){width:250px;box-shadow:8px 0 28px #0004}.sidebar:not(.is-collapsed) .brand{justify-content:flex-start}.sidebar:not(.is-collapsed) .brand>div:last-child,.sidebar:not(.is-collapsed) .navlabel,.sidebar:not(.is-collapsed) .nav a span:not(.ico),.sidebar:not(.is-collapsed) .sidefoot{display:block}.sidebar:not(.is-collapsed) .nav a{justify-content:flex-start}.sidebar:not(.is-collapsed)~.main{margin-left:76px;width:calc(100% - 76px)}}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, query, where, orderBy, documentId, limit, startAfter, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const PANITIA_CONFIG={
+ apiKey:"AIzaSyD834R5Au1ksM0h-G0imluipJIN1br2g2g",
+ authDomain:"panitia-5be3a.firebaseapp.com",
+ projectId:"panitia-5be3a",
+ storageBucket:"panitia-5be3a.firebasestorage.app",
+ messagingSenderId:"814796521590",
+ appId:"1:814796521590:web:c0e31fa985401bcc571f57"
+};
+const PORTAL_CONFIG={apiKey:"AIzaSyCwh99Ui4KPXgC-W-CpCg-edYnHN3aVmrk",authDomain:"portal-8368.firebaseapp.com",projectId:"portal-8368",storageBucket:"portal-8368.firebasestorage.app",messagingSenderId:"150403488308",appId:"1:150403488308:web:fac9b3c52dcd9975130861"};
+const portalApp=initializeApp(PORTAL_CONFIG,"sageInsightMasterData");
+const portalAuth=getAuth(portalApp),portalDb=getFirestore(portalApp);
+const PANITIA_ADMIN_UID="D8GZldakKoV8wB6PJSL7vOTnlmy1";
+const PORTAL_ADMIN_UID="qglHJBgVSOh9WM3kAVc0EvY2QmF2";
+const app=initializeApp(PANITIA_CONFIG,"sageInsightAttendance");
+const auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let adminReady=false;
+let attendanceReminderDismissed=false;
+const publicAttendanceCache={student:null,teacher:null};
+const msg=(text,type="")=>{const el=$("publisherMessage");if(el){el.textContent=text;el.className="att-msg"+(type?" "+type:"");}};
+function setPublisherState(text){if($("publisherAuthState"))$("publisherAuthState").textContent=text;}
+function showAdmin(on){if($("publisherLoginArea"))$("publisherLoginArea").hidden=on;if($("publisherAdminArea"))$("publisherAdminArea").hidden=!on;}
+function dateOf(value){
+ if(value&&typeof value.toDate==="function"){const d=value.toDate();return isNaN(d)?null:d;}
+ if(value instanceof Date)return isNaN(value)?null:value;
+ if(typeof value==="string"||typeof value==="number"){const d=new Date(value);return isNaN(d)?null:d;}
+ return null;
+}
+function blankYear(year){return {year,totalRecords:0,validTimestampRecords:0,invalidTimestampRecords:0,days:{},months:{},statuses:{},classes:{},sessions:{},daily:{},duplicateCandidates:0,duplicateGroups:0,identityWithStrongId:0,identityNameOnly:0,identityMissing:0};}
+function safeLabel(v,fallback="Tidak dinyatakan") {const s=String(v??"").trim();return s?s.slice(0,60):fallback;}
+function normalizeIdentity(v){
+ return String(v??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+async function readAll(collectionName,onProgress){
+ const rows=[];let cursor=null;
+ while(true){
+  const parts=[collection(db,collectionName),orderBy(documentId()),limit(500)];
+  if(cursor)parts.push(startAfter(cursor));
+  const snap=await getDocs(query(...parts));
+  snap.docs.forEach(d=>rows.push({id:d.id,data:d.data()}));
+  if(onProgress)onProgress(rows.length);
+  if(snap.size<500)break;
+  cursor=snap.docs[snap.docs.length-1];
+ }
+ return rows;
+}
+async function readMasterData(year){
+ if(!portalAuth.currentUser)await signInAnonymously(portalAuth);
+ const selectedYear=String(year);
+ const [selectedSnap,teachersSnap]=await Promise.all([
+  getDocs(query(collection(portalDb,"student_year_records"),where("year","==",selectedYear))),
+  getDocs(collection(portalDb,"teachers"))
+ ]);
+ const seen=new Set(),byClass={};
+ const addStudent=(p,classOverride)=>{
+  const id=String(p.studentId||"").trim();
+  if(!id||seen.has(id))return;
+  seen.add(id);
+  const cls=safeLabel(classOverride||p.className,"Tidak ditetapkan");
+  byClass[cls]=(byClass[cls]||0)+1;
+ };
+ if(selectedYear==="2026"){
+  // Rekonstruksi enrolmen 2026 menggunakan kohort aktif 2027 dan 40 murid Tahun 6 yang diarkibkan.
+  const nextYearSnap=await getDocs(query(collection(portalDb,"student_year_records"),where("year","==","2027")));
+  nextYearSnap.docs.forEach(d=>{
+   const p=d.data();
+   if(String(p.status||"").toLowerCase()!=="active")return;
+   const currentClass=safeLabel(p.className,"Tidak ditetapkan").toUpperCase();
+   let previousClass=currentClass;
+   const match=currentClass.match(/^(\d+)\s+(.+)$/);
+   if(match){
+    const level=Number(match[1]),stream=match[2].trim();
+    previousClass=level===1?`PRA ${stream}`:`${level-1} ${stream}`;
+   }
+   addStudent(p,previousClass);
+  });
+  selectedSnap.docs.forEach(d=>{
+   const p=d.data();
+   if(String(p.status||"").toLowerCase()!=="archived")return;
+   addStudent(p,p.className);
+  });
+ }else{
+  // Tahun 2027 dan seterusnya: hanya penempatan aktif bagi tahun dipilih.
+  selectedSnap.docs.forEach(d=>{
+   const p=d.data();
+   if(String(p.status||"").toLowerCase()!=="active")return;
+   addStudent(p,p.className);
+  });
+ }
+ const activeTeachers=teachersSnap.docs.filter(d=>String(d.data().profileStatus||"active").toLowerCase()==="active").length;
+ return {year:selectedYear,totalStudents:seen.size,studentsByClass:byClass,totalTeachers:activeTeachers};
+}
+function dateKeyLocal(dt){return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;}
+function aggregate(rows,kind){
+ const years=new Map();
+ for(const row of rows){
+  const d=row.data||{},dt=dateOf(d.timestamp);
+  if(!dt){
+   const y="tidak_diketahui";if(!years.has(y))years.set(y,blankYear(y));
+   const a=years.get(y);a.totalRecords++;a.invalidTimestampRecords++;
+   if(kind==="student"?(d.studentId||d.userId):(d.teacherUid||d.teacherEmail||d.teacherId))a.identityWithStrongId++;
+   else if(d.name||d.nama)a.identityNameOnly++;else a.identityMissing++;
+   continue;
+  }
+  const year=String(dt.getFullYear());if(!years.has(year))years.set(year,blankYear(year));const a=years.get(year);
+  const day=dateKeyLocal(dt),month=day.slice(0,7),status=safeLabel(d.status);
+  a.totalRecords++;a.validTimestampRecords++;
+  a.days[day]=(a.days[day]||0)+1;a.months[month]=(a.months[month]||0)+1;
+  a.statuses[status]=(a.statuses[status]||0)+1;
+  if(!a.daily[day])a.daily[day]={total:0,statuses:{},classes:{},sessions:{}};
+  const daily=a.daily[day];daily.total++;daily.statuses[status]=(daily.statuses[status]||0)+1;
+  if(kind==="student"){
+   const cls=safeLabel(d.kelas),ses=safeLabel(d.sessionLabel??d.session);
+   a.classes[cls]=(a.classes[cls]||0)+1;a.sessions[ses]=(a.sessions[ses]||0)+1;
+   if(!daily.classes[cls])daily.classes[cls]={total:0,statuses:{},sessions:{}};
+   const c=daily.classes[cls];c.total++;c.statuses[status]=(c.statuses[status]||0)+1;
+   if(!c.sessions[ses])c.sessions[ses]={total:0,statuses:{}};
+   c.sessions[ses].total++;c.sessions[ses].statuses[status]=(c.sessions[ses].statuses[status]||0)+1;
+   daily.sessions[ses]=(daily.sessions[ses]||0)+1;
+  }
+  const strong=kind==="student"?(d.studentId||d.userId):(d.teacherUid||d.teacherEmail||d.teacherId);
+  const name=normalizeIdentity(d.name||d.nama||d.studentName);
+  if(strong)a.identityWithStrongId++;else if(name)a.identityNameOnly++;else a.identityMissing++;
+ }
+ // Candidate duplicates are an audit signal only; source records are never removed.
+ for(const [year,a] of years){
+  const groups=new Map();
+  for(const row of rows){
+   const d=row.data||{},dt=dateOf(d.timestamp);
+   if(!dt||String(dt.getFullYear())!==String(year))continue;
+   const name=normalizeIdentity(d.name||d.nama||d.studentName);
+   const strong=kind==="student"?(d.studentId||d.userId):(d.teacherUid||d.teacherEmail||d.teacherId);
+   const identity=name || (strong?normalizeIdentity(strong):"");
+   if(!identity)continue;
+   const day=dateKeyLocal(dt),session=kind==="student"?normalizeIdentity(d.sessionLabel??d.session):"",cls=kind==="student"?normalizeIdentity(d.kelas):"";
+   const key=[identity,cls,day,session].join("|");
+   groups.set(key,(groups.get(key)||0)+1);
+  }
+  const repeated=[...groups.values()].filter(n=>n>1);
+  a.duplicateGroups=repeated.length;a.duplicateCandidates=repeated.reduce((sum,n)=>sum+n-1,0);
+ }
+ return [...years.values()].sort((a,b)=>String(a.year).localeCompare(String(b.year)));
+}
+function escHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function statusTable(statuses){
+ const rows=Object.entries(statuses||{}).sort((a,b)=>a[0].localeCompare(b[0],"ms"));
+ if(!rows.length)return '<p class="muted">Tiada rekod pada tarikh ini.</p>';
+ const total=rows.reduce((n,x)=>n+Number(x[1]||0),0);
+ return `<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#eef3fb"><th style="text-align:left;padding:10px">Kategori / Status</th><th style="text-align:right;padding:10px">Bilangan</th><th style="text-align:right;padding:10px">Peratus</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr style="border-bottom:1px solid #e5eaf1"><td style="padding:10px">${escHtml(k)}</td><td style="text-align:right;padding:10px;font-weight:700">${Number(v).toLocaleString("ms-MY")}</td><td style="text-align:right;padding:10px">${total?(Number(v)/total*100).toFixed(1):"0.0"}%</td></tr>`).join("")}<tr style="font-weight:800;background:#f7f9fc"><td style="padding:10px">JUMLAH REKOD</td><td style="text-align:right;padding:10px">${total.toLocaleString("ms-MY")}</td><td style="text-align:right;padding:10px">100%</td></tr></tbody></table></div>`;
+}
+function setupDailyFilters(kind,data){
+ const p=kind==="student"?"student":"teacher",dateEl=$(p+"DateFilter");
+ if(!dateEl)return;
+ const days=Object.keys(data?.daily||{}).sort();
+ const yearSelect=$(p+"YearSelect");
+ const selectedYear=yearSelect?.value;
+ const validDays=days.filter(d=>!selectedYear||d.startsWith(selectedYear));
+ dateEl.min=validDays[0]||"";dateEl.max=validDays[validDays.length-1]||"";
+ if(!dateEl.value||!validDays.includes(dateEl.value))dateEl.value=validDays[validDays.length-1]||"";
+ if(kind==="student"){
+  const classEl=$("studentClassFilter"),sessionEl=$("studentSessionFilter");
+  const dayData=data?.daily?.[dateEl.value]||{};
+  const classes=Object.keys(dayData.classes||{}).sort((a,b)=>a.localeCompare(b,"ms"));
+  const sessions=Object.keys(dayData.sessions||{}).sort((a,b)=>a.localeCompare(b,"ms"));
+  const oldClass=classEl.value,oldSession=sessionEl.value;
+  classEl.innerHTML='<option value="">Semua kelas</option>'+classes.map(x=>`<option>${escHtml(x)}</option>`).join("");
+  sessionEl.innerHTML='<option value="">Semua sesi</option>'+sessions.map(x=>`<option>${escHtml(x)}</option>`).join("");
+  if(classes.includes(oldClass))classEl.value=oldClass;if(sessions.includes(oldSession))sessionEl.value=oldSession;
+ }
+ renderDaily(kind,data);
+}
+
+function attendanceChartPair(title,rows,total,caption){
+ const palette=["#263b68","#4d75b8","#75a7d8","#d39a42","#8a78b8","#4e9a8a","#d27676","#8b98aa"];
+ const valid=rows.map(([label,value],i)=>[String(label),Math.max(0,Number(value)||0),palette[i%palette.length]]).filter(x=>x[1]>0);
+ const sum=valid.reduce((n,x)=>n+x[1],0);
+ let cursor=0;
+ const segments=valid.map(x=>{const start=cursor;cursor+=sum?x[1]/sum*100:0;return `${x[2]} ${start.toFixed(2)}% ${cursor.toFixed(2)}%`;});
+ const pieStyle=segments.length?`background:conic-gradient(${segments.join(",")})`:"background:#edf1f7";
+ const legend=valid.map(([label,value,color])=>`<div class="att-pie-legend-row"><span class="att-pie-swatch" style="background:${color}"></span><span>${escHtml(label)}</span><b>${value.toLocaleString("ms-MY")} · ${sum?(value/sum*100).toFixed(1):"0.0"}%</b></div>`).join("");
+ const bars=valid.map(([label,value,color])=>{const width=total>0?Math.max(0,Math.min(100,value/total*100)):0;return `<div class="att-bar-row"><span class="att-bar-label">${escHtml(label)}</span><div class="att-bar-track"><div class="att-bar-fill" style="width:${width.toFixed(1)}%;background:${color}"></div></div><b class="att-bar-value">${value.toLocaleString("ms-MY")}</b></div>`;}).join("");
+ return `<div class="att-chart-pair"><section class="att-chart-card"><h4>${escHtml(title)} · Graf Bar</h4><div class="att-bar-list">${bars||'<span class="muted">Tiada data untuk dipaparkan.</span>'}</div><div class="att-chart-note">${escHtml(caption||"")}</div></section><section class="att-chart-card"><h4>${escHtml(title)} · Graf Pai</h4><div class="att-pie-layout"><div class="att-pie" style="${pieStyle}" role="img" aria-label="${escHtml(title)}"></div><div class="att-pie-legend">${legend||'<span class="muted">Tiada data untuk dipaparkan.</span>'}</div></div><div class="att-chart-note">Peratus graf pai berdasarkan jumlah kategori yang dipaparkan (${sum.toLocaleString("ms-MY")}).</div></section></div>`;
+}
+
+function renderDaily(kind,data){
+ const p=kind==="student"?"student":"teacher",date=$(p+"DateFilter")?.value,result=$(p+"DailyResult");
+ if(!result)return;
+ const day=data?.daily?.[date];
+ if(!day){result.innerHTML='<div class="placeholder-note">Tiada rekod kehadiran diterbitkan bagi tarikh yang dipilih.</div>';return;}
+ const pct=(n,d)=>d>0?(n/d*100):0;
+ const bar=(label,value,total,display,sub="")=>{
+  const w=Math.max(0,Math.min(100,pct(value,total)));
+  return `<div style="display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(90px,3fr) 74px;gap:10px;align-items:center;margin:9px 0;font-size:12px"><span style="font-weight:700">${escHtml(label)}</span><div style="height:11px;background:#e9eef5;border-radius:20px;overflow:hidden"><div style="height:100%;width:${w.toFixed(1)}%;background:#263b68;border-radius:20px"></div></div><b style="text-align:right">${display}</b></div>`;
+ };
+ if(kind==="teacher"){
+  const masterTotal=Number(data?.masterData?.totalTeachers||0);
+  const statuses=day.statuses||{};
+  const entries=Object.entries(statuses).map(([k,v])=>[k,Number(v)||0]);
+  const recorded=entries.reduce((s,[,v])=>s+v,0);
+  const missing=Math.max(0,masterTotal-recorded);
+  const totalForPct=masterTotal||recorded;
+  const rows=[...entries];
+  if(missing>0)rows.push(["Tiada Rekod",missing]);
+  const rowsHtml=rows.map(([name,count])=>`<tr><td>${escHtml(name)}</td><td class="num">${count}</td><td class="num">${pct(count,totalForPct).toFixed(1)}%</td></tr>`).join("");
+  const chart=attendanceChartPair("Pecahan status kehadiran guru",rows,totalForPct,"Setiap status dibandingkan dengan jumlah keseluruhan guru aktif.");
+  const teacherRows=rows.map(([name,count])=>`<tr><td>${escHtml(name)}</td><td>${count.toLocaleString("ms-MY")}</td><td><span class="att-rate">${pct(count,totalForPct).toFixed(1)}%</span></td></tr>`).join("");
+  result.innerHTML=`<div class="att-live-grid"><div class="att-live-stat"><small>Guru berdaftar aktif</small><b>${masterTotal.toLocaleString("ms-MY")}</b></div><div class="att-live-stat"><small>Rekod status diterima</small><b>${recorded.toLocaleString("ms-MY")}</b></div><div class="att-live-stat"><small>Tiada rekod</small><b>${missing.toLocaleString("ms-MY")}</b></div><div class="att-live-stat"><small>Tarikh analisis</small><b>${escHtml(date)}</b></div></div>${chart}<h5 style="margin:18px 0 8px">Jadual pecahan status kehadiran guru</h5><div class="att-table-wrap"><table class="att-table"><thead><tr><th>Kategori / Status</th><th>Bilangan</th><th>Peratus</th></tr></thead><tbody>${teacherRows}</tbody><tfoot><tr><th>JUMLAH GURU AKTIF</th><th>${masterTotal.toLocaleString("ms-MY")}</th><th>100.0%</th></tr></tfoot></table></div>`;
+  return;
+ }
+ const cls=$("studentClassFilter")?.value||"",ses=$("studentSessionFilter")?.value||"";
+ const roster=data?.masterData?.studentsByClass||{};
+ const allClasses=cls?[cls]:[...new Set([...Object.keys(roster),...Object.keys(day.classes||{})])].sort((a,b)=>a.localeCompare(b,"ms"));
+ let totalEnrolled=0,totalPresent=0,totalLate=0,totalAbsent=0,totalRecords=0;
+ const rowData=allClasses.map(className=>{
+  const c=day.classes?.[className]||{statuses:{},sessions:{},total:0};
+  const x=ses?c.sessions?.[ses]:c;
+  if(ses&&!x&&!(Number(roster[className])>0))return null;
+  const st=x?.statuses||{};
+  const count=(rx)=>Object.entries(st).filter(([k])=>rx.test(k)).reduce((sum,[,v])=>sum+(Number(v)||0),0);
+  const late=count(/lewat/i);
+  const absentExplicit=count(/tidak hadir/i);
+  const present=Math.max(0,count(/hadir/i)-absentExplicit-late);
+  const enrolled=Number(roster[className]||0);
+  const attended=present+late;
+  const absent=Math.max(absentExplicit,enrolled-attended);
+  const records=Number(x?.total||0);
+  totalEnrolled+=enrolled;totalPresent+=present;totalLate+=late;totalAbsent+=absent;totalRecords+=records;
+  return {className,enrolled,present,late,absent,rate:pct(attended,enrolled)};
+ }).filter(Boolean);
+ const overallRate=pct(totalPresent+totalLate,totalEnrolled);
+ const rows=rowData.map(r=>`<tr><td>${escHtml(r.className)}</td><td>${r.enrolled.toLocaleString("ms-MY")}</td><td>${r.present.toLocaleString("ms-MY")}</td><td>${r.late.toLocaleString("ms-MY")}</td><td>${r.absent.toLocaleString("ms-MY")}</td><td><span class="att-rate">${r.rate.toFixed(1)}%</span></td></tr>`).join("");
+ const studentChartRows=rowData.map(r=>[r.className,r.present+r.late]);
+ const chart=attendanceChartPair("Kehadiran murid mengikut kelas",studentChartRows,totalEnrolled,"Graf bar menunjukkan bilangan hadir + lewat; kadar kehadiran dibandingkan dengan enrolmen kelas.");
+ result.innerHTML=`<div class="att-live-grid"><div class="att-live-stat"><small>Murid berdaftar</small><b>${totalEnrolled.toLocaleString("ms-MY")}</b></div><div class="att-live-stat"><small>Hadir</small><b>${totalPresent.toLocaleString("ms-MY")}</b></div><div class="att-live-stat"><small>Lewat</small><b>${totalLate.toLocaleString("ms-MY")}</b></div><div class="att-live-stat"><small>Tidak hadir / tiada rekod</small><b>${totalAbsent.toLocaleString("ms-MY")}</b></div><div class="att-live-stat"><small>Kadar kehadiran</small><b>${overallRate.toFixed(1)}%</b></div><div class="att-live-stat"><small>Tarikh · Sesi</small><b>${escHtml(date)} · ${escHtml(ses||"Semua")}</b></div></div>${chart}<h5 style="margin:18px 0 8px">Jadual analisis kehadiran mengikut kelas</h5><div class="att-table-wrap"><table class="att-table"><thead><tr><th>Kelas</th><th>Berdaftar</th><th>Hadir</th><th>Lewat</th><th>Tidak hadir</th><th>Kehadiran</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Tiada rekod bagi penapis ini.</td></tr>'}</tbody><tfoot><tr><th>JUMLAH</th><th>${totalEnrolled.toLocaleString("ms-MY")}</th><th>${totalPresent.toLocaleString("ms-MY")}</th><th>${totalLate.toLocaleString("ms-MY")}</th><th>${totalAbsent.toLocaleString("ms-MY")}</th><th>${overallRate.toFixed(1)}%</th></tr></tfoot></table></div>`;
+}
+function renderPublic(kind,data){
+ const prefix=kind==="student"?"student":"teacher";
+ const state=$(prefix+"LiveState");if(!state)return;
+ if(!data){
+  state.textContent="Tiada rekod bagi tahun dipilih";
+  $(prefix+"Total").textContent="0";$(prefix+"Days").textContent="0";
+  $(prefix+"Dupes").textContent="0";$(prefix+"BadDates").textContent="0";
+  $(prefix+"Breakdown").textContent="Belum ada rekod kehadiran yang diterbitkan bagi tahun ini.";
+  setupDailyFilters(kind,null);return;
+ }
+ state.textContent="Statistik diterbitkan";
+ $(prefix+"Total").textContent=Number(data.totalRecords||0).toLocaleString("ms-MY");
+ $(prefix+"Days").textContent=Object.keys(data.days||{}).length.toLocaleString("ms-MY");
+ $(prefix+"Dupes").textContent=Number(data.duplicateGroups||0).toLocaleString("ms-MY");
+ $(prefix+"BadDates").textContent=Number(data.invalidTimestampRecords||0).toLocaleString("ms-MY");
+ const statuses=Object.entries(data.statuses||{}).map(([k,v])=>`${k}: ${v}`).join(" · ")||"Belum ada pecahan status.";
+ const months=Object.entries(data.months||{}).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>`${k}: ${v}`).join(" · ")||"Tiada rekod bertarikh.";
+ const master=data.masterData||{};
+ const masterLine=kind==="student"?`Enrolmen Master Data: ${Number(master.totalStudents||0).toLocaleString("ms-MY")} murid.`:`Guru aktif Master Data: ${Number(master.totalTeachers||0).toLocaleString("ms-MY")}.`;
+ const coverage=`${masterLine} Identiti: ID kukuh ${Number(data.identityWithStrongId||0).toLocaleString("ms-MY")} · Nama sahaja ${Number(data.identityNameOnly||0).toLocaleString("ms-MY")} · Tidak dikenal pasti ${Number(data.identityMissing||0).toLocaleString("ms-MY")}. Calon pendua: ${Number(data.duplicateGroups||0).toLocaleString("ms-MY")} kumpulan, ${Number(data.duplicateCandidates||0).toLocaleString("ms-MY")} rekod tambahan.`;
+ $(prefix+"Breakdown").textContent=`${coverage} Status: ${statuses}. Pecahan bulan: ${months}`;
+ setupDailyFilters(kind,data);
+}
+async function loadPublic(){
+ const loaded={student:[],teacher:[]};
+ for(const [kind,coll] of [["student","sage_insight_attendance_public"],["teacher","sage_insight_teacher_attendance_public"]]){
+  const select=$(kind+"YearSelect");
+  try{
+   const snap=await getDocs(collection(db,coll));
+   const docs=snap.docs.map(d=>({year:d.id,data:d.data()})).sort((a,b)=>b.year.localeCompare(a.year,undefined,{numeric:true}));
+   publicAttendanceCache[kind]=docs;loaded[kind]=docs;
+   if(select){
+    const previous=select.value;
+    select.innerHTML='<option value="">Pilih tahun</option>'+docs.map(x=>`<option value="${x.year}">${x.year==='tidak_diketahui'?'Tarikh tidak dikenal pasti':x.year}</option>`).join('');
+    const operationalYear=document.querySelector(".topright select.year")?.value?.match(/\d{4}/)?.[0]||String(new Date().getFullYear());
+    select.value=docs.some(x=>x.year===operationalYear)?operationalYear:(docs.some(x=>x.year===previous)?previous:(docs[0]?.year||""));
+    select.onchange=()=>{select.dataset.userChanged="1";renderPublic(kind,docs.find(x=>x.year===select.value)?.data||null);};
+   }
+   const chosen=docs.find(x=>x.year===select?.value);
+   renderPublic(kind,chosen?.data||null);
+  }catch(e){const el=$(kind+"LiveState");if(el)el.textContent="Statistik belum boleh dibaca";console.warn("SAGE INSIGHT public aggregate:",e);}
+ }
+ const available=[...loaded.student,...loaded.teacher].map(x=>x.year).filter(x=>/^\d{4}$/.test(x)).sort();
+ if(available.length){
+  const latest=available[available.length-1],globalSelect=document.querySelector(".topright select.year");
+  if(globalSelect){
+   if(![...globalSelect.options].some(o=>o.value===latest||o.textContent.trim().startsWith(latest)))globalSelect.add(new Option(latest,latest));
+   globalSelect.value=latest;
+  }
+ }
+}
+ // Popup makluman umum hanya dinilai selepas statistik awam selesai dimuatkan.
+ showAttendanceReminder();
+const sageSidebar=document.querySelector('.sidebar');
+const sageSidebarToggle=$('sidebarToggle');
+const SAGE_SIDEBAR_KEY='sage_insight_sidebar_collapsed_v1';
+function setSidebarCollapsed(collapsed){if(!sageSidebar)return;sageSidebar.classList.toggle('is-collapsed',collapsed);if(sageSidebarToggle){sageSidebarToggle.innerHTML=collapsed?'<span>☰</span>':'<span>✕</span>';sageSidebarToggle.title=collapsed?'Kembangkan menu':'Kecilkan menu';sageSidebarToggle.setAttribute('aria-label',sageSidebarToggle.title);}document.querySelectorAll('.sidebar .nav a').forEach(a=>{if(!a.dataset.menuTitle)a.dataset.menuTitle=a.textContent.trim();a.title=collapsed?a.dataset.menuTitle:'';});try{localStorage.setItem(SAGE_SIDEBAR_KEY,collapsed?'1':'0')}catch(e){}}
+let sageSidebarCollapsed=true;try{sageSidebarCollapsed=localStorage.getItem(SAGE_SIDEBAR_KEY)!=='0'}catch(e){}
+setSidebarCollapsed(sageSidebarCollapsed);
+sageSidebarToggle?.addEventListener('click',()=>setSidebarCollapsed(!sageSidebar.classList.contains('is-collapsed')));
+
+function attendanceMonthKey(value){const d=dateOf(value);return d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`:"";}
+function attendanceLatestPublishedMonth(kind){const docs=publicAttendanceCache[kind]||[];let latest=null;for(const item of docs){const d=dateOf(item.data?.publishedAt);if(d&&(!latest||d>latest))latest=d;}return latest?attendanceMonthKey(latest):"";}
+function attendanceReminderDue(now=new Date()){
+ const current=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+ const previousDate=new Date(now.getFullYear(),now.getMonth()-1,1);
+ const previous=`${previousDate.getFullYear()}-${String(previousDate.getMonth()+1).padStart(2,"0")}`;
+ const latestStudent=attendanceLatestPublishedMonth("student"),latestTeacher=attendanceLatestPublishedMonth("teacher");
+ const latest=(latestStudent&&latestTeacher)?(latestStudent<latestTeacher?latestStudent:latestTeacher):"";
+ const lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ // Jika bulan sebelumnya masih belum diterbitkan, peringatan dianggap lewat.
+ if(latest && latest<previous)return true;
+ // Audit bulan semasa hanya diminta pada hari terakhir bulan.
+ return now.getDate()>=lastDay && (latest!==current || !latestStudent || !latestTeacher);
+}
+function showAttendanceReminder(){
+ // Makluman ini untuk semua pelawat; tiada semakan akaun atau peranan pengguna.
+ if(attendanceReminderDismissed||!attendanceReminderDue())return;
+ if($("attendanceReminder")?.classList.contains("show"))return;
+ const modal=$("attendanceReminder");if(modal)modal.classList.add("show");
+}
+setInterval(showAttendanceReminder,60000);
+$("attendanceReminderLater")?.addEventListener("click",()=>{attendanceReminderDismissed=true;$("attendanceReminder")?.classList.remove("show");});
+$("studentDateFilter")?.addEventListener("change",()=>{
+ const data=(publicAttendanceCache.student||[]).find(x=>x.year===$("studentYearSelect")?.value)?.data;
+ setupDailyFilters("student",data);
+});
+$("studentClassFilter")?.addEventListener("change",()=>{
+ const data=(publicAttendanceCache.student||[]).find(x=>x.year===$("studentYearSelect")?.value)?.data;renderDaily("student",data);
+});
+$("studentSessionFilter")?.addEventListener("change",()=>{
+ const data=(publicAttendanceCache.student||[]).find(x=>x.year===$("studentYearSelect")?.value)?.data;renderDaily("student",data);
+});
+$("studentRunDaily")?.addEventListener("click",()=>{
+ const data=(publicAttendanceCache.student||[]).find(x=>x.year===$("studentYearSelect")?.value)?.data;renderDaily("student",data);
+});
+$("teacherDateFilter")?.addEventListener("change",()=>{
+ const data=(publicAttendanceCache.teacher||[]).find(x=>x.year===$("teacherYearSelect")?.value)?.data;renderDaily("teacher",data);
+});
+$("teacherRunDaily")?.addEventListener("click",()=>{
+ const data=(publicAttendanceCache.teacher||[]).find(x=>x.year===$("teacherYearSelect")?.value)?.data;renderDaily("teacher",data);
+});
+document.querySelector(".topright select.year")?.addEventListener("change",e=>{
+ const year=e.target.value.match(/\d{4}/)?.[0]||"";
+ for(const id of ["studentYearSelect","teacherYearSelect"]){
+  const select=$(id);if(select){select.dataset.userChanged="";select.value=year;select.dispatchEvent(new Event("change"));}
+ }
+}); 
+async function startVisitor(){
+ try{if(!auth.currentUser)await signInAnonymously(auth);setPublisherState("Portal awam · sesi tanpa login");await loadPublic();}
+ catch(e){setPublisherState("Sambungan belum tersedia");console.error(e);msg("Pengesahan tanpa login gagal. Pastikan Anonymous Authentication diaktifkan.","error");}
+}
+$("publisherLoginBtn")?.addEventListener("click",async()=>{
+ const email=$("publisherEmail").value.trim(),password=$("publisherPassword").value;
+ if(!email||!password){msg("Masukkan e-mel dan kata laluan pentadbir.","error");return;}
+ const btn=$("publisherLoginBtn");btn.disabled=true;
+ try{
+  // Satu borang log masuk mengesahkan akaun yang sama dalam kedua-dua projek.
+  const [panitiaCred,portalCred]=await Promise.all([
+   signInWithEmailAndPassword(auth,email,password),
+   signInWithEmailAndPassword(portalAuth,email,password)
+  ]);
+  if(panitiaCred.user.uid!==PANITIA_ADMIN_UID || portalCred.user.uid!==PORTAL_ADMIN_UID){
+   await Promise.allSettled([signOut(auth),signOut(portalAuth)]);
+   adminReady=false;showAdmin(false);setPublisherState("Akses ditolak");
+   msg("UID akaun tidak sepadan dengan pentadbir yang dibenarkan bagi kedua-dua projek.","error");return;
+  }
+  adminReady=true;showAdmin(true);setPublisherState("Pentadbir disahkan · 2 projek Firebase");
+  msg("Pengesahan pentadbir berjaya untuk panitia-5be3a dan portal-8368.","good");
+  await loadPublic();
+  showAttendanceReminder();
+ }catch(e){
+  await Promise.allSettled([signOut(auth),signOut(portalAuth)]);
+  adminReady=false;showAdmin(false);setPublisherState("Pengesahan gagal");
+  msg("Log masuk gagal pada salah satu projek Firebase: "+(e.code||e.message)+". Pastikan akaun aktif pada kedua-dua projek.","error");
+ }
+ finally{btn.disabled=false;$("publisherPassword").value="";}
+});
+$("publisherLogoutBtn")?.addEventListener("click",async()=>{adminReady=false;await Promise.allSettled([signOut(auth),signOut(portalAuth)]);showAdmin(false);setPublisherState("Sesi ditamatkan");await startVisitor();});
+$("runAttendanceAuditBtn")?.addEventListener("click",async()=>{
+ if(!adminReady||auth.currentUser?.uid!==PANITIA_ADMIN_UID||portalAuth.currentUser?.uid!==PORTAL_ADMIN_UID){msg("Sesi pentadbir tidak sah. Log masuk semula.","error");return;}
+ const btn=$("runAttendanceAuditBtn");btn.disabled=true;
+ try{
+  msg("Membaca koleksi attendance…");
+  const students=await readAll("attendance",n=>msg(`Membaca attendance… ${n.toLocaleString("ms-MY")} dokumen`));
+  msg("Membaca koleksi teacher_attendance…");
+  const teachers=await readAll("teacher_attendance",n=>msg(`Membaca teacher_attendance… ${n.toLocaleString("ms-MY")} dokumen`));
+  const studentYears=aggregate(students,"student"),teacherYears=aggregate(teachers,"teacher");
+  const years=[...new Set([...studentYears,...teacherYears].map(x=>String(x.year)).filter(y=>/^\d{4}$/.test(y)))];
+  const masterByYear={};
+  for(const year of years){msg(`Membaca Master Data portal-8368 bagi ${year}…`);masterByYear[year]=await readMasterData(year);}
+  const publish=async(items,coll,source)=>{for(const item of items){await setDoc(doc(db,coll,String(item.year)),{...item,masterData:masterByYear[String(item.year)]||null,publishedAt:serverTimestamp(),sourceCollection:source,schemaVersion:2});}};
+  await publish(studentYears,"sage_insight_attendance_public","attendance");
+  await publish(teacherYears,"sage_insight_teacher_attendance_public","teacher_attendance");
+  const m26=masterByYear["2026"];
+  msg(`Selesai. Rekod kehadiran: ${students.length.toLocaleString("ms-MY")} murid dan ${teachers.length.toLocaleString("ms-MY")} guru. Master Data 2026: ${m26?m26.totalStudents+" murid / "+m26.totalTeachers+" guru":"tiada rekod tahun 2026"}.`,`good`);
+  await loadPublic();
+  attendanceReminderDismissed=false;
+  $("attendanceReminder")?.classList.remove("show");
+ }catch(e){console.error(e);msg("Audit/penerbitan gagal: "+(e.code||e.message)+". Semak Firestore Rules dan kebenaran akaun pentadbir.","error");}
+ finally{btn.disabled=false;}
+});
+showAdmin(false);
+startVisitor();
+onAuthStateChanged(auth,user=>{
+ if(user?.uid===PANITIA_ADMIN_UID){adminReady=false;showAdmin(false);setPublisherState("Sila sahkan kedua-dua projek Firebase");}
+ else if(user){adminReady=false;showAdmin(false);}
+});
+
+// eRPH INSIGHT — read-only Google Sheets analytics
+
+const ERPH_SHEET_ID="1ZWigm1-EtP26iJLyaEPmLsiV4ytvX9SbNXaslFOAYHI";
+const ERPH_SHEET_NAME="Rekod_RPH";
+let erphRows=[];
+const ERPH_PALETTE=["#168c83","#8064b5","#e5a04b","#d66b78","#4f9d83","#4d83b8","#a58a55","#8a78a8"];
+function erphText(v){return String(v??"").trim()}
+function erphEsc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function erphSetState(t,err=false){const e=$("erphSourceState");if(e){e.textContent=t;e.classList.toggle("error",err)}}
+function erphKey(v){return String(v??"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function erphGet(row,aliases){
+ const keys=Object.keys(row||{});
+ for(const alias of aliases){const key=keys.find(k=>erphKey(k)===erphKey(alias));if(key!==undefined&&erphText(row[key])!=="")return row[key]}
+ return "";
+}
+function erphGvizRead(){return new Promise((resolve,reject)=>{
+ const cb="sageErphGviz_"+Date.now()+"_"+Math.floor(Math.random()*100000),script=document.createElement("script");let done=false;
+ const clean=()=>{script.remove();try{delete window[cb]}catch(e){window[cb]=undefined}};
+ const timer=setTimeout(()=>{if(done)return;done=true;clean();reject(new Error("Sambungan Google Sheets tamat masa. Semak kebenaran perkongsian helaian."))},25000);
+ window[cb]=payload=>{if(done)return;done=true;clearTimeout(timer);clean();
+  if(payload?.status==="error"){reject(new Error(payload.errors?.[0]?.detailed_message||payload.errors?.[0]?.message||"Google Sheets memulangkan ralat."));return}
+  try{const headers=(payload.table.cols||[]).map(c=>erphText(c.label||c.id));resolve((payload.table.rows||[]).map(row=>{const o={};(row.c||[]).forEach((cell,i)=>o[headers[i]]=cell?(cell.f??cell.v??""):"");return o}))}catch(e){reject(e)}
+ };
+ script.onerror=()=>{if(done)return;done=true;clearTimeout(timer);clean();reject(new Error("Tidak dapat membuka Google Sheets. Semak akses pembaca."))};
+ script.src=`https://docs.google.com/spreadsheets/d/${ERPH_SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(ERPH_SHEET_NAME)}&headers=1&tqx=${encodeURIComponent("out:json;responseHandler:"+cb)}`;
+ document.head.appendChild(script);
+})}
+function erphYearOf(r){return erphText(erphGet(r,["Tahun","Year"]))}
+function erphWeekOf(r){
+ const raw=erphGet(r,["Minggu_Ke","Minggu Ke","Minggu Ke-","Minggu","Week","Minggu RPH"]);
+ const m=erphText(raw).match(/\d+/);
+ return m?Number(m[0]):null;
+}
+function erphStatusOf(r){return erphText(erphGet(r,["Status","Status_RPH","Status RPH"]))||"Tidak dinyatakan"}
+function erphIdOf(r){return erphText(erphGet(r,["ID_RPH","ID RPH","ID"]))}
+function erphTeacherOf(r){return erphText(erphGet(r,["ID_Guru","ID Guru","Emel_Guru","Email_Guru","Nama_Guru","Nama Guru"]))}
+function erphPie(yearCounts){
+ const entries=Object.entries(yearCounts).filter(x=>x[1]>0).sort((a,b)=>a[0].localeCompare(b[0],"en",{numeric:true}));
+ const total=entries.reduce((n,x)=>n+x[1],0);let cursor=0;
+ const stops=entries.map(([y,n],i)=>{const start=cursor;cursor+=total?n/total*100:0;return `${ERPH_PALETTE[i%ERPH_PALETTE.length]} ${start.toFixed(2)}% ${cursor.toFixed(2)}%`});
+ const legend=entries.map(([y,n],i)=>`<div class="erph-pie-legend-row"><span class="erph-pie-swatch" style="background:${ERPH_PALETTE[i%ERPH_PALETTE.length]}"></span><span>${erphEsc(y)}</span><b>${n.toLocaleString("ms-MY")} · ${(total?n/total*100:0).toFixed(1)}%</b></div>`).join("");
+ $("erphYearPie").innerHTML=total?`<div class="erph-year-pie" style="background:conic-gradient(${stops.join(",")})" role="img" aria-label="Jumlah penghantaran mengikut tahun"></div><div class="erph-pie-legend">${legend}<div class="erph-pie-legend-row"><span></span><b>Jumlah</b><b>${total.toLocaleString("ms-MY")}</b></div></div>`:`<div class="erph-empty">Tiada data tahunan.</div>`;
+}
+function erphLineChart(values){
+ const width=760,height=220,left=34,right=18,top=24,bottom=34,plotW=width-left-right,plotH=height-top-bottom;
+ const max=Math.max(1,...values.map(v=>v.count)),n=Math.max(1,values.length);
+ const x=i=>left+(values.length<=1?plotW/2:i*plotW/(values.length-1));
+ const y=v=>top+plotH-(v/max)*plotH;
+ const ticks=4,grid=Array.from({length:ticks+1},(_,i)=>{const val=max*i/ticks,yy=y(val);return `<line class="erph-line-grid" x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}"/><text class="erph-line-label" x="${left-8}" y="${yy+3}" text-anchor="end">${Math.round(val)}</text>`}).join("");
+ const path=values.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v.count).toFixed(1)}`).join(" ");
+ const points=values.map((v,i)=>`<circle class="erph-line-dot" cx="${x(i)}" cy="${y(v.count)}" r="3.5"><title>M${v.week}: ${v.count} RPH Telah Disemak</title></circle>`).join("");
+ const labels=values.map((v,i)=>{if(values.length>24&&i%2!==0&&i!==values.length-1)return "";return `<text class="erph-line-label" x="${x(i)}" y="${height-10}" text-anchor="middle">M${v.week}</text>`}).join("");
+ $("erphReviewedLine").innerHTML=values.length?`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="RPH Telah Disemak mengikut minggu">${grid}<path class="erph-line-path" d="${path}"/>${points}${labels}</svg>`:`<div class="erph-empty">Tiada rekod RPH berstatus Telah Disemak bagi tahun ini.</div>`;
+}
+function erphWeeklyBars(values){
+ const max=Math.max(1,...values.map(v=>v.count));
+ const bars=values.map(v=>`<div class="erph-week-col" title="M${v.week}: ${v.count} penghantaran"><b class="erph-week-value">${v.count}</b><div class="erph-week-track"><div class="erph-week-fill" style="height:${Math.max(v.count?2:0,v.count/max*100).toFixed(1)}%"></div></div><span class="erph-week-label">M${v.week}</span></div>`).join("");
+ $("erphWeeklyBars").innerHTML=values.length?`<div class="erph-week-bars">${bars}</div>`:`<div class="erph-empty">Tiada data penghantaran mingguan.</div>`;
+}
+function renderErph(year){
+ const rows=erphRows.filter(r=>erphYearOf(r)===String(year));
+ const weekly={},reviewed={};
+ rows.forEach(r=>{
+  const w=erphWeekOf(r);if(!w)return;
+  weekly[w]=(weekly[w]||0)+1;
+  if(erphStatusOf(r).toLowerCase().replace(/\s+/g," ").trim()==="telah disemak")reviewed[w]=(reviewed[w]||0)+1;
+ });
+ // Use a continuous week axis from M1 through the highest week, including zero-submission weeks.
+ const maxWeek=Math.max(0,...Object.keys(weekly).map(Number),...Object.keys(reviewed).map(Number));
+ const weeks=Array.from({length:maxWeek},(_,i)=>({week:i+1,count:weekly[i+1]||0}));
+ const reviewedWeeks=Array.from({length:maxWeek},(_,i)=>({week:i+1,count:reviewed[i+1]||0}));
+ $("erphTotal").textContent=rows.length.toLocaleString("ms-MY");
+ erphLineChart(reviewedWeeks);
+ erphWeeklyBars(weeks);
+}
+async function loadErphData(){
+ erphSetState("Sedang membaca Google Sheets…");$("erphReload").disabled=true;$("erphReload").textContent="Memuatkan…";
+ try{
+  const raw=await erphGvizRead();erphRows=raw.filter(r=>erphIdOf(r));
+  if(!erphRows.length)throw new Error("Tiada rekod ID_RPH ditemui. Semak tajuk lajur dan nama helaian.");
+  const years={};erphRows.forEach(r=>{const y=erphYearOf(r)||"Tidak dinyatakan";years[y]=(years[y]||0)+1});
+  erphPie(years);
+  const sel=$("globalYearSelect");
+  if(sel){
+   const current=sel.value,available=[...new Set([...Object.keys(years), "2026","2027"])].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
+   sel.innerHTML=available.map(y=>`<option value="${erphEsc(y)}">${erphEsc(y)}</option>`).join("");
+   sel.value=available.includes(current)?current:(available.includes("2027")?"2027":available[available.length-1]);
+  }
+  renderErph(sel?.value||"2027");
+  erphSetState(`${erphRows.length.toLocaleString("ms-MY")} rekod dimuatkan`);
+ }catch(e){
+  erphSetState("Sumber tidak dapat dibaca",true);
+  ["erphYearPie","erphReviewedLine","erphWeeklyBars"].forEach(id=>$(id).innerHTML=`<div class="erph-empty">${erphEsc(e.message)}<br><br>Pastikan helaian dikongsi dengan akses pembaca yang sesuai.</div>`);
+  console.error("eRPH Insight",e);
+ }finally{$("erphReload").disabled=false;$("erphReload").textContent="Muat Semula Data"}
+}
+$("globalYearSelect")?.addEventListener("change",e=>{if(erphRows.length)renderErph(e.target.value)});
+$("erphReload")?.addEventListener("click",loadErphData);
+loadErphData();
+
+
+
+// MyEASy Insight — Google Sheets read-only analytics
+const MYEASY_SHEET_ID="1NJXxUEaER1BjiCgOjgo2nvC4k6RIrondfYh0wtUOFTk";
+const MYEASY_TABS={pbd:"pbd",penilaian:"penilaian"};
+const MYEASY_COLORS=["#7655a6","#e58b75","#49a89a","#e0b15d","#8c79b8","#6c91bd"];
+let myData={pbd:[],penilaian:[]},mySource="penilaian";
+const mySubjects={pbd:["BM","BI","MM","SAINS","SEJ","PAI","PM","RBT","AR","PSV","PMZ","PJPK"],penilaian:["BM","BI","MT","SN","SEJ","PJPK","PSV","MZ","BA","PAI/PM","RBT"]};
+function myNorm(s){return String(s??"").trim()}
+function myKey(s){return myNorm(s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+function myEsc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function mySetState(t,err=false){const e=$("myeasySourceState");if(e){e.textContent=t;e.classList.toggle("error",err)}}
+function myReadTab(tab){return new Promise((resolve,reject)=>{
+ const cb="sageMyEasy_"+tab+"_"+Date.now(),sc=document.createElement("script");let done=false;
+ const clean=()=>{sc.remove();try{delete window[cb]}catch(e){window[cb]=undefined}};
+ const timer=setTimeout(()=>{if(done)return;done=true;clean();reject(new Error("Sambungan Google Sheets tamat masa."))},25000);
+ window[cb]=p=>{if(done)return;done=true;clearTimeout(timer);clean();if(p?.status==="error"){reject(new Error(p.errors?.[0]?.detailed_message||"Ralat Google Sheets"));return}
+ try{const heads=(p.table.cols||[]).map(c=>myNorm(c.label||c.id));resolve((p.table.rows||[]).map(row=>{const o={};(row.c||[]).forEach((c,i)=>o[heads[i]]=c?(c.f??c.v??""):"");return o}))}catch(e){reject(e)}};
+ sc.onerror=()=>{if(done)return;done=true;clearTimeout(timer);clean();reject(new Error("Tidak dapat membaca helaian "+tab+". Semak kebenaran akses."))};
+ sc.src=`https://docs.google.com/spreadsheets/d/${MYEASY_SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(tab)}&headers=1&tqx=${encodeURIComponent("out:json;responseHandler:"+cb)}`;document.head.appendChild(sc);
+})}
+function myGet(r,name){const k=Object.keys(r||{}).find(x=>myKey(x)===myKey(name));return k===undefined?"":r[k]}
+function myRowsFor(source){return myData[source]||[]}
+function myUnique(rows,key){return [...new Set(rows.map(r=>myNorm(myGet(r,key))).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ms",{numeric:true}))}
+function myBuildFilters(){
+ const yearSel=$("myYear"),years=[...new Set([...myUnique(myData.pbd,"Tahun"),...myUnique(myData.penilaian,"Tahun")])].sort((a,b)=>b.localeCompare(a,"en",{numeric:true}));
+ yearSel.innerHTML=years.map(y=>`<option value="${myEsc(y)}">${myEsc(y)}</option>`).join("");
+ yearSel.value=years.includes("2027")?"2027":(years[0]||"");
+ myUpdateDependentFilters();
+}
+function myUpdateDependentFilters(){
+ const year=$("myYear").value,rows=myRowsFor(mySource).filter(r=>myNorm(myGet(r,"Tahun"))===year);
+ const types=myUnique(rows,"Jenis Ujian"),classes=myUnique(rows,"Kelas"),subs=mySubjects[mySource];
+ const fill=(id,values,first)=>{const el=$(id),old=el.value;el.innerHTML=`<option value="">${first}</option>`+values.map(v=>`<option value="${myEsc(v)}">${myEsc(v)}</option>`).join("");el.value=values.includes(old)?old:"";el.disabled=!values.length};
+ fill("myType",types,"Semua jenis ujian");fill("myClass",classes,"Semua kelas");fill("mySubject",subs,"Semua mata pelajaran");
+ myRender();
+}
+function myFilterRows(){
+ const year=$("myYear").value,type=$("myType").value,cls=$("myClass").value;
+ return myRowsFor(mySource).filter(r=>myNorm(myGet(r,"Tahun"))===year&&(!type||myNorm(myGet(r,"Jenis Ujian"))===type)&&(!cls||myNorm(myGet(r,"Kelas"))===cls));
+}
+function myPie(elId,entries){
+ const valid=entries.filter(x=>x[1]>0),total=valid.reduce((n,x)=>n+x[1],0);let cur=0;
+ const stops=valid.map((x,i)=>{const s=cur;cur+=total?x[1]/total*100:0;return `${MYEASY_COLORS[i%MYEASY_COLORS.length]} ${s}% ${cur}%`});
+ const legend=valid.map((x,i)=>`<div class="my-legend-row"><span class="my-swatch" style="background:${MYEASY_COLORS[i%MYEASY_COLORS.length]}"></span><span>${myEsc(x[0])}</span><b>${x[1]} · ${(total?x[1]/total*100:0).toFixed(1)}%</b></div>`).join("");
+ $(elId).innerHTML=total?`<div class="my-donut" style="background:conic-gradient(${stops.join(",")})"></div><div class="my-legend">${legend}</div>`:`<div class="my-empty">Tiada data untuk pilihan penapis ini.</div>`;
+}
+function myBars(elId,entries,format="number"){
+ const max=Math.max(1,...entries.map(x=>x[1]));
+ $(elId).innerHTML=entries.length?`<div class="my-bars">${entries.map((x,i)=>`<div class="my-bar-row"><span class="my-bar-label">${myEsc(x[0])}</span><div class="my-bar-track"><div class="my-bar-fill" style="width:${(x[1]/max*100).toFixed(1)}%;background:${MYEASY_COLORS[i%MYEASY_COLORS.length]}"></div></div><b class="my-bar-value">${format==="pct"?x[1].toFixed(1)+"%":x[1]}</b></div>`).join("")}</div>`:`<div class="my-empty">Tiada data.</div>`;
+}
+function myScore(v){if(v===""||v===null||v===undefined)return null;let n=Number(String(v).replace("%","").trim());if(!Number.isFinite(n))return null;if(n>100&&n<=10000)n=n/100;return n}
+function myGrade(score){if(score>=82)return 1;if(score>=66)return 2;if(score>=50)return 3;if(score>=35)return 4;if(score>=20)return 5;return 6}
+function myRender(){
+ const rows=myFilterRows(),subject=$("mySubject").value;
+ $("myAssessmentView").hidden=mySource!=="penilaian";$("myPbdView").hidden=mySource!=="pbd";
+ if(mySource==="penilaian"){
+  const subjects=mySubjects.penilaian;
+  const selected=subject?subjects.filter(s=>s===subject):subjects;
+  const scores=[];rows.forEach(r=>selected.forEach(s=>{const n=myScore(myGet(r,s));if(n!==null)scores.push({score:n,grade:myGrade(n)})}));
+  const total=scores.length,pass=scores.filter(x=>x.grade<=5).length,fail=scores.filter(x=>x.grade===6).length,gpmp=total?scores.reduce((n,x)=>n+x.grade,0)/total:null;
+  $("myCount").textContent=total.toLocaleString("ms-MY");$("myPass").textContent=pass.toLocaleString("ms-MY");$("myFail").textContent=fail.toLocaleString("ms-MY");$("myGpmp").textContent=gpmp===null?"—":gpmp.toFixed(2);
+  myPie("myPassPie",[["Lulus",pass],["Gagal",fail]]);
+  myBars("myPassBars",[["Lulus",total?pass/total*100:0],["Gagal",total?fail/total*100:0]],"pct");
+  $("myGpmpView").innerHTML=gpmp===null?'<div class="my-empty">Tiada markah untuk dikira.</div>':`<div class="my-gpmp-value">${gpmp.toFixed(2)}</div><div class="my-gpmp-explain">Purata mata gred bagi ${total} markah mata pelajaran yang tersedia.<br>A=1 · B=2 · C=3 · D=4 · E=5 · F=6</div>`;
+ }else{
+  const subjects=subject?[subject]:mySubjects.pbd,counts=Array(6).fill(0);let n=0;
+  rows.forEach(r=>subjects.forEach(s=>{const v=myNorm(myGet(r,s)).toUpperCase(),m=v.match(/TP\s*([1-6])/);if(m){counts[Number(m[1])-1]++;n++}}));
+  $("myCount").textContent=n.toLocaleString("ms-MY");$("myPass").textContent="—";$("myFail").textContent="—";$("myGpmp").textContent="—";
+  const entries=counts.map((v,i)=>["TP"+(i+1),v]);myBars("myPbdBars",entries);myPie("myPbdPie",entries);
+ }
+}
+async function myLoad(){
+ mySetState("Sedang membaca Google Sheets…");$("myeasyReload").disabled=true;
+ try{const [pbd,pen]=await Promise.all([myReadTab("pbd"),myReadTab("penilaian")]);myData={pbd,penilaian:pen};myBuildFilters();mySetState(`pbd: ${pbd.length.toLocaleString("ms-MY")} · penilaian: ${pen.length.toLocaleString("ms-MY")} rekod`)}
+ catch(e){mySetState("Sumber tidak dapat dibaca",true);$("myAssessmentView").innerHTML=`<div class="my-empty">${myEsc(e.message)}</div>`;console.error("MyEASy Insight",e)}
+ finally{$("myeasyReload").disabled=false}
+}
+$("myYear")?.addEventListener("change",myUpdateDependentFilters);
+["myType","myClass","mySubject"].forEach(id=>$(id)?.addEventListener("change",myRender));
+document.querySelectorAll("[data-mysource]").forEach(b=>b.addEventListener("click",()=>{mySource=b.dataset.mysource;document.querySelectorAll("[data-mysource]").forEach(x=>x.classList.toggle("active",x===b));myUpdateDependentFilters()}));
+$("myeasyReload")?.addEventListener("click",myLoad);
+myLoad();
+
 </script>
 
 </body></html>
