@@ -286,6 +286,28 @@
 .sagessa-frame-toolbar a:hover{background:#ffffff35}
 .sagessa-frame-wrap iframe{display:block;width:100%;height:calc(100vh - 245px);min-height:680px;border:0;background:#f5f7fb}
 .sagessa-footnote{font-size:10px;color:var(--muted);line-height:1.6;margin:10px 2px 0}
+/* eHadir embedded module - same full-width treatment as SAGESSA */
+.ehadir-frame-wrap{border-color:#cdebe5}
+.ehadir-frame-toolbar{background:linear-gradient(100deg,#075b57,#159b89)}
+.ehadir-frame-toolbar .sagessa-live-dot{background:#86efac;box-shadow:0 0 0 4px #86efac30}
+/* Kehadiran sidebar submenu and full-width module layout */
+.nav-group{margin:3px 0}
+.nav-group>a{margin:0}
+.nav-submenu{display:none;gap:4px;margin:5px 0 8px 29px;padding-left:10px;border-left:1px solid #ffffff30}
+.nav-group.open>.nav-submenu{display:grid}
+.nav-group>a[aria-expanded="true"] .attendance-chevron{transform:rotate(180deg)}
+.attendance-chevron{margin-left:auto;font-size:10px;opacity:.75;transition:transform .2s ease}
+.nav-submenu button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:0;border-radius:8px;padding:9px 10px;background:#ffffff0b;color:#c7d3e8;font-size:11px;font-weight:700;cursor:pointer}
+.nav-submenu button.active{color:#fff;background:linear-gradient(110deg,#3168bd,#24518f);box-shadow:0 3px 10px #0002}
+.nav-submenu button[data-att-tab="guru-att"].active{background:linear-gradient(110deg,#16a085,#087f72)}
+.nav-submenu button:hover{background:#ffffff20;color:#fff}
+.topright.attendance-mode .year-label,.topright.attendance-mode #globalYearSelect{display:none!important}
+#page-kehadiran .sectionhead,#page-kehadiran .domain-intro{display:none}
+#page-kehadiran .insight-section{margin:0}
+#page-kehadiran .sagessa-frame-wrap{margin:0;border-radius:14px;min-height:calc(100vh - 105px)}
+#page-kehadiran .sagessa-frame-wrap iframe{height:calc(100vh - 155px);min-height:650px}
+#page-kehadiran .sagessa-footnote{display:none}
+@media(max-width:720px){.nav-submenu{margin-left:0;padding-left:0;border-left:0}.nav-submenu button{justify-content:center;font-size:0;padding:8px 3px}.nav-submenu button:before{content:'•';font-size:14px}.nav-group>a{justify-content:center}}
 /* Lively, colourful button system */
 button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
 button:not(:disabled):hover{filter:brightness(1.07) saturate(1.15);transform:translateY(-1px);box-shadow:0 5px 13px rgba(25,45,78,.14)}
@@ -327,7 +349,13 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
   <a class="active" href="#profil" data-page="profil"><span class="ico">⌂</span><span>Profil Sekolah</span></a>
   <a href="#enrolmen" data-page="enrolmen"><span class="ico">▦</span><span>Enrolmen Murid</span></a>
   <a href="#akademik" data-page="akademik"><span class="ico">▤</span><span>Akademik</span></a>
-  <a href="#kehadiran" data-page="kehadiran"><span class="ico">◷</span><span>Kehadiran</span></a>
+  <div class="nav-group">
+   <a href="#kehadiran" data-page="kehadiran" aria-expanded="false" aria-controls="attendanceSubmenu"><span class="ico">◷</span><span>Kehadiran</span><span class="attendance-chevron">▾</span></a>
+   <div class="nav-submenu" id="attendanceSubmenu" aria-label="Submenu Kehadiran">
+    <button type="button" class="active" data-att-tab="murid-att">◉ <span>Kehadiran Murid</span></button>
+    <button type="button" data-att-tab="guru-att">✚ <span>Kehadiran Guru</span></button>
+   </div>
+  </div>
   <a href="#kokurikulum" data-page="kokurikulum"><span class="ico">⚑</span><span>Kokurikulum</span></a>
  </nav>
  <div class="navlabel">PENGURUSAN SUMBER</div>
@@ -537,7 +565,7 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
 </section>
 <section class="page-view" id="page-kehadiran" data-view="kehadiran">
 <div class="sectionhead"><div><h2>Kehadiran</h2><p>Pusat analitik kehadiran murid dan guru dengan dataset serta kaedah pengiraan berasingan.</p></div><span class="pill">SAGESSA + eHADIR</span></div>
-<div class="subnav" data-tabs="kehadiran"><button class="active" data-tab="murid-att">Kehadiran Murid</button><button data-tab="guru-att">Kehadiran Guru</button></div>
+
 <div class="insight-section active" id="murid-att">
  <div class="domain-intro"><div><h3>SAGESSA · Analisis Kehadiran Murid</h3><p>Modul kendiri yang membaca rekod transaksi daripada Firestore <b>panitia-5be3a / attendance</b>. Paparan ini beroperasi secara baca sahaja.</p></div><span class="status-audited">MODUL BERASINGAN · READ ONLY</span></div>
  <div class="sagessa-frame-wrap">
@@ -546,15 +574,15 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
  </div>
  <p class="sagessa-footnote">SAGESSA kekal sebagai aplikasi berasingan. Ia tidak menggunakan sesi log masuk atau Master Data SAGE 2.0 dan tidak menyediakan fungsi tambah, edit atau padam rekod.</p>
 </div>
-<div class="insight-section" id="guru-att"><div class="domain-intro"><div><h3>Kehadiran Guru</h3><p>eHadir · Firestore <b>panitia-5be3a / teacher_attendance</b>.</p></div><span class="status-audited">STRUKTUR DIAUDIT</span></div><div class="placeholder-note">Analitik akan menggunakan rekod teacher_attendance sahaja bagi skop yang telah ditetapkan. Data kehadiran murid tidak dicampurkan dengan data guru.</div><div class="att-live" id="teacherLivePanel"><div class="att-live-head"><h3>Statistik Kehadiran Guru</h3><div style="display:flex;gap:8px;align-items:center"><label for="teacherYearSelect" style="font-size:11px;color:var(--muted);font-weight:700">TAHUN REKOD</label><select id="teacherYearSelect" aria-label="Tahun rekod kehadiran guru" style="padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff"><option value="">Tahun</option></select><span class="pill" id="teacherLiveState">Menyediakan sambungan…</span></div></div><div class="att-live-grid"><div class="att-live-stat"><small>Jumlah rekod</small><b id="teacherTotal">—</b></div><div class="att-live-stat"><small>Hari / tarikh direkodkan</small><b id="teacherDays">—</b></div><div class="att-live-stat"><small>Kumpulan calon pendua</small><b id="teacherDupes">—</b></div><div class="att-live-stat"><small>Tarikh tidak sah</small><b id="teacherBadDates">—</b></div></div><p id="teacherBreakdown">Statistik agregat akan dipaparkan selepas pentadbir menerbitkan laporan.</p>
-<div class="daily-analysis" id="teacherDailyAnalysis" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
- <h4 style="margin:0 0 12px">Analisis Kehadiran Mengikut Tarikh</h4>
- <div class="daily-filters" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end">
-  <label style="font-size:12px;font-weight:700">Tarikh analisis<input id="teacherDateFilter" type="date" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px"></label>
-  <button id="teacherRunDaily" type="button" style="padding:11px 16px;border:0;border-radius:9px;background:var(--navy);color:white;font-weight:800;cursor:pointer">Jana Analisis</button>
+<div class="insight-section" id="guru-att">
+ <div class="sagessa-frame-wrap ehadir-frame-wrap">
+  <div class="sagessa-frame-toolbar ehadir-frame-toolbar">
+   <div><span class="sagessa-live-dot"></span><b>eHADIR</b><small>Pengurusan dan Analisis Kehadiran Guru</small></div>
+   <a href="https://skabanggesa.github.io/ehadir/admin.html" target="_blank" rel="noopener noreferrer">Buka dalam tab baharu ↗</a>
+  </div>
+  <iframe id="ehadirFrame" src="https://skabanggesa.github.io/ehadir/admin.html" title="eHadir - Kehadiran Guru" loading="lazy" allow="fullscreen"></iframe>
  </div>
- <div id="teacherDailyResult" style="margin-top:14px"></div>
-</div></div></div>
+</div>
 </section>
 <section class="page-view" id="page-kokurikulum" data-view="kokurikulum">
 <div class="sectionhead"><div><h2>Kokurikulum</h2><p>Pusat analitik kokurikulum bersepadu: Master Data SAGE 2.0 dan rekod operasi KMS.</p></div><span class="pill">PORTAL-8368 + KMS</span></div>
@@ -620,10 +648,39 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
  function showPage(name){
    views.forEach(v=>v.classList.toggle('active',v.dataset.view===name));
    links.forEach(a=>a.classList.toggle('active',a.dataset.page===name));
-   if(crumb) crumb.innerHTML='SAGE INSIGHT / <b>'+ (names[name]||'Profil Sekolah') +'</b>';
+   if(crumb) crumb.innerHTML='SAGE INSIGHT / <b>'+ (names[name]||'Profil Sekolah') +'</b>' + (name==='kehadiran' ? ' / <span id="attendanceCrumb">Kehadiran Murid</span>' : '');
+   const topRight=document.querySelector('.topright');
+   if(topRight) topRight.classList.toggle('attendance-mode',name==='kehadiran');
    window.scrollTo({top:0,behavior:'smooth'});
  }
- links.forEach(a=>a.addEventListener('click',function(e){e.preventDefault();showPage(this.dataset.page||'profil')}));
+ links.forEach(a=>a.addEventListener('click',function(e){
+   e.preventDefault();
+   const page=this.dataset.page||'profil';
+   if(page==='kehadiran'){
+     const group=this.closest('.nav-group');
+     const willOpen=!group.classList.contains('open');
+     group.classList.toggle('open',willOpen);
+     this.setAttribute('aria-expanded',String(willOpen));
+     if(willOpen){
+       showPage('kehadiran');
+       const active=document.querySelector('[data-att-tab].active');
+       const tab=active?.dataset.attTab||'murid-att';
+       document.querySelectorAll('#page-kehadiran .insight-section').forEach(sec=>sec.classList.toggle('active',sec.id===tab));
+     }
+     return;
+   }
+   showPage(page);
+ }));
+ const attendanceButtons=[...document.querySelectorAll('[data-att-tab]')];
+ attendanceButtons.forEach(btn=>btn.addEventListener('click',()=>{
+   showPage('kehadiran');
+   const tab=btn.dataset.attTab;
+   document.querySelectorAll('#page-kehadiran .insight-section').forEach(sec=>sec.classList.toggle('active',sec.id===tab));
+   attendanceButtons.forEach(b=>b.classList.toggle('active',b===btn));
+   const label=btn.textContent.trim().replace(/^[◉✚]\s*/, '');
+   const crumbLabel=document.getElementById('attendanceCrumb');
+   if(crumbLabel) crumbLabel.textContent=label;
+ }));
  document.querySelectorAll('.subnav').forEach(nav=>{
    const buttons=[...nav.querySelectorAll('button[data-tab]')];
    buttons.forEach(btn=>btn.addEventListener('click',()=>{
