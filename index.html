@@ -607,12 +607,12 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
 <div class="source"><div class="sourcehead"><b>SAGE 2.0 · Master Data</b><span class="status-audited">DIAUDIT</span></div><p>Identiti murid, kelas, unit, keahlian mengikut tahun dan maklumat berkaitan yang telah diaudit dalam portal-8368.</p><div class="sourcefoot">Firestore: portal-8368</div></div>
 </section>
 <div class="att-live" id="attendancePublisher">
- <div class="att-live-head"><div><h3>Pusat Penerbitan Statistik Kehadiran</h3><p style="margin:5px 0 0">Pengurusan dilindungi oleh akaun Firebase pentadbir yang ditetapkan.</p></div><span class="pill" id="publisherAuthState">Belum disahkan</span></div>
- <div id="publisherLoginArea"><p>Log masuk menggunakan e-mel dan kata laluan akaun pentadbir Firebase. Pengunjung biasa tidak perlu log masuk.</p><div class="att-live-actions"><input id="publisherEmail" type="email" autocomplete="username" placeholder="E-mel pentadbir" style="padding:10px;border:1px solid var(--line);border-radius:8px;min-width:210px"><input id="publisherPassword" type="password" autocomplete="current-password" placeholder="Kata laluan" style="padding:10px;border:1px solid var(--line);border-radius:8px;min-width:180px"><button class="att-btn" id="publisherLoginBtn">Log masuk pentadbir</button></div></div>
- <div id="publisherAdminArea" hidden><p>Akaun pentadbir disahkan. Proses ini membaca semua dokumen dalam dua koleksi sumber, mengira statistik agregat dan menerbitkan satu dokumen bagi setiap tahun. Tiada data individu diterbitkan.</p><div class="att-live-actions"><button class="att-btn" id="runAttendanceAuditBtn">Audit & Terbitkan Statistik</button><button class="att-btn secondary" id="publisherLogoutBtn">Keluar</button></div></div>
- <div class="att-note">Sumber: attendance dan teacher_attendance sahaja. Proses penerbitan memerlukan Firestore Rules yang telah dikunci dengan betul. Jangan aktifkan kepada pengguna awam sebelum Rules diuji.</div><div class="att-msg" id="publisherMessage" role="status">Sambungan belum dimulakan.</div>
+ <div class="att-live-head"><div><h3>Pusat Penerbitan Data Kokurikulum</h3><p style="margin:5px 0 0">Penerbitan dataset Pengurusan Unit dilindungi oleh dua UID Super Admin yang telah ditetapkan.</p></div><span class="pill" id="publisherAuthState">Belum disahkan</span></div>
+ <div id="publisherLoginArea"><p>Log masuk menggunakan e-mel dan kata laluan Super Admin. Sistem mengesahkan identiti dalam kedua-dua projek Firebase: portal-8368 dan panitia-5be3a.</p><div class="att-live-actions"><input id="publisherEmail" type="email" autocomplete="username" placeholder="E-mel Super Admin" style="padding:10px;border:1px solid var(--line);border-radius:8px;min-width:210px"><input id="publisherPassword" type="password" autocomplete="current-password" placeholder="Kata laluan" style="padding:10px;border:1px solid var(--line);border-radius:8px;min-width:180px"><button class="att-btn" id="publisherLoginBtn">Log masuk Super Admin</button></div></div>
+ <div id="publisherAdminArea" hidden><p>Akaun Super Admin disahkan dalam kedua-dua projek. Proses membaca keahlian murid dan penugasan guru tahun 2027 daripada portal-8368, kemudian menerbitkan nama guru, nama murid, kelas dan unit ke dataset khas paparan umum.</p><div class="att-live-actions"><button class="att-btn" id="publishKokurikulumBtn">Audit & Terbitkan Data Kokurikulum 2027</button><button class="att-btn secondary" id="publisherLogoutBtn">Keluar</button></div></div>
+ <div class="att-note">Sumber: portal-8368 / student_unit_memberships dan teacher_unit_assignments. Pengunjung awam hanya membaca kokurikulum_analytics_public/2027; koleksi induk tidak dibuka kepada anonymous.</div><div class="att-msg" id="publisherMessage" role="status">Sambungan belum dimulakan.</div>
 </div>
-<div class="placeholder-note" style="margin-top:15px">Audit membaca terus koleksi attendance dan teacher_attendance apabila pentadbir menjalankan penerbitan. Paparan awam hanya membaca statistik agregat yang diterbitkan.</div>
+<div class="placeholder-note" style="margin-top:15px">Penerbitan mengemas kini satu dokumen dataset awam. Jalankan semula selepas perubahan keahlian atau penugasan guru.</div>
 </section>
 <div class="att-reminder-backdrop" id="attendanceReminder" role="dialog" aria-modal="true" aria-labelledby="attendanceReminderTitle">
  <div class="att-reminder-modal">
@@ -1131,27 +1131,28 @@ $("publisherLoginBtn")?.addEventListener("click",async()=>{
  finally{btn.disabled=false;$("publisherPassword").value="";}
 });
 $("publisherLogoutBtn")?.addEventListener("click",async()=>{adminReady=false;await Promise.allSettled([signOut(auth),signOut(portalAuth)]);showAdmin(false);setPublisherState("Sesi ditamatkan");await startVisitor();});
-$("runAttendanceAuditBtn")?.addEventListener("click",async()=>{
- if(!adminReady||auth.currentUser?.uid!==PANITIA_ADMIN_UID||portalAuth.currentUser?.uid!==PORTAL_ADMIN_UID){msg("Sesi pentadbir tidak sah. Log masuk semula.","error");return;}
- const btn=$("runAttendanceAuditBtn");btn.disabled=true;
+$("publishKokurikulumBtn")?.addEventListener("click",async()=>{
+ if(!adminReady||auth.currentUser?.uid!==PANITIA_ADMIN_UID||portalAuth.currentUser?.uid!==PORTAL_ADMIN_UID){msg("Sesi Super Admin tidak sah. Log masuk semula menggunakan akaun yang dibenarkan dalam kedua-dua projek.","error");return;}
+ const btn=$("publishKokurikulumBtn");btn.disabled=true;
  try{
-  msg("Membaca koleksi attendance…");
-  const students=await readAll("attendance",n=>msg(`Membaca attendance… ${n.toLocaleString("ms-MY")} dokumen`));
-  msg("Membaca koleksi teacher_attendance…");
-  const teachers=await readAll("teacher_attendance",n=>msg(`Membaca teacher_attendance… ${n.toLocaleString("ms-MY")} dokumen`));
-  const studentYears=aggregate(students,"student"),teacherYears=aggregate(teachers,"teacher");
-  const years=[...new Set([...studentYears,...teacherYears].map(x=>String(x.year)).filter(y=>/^\d{4}$/.test(y)))];
-  const masterByYear={};
-  for(const year of years){msg(`Membaca Master Data portal-8368 bagi ${year}…`);masterByYear[year]=await readMasterData(year);}
-  const publish=async(items,coll,source)=>{for(const item of items){await setDoc(doc(db,coll,String(item.year)),{...item,masterData:masterByYear[String(item.year)]||null,publishedAt:serverTimestamp(),sourceCollection:source,schemaVersion:2});}};
-  await publish(studentYears,"sage_insight_attendance_public","attendance");
-  await publish(teacherYears,"sage_insight_teacher_attendance_public","teacher_attendance");
-  const m26=masterByYear["2026"];
-  msg(`Selesai. Rekod kehadiran: ${students.length.toLocaleString("ms-MY")} murid dan ${teachers.length.toLocaleString("ms-MY")} guru. Master Data 2026: ${m26?m26.totalStudents+" murid / "+m26.totalTeachers+" guru":"tiada rekod tahun 2026"}.`,`good`);
-  await loadPublic();
-  attendanceReminderDismissed=false;
-  $("attendanceReminder")?.classList.remove("show");
- }catch(e){console.error(e);msg("Audit/penerbitan gagal: "+(e.code||e.message)+". Semak Firestore Rules dan kebenaran akaun pentadbir.","error");}
+  msg("Mengaudit student_unit_memberships tahun 2027…");
+  const [memberSnap,teacherSnap]=await Promise.all([
+   getDocs(query(collection(portalDb,"student_unit_memberships"),where("year","==","2027"))),
+   getDocs(query(collection(portalDb,"teacher_unit_assignments"),where("year","==","2027")))
+  ]);
+  const active=d=>String(d.status||"").trim().toLowerCase()==="active"&&String(d.year||"")==="2027";
+  const memberships=memberSnap.docs.map(d=>({id:d.id,...d.data()})).filter(active).map(d=>({unitId:d.unitId||"",unitName:d.unitName||d.unit||"",category:d.category||d.unitType||"",studentId:d.studentId||d.id_murid||"",studentName:d.studentName||d.name||"",className:d.className||d.kelas||"",year:"2027",status:"active"}));
+  const assignments=teacherSnap.docs.map(d=>({id:d.id,...d.data()})).filter(active).map(d=>({unitId:d.unitId||"",unitName:d.unitName||d.unit||"",category:d.category||d.unitType||"",teacherId:d.teacherId||"",teacherName:d.teacherName||d.name||"",role:d.role||"",year:"2027",status:"active"}));
+  if(!memberships.length&&!assignments.length)throw new Error("Tiada rekod aktif tahun 2027 ditemui dalam kedua-dua koleksi sumber.");
+  msg(`Menerbitkan ${memberships.length.toLocaleString("ms-MY")} keahlian dan ${assignments.length.toLocaleString("ms-MY")} penugasan guru…`);
+  await setDoc(doc(portalDb,"kokurikulum_analytics_public","2027"),{
+   year:"2027",memberships,assignments,
+   summary:{membershipRecords:memberships.length,teacherAssignments:assignments.length,unitCount:new Set([...memberships,...assignments].map(x=>x.unitId||String(x.unitName).toLowerCase()).filter(Boolean)).size},
+   publishedAt:serverTimestamp(),publishedByUid:portalAuth.currentUser.uid,schemaVersion:1
+  });
+  msg(`Berjaya diterbitkan. ${memberships.length.toLocaleString("ms-MY")} keahlian, ${assignments.length.toLocaleString("ms-MY")} penugasan guru.`,"good");
+  await loadKokurikulumUnitData();
+ }catch(e){console.error("Penerbitan Kokurikulum",e);msg("Penerbitan Kokurikulum gagal: "+(e.code||e.message)+". Semak Rules sumber dan write access kokurikulum_analytics_public/2027.","error");}
  finally{btn.disabled=false;}
 });
 
@@ -1186,29 +1187,26 @@ function koRenderUnitDetail(u){const box=$("koUnitDetail");if(!u){box.hidden=tru
 }
 function koPopulateFilters(){const units=koBuildUnits(),cats=[...new Set(units.map(u=>u.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ms"));const cat=$("koUnitCategory"),unit=$("koUnitSelect");cat.innerHTML='<option value="">Semua kategori</option>'+cats.map(x=>`<option value="${koEsc(x)}">${koEsc(x)}</option>`).join("");unit.innerHTML='<option value="">Semua unit</option>'+units.map(x=>`<option value="${koEsc(x.key)}">${koEsc(x.name)}</option>`).join("");}
 async function loadKokurikulumUnitData(){
- koSetState("Sedang membaca data Firestore 2027…");$("koUnitChart").innerHTML='<div class="ko-empty">Sedang memuatkan data keahlian 2027…</div>';
+ koSetState("Membaca dataset Kokurikulum awam 2027…");$("koUnitChart").innerHTML='<div class="ko-empty">Sedang memuatkan dataset keahlian 2027…</div>';
  try{
   if(!portalAuth.currentUser)await signInAnonymously(portalAuth);
-  const [memberSnap,teacherSnap]=await Promise.all([
-   getDocs(query(collection(portalDb,"student_unit_memberships"),where("year","==",KO_UNIT_YEAR))),
-   getDocs(query(collection(portalDb,"teacher_unit_assignments"),where("year","==",KO_UNIT_YEAR)))
-  ]);
-  koUnitMemberships=memberSnap.docs.map(d=>({id:d.id,...d.data()})).filter(koActive);
-  koUnitAssignments=teacherSnap.docs.map(d=>({id:d.id,...d.data()})).filter(koActive);
+  const published=await getDoc(doc(portalDb,"kokurikulum_analytics_public",KO_UNIT_YEAR));
+  if(!published.exists())throw new Error("Dataset Kokurikulum 2027 belum diterbitkan oleh Super Admin.");
+  const data=published.data()||{};
+  koUnitMemberships=Array.isArray(data.memberships)?data.memberships.filter(koActive):[];
+  koUnitAssignments=Array.isArray(data.assignments)?data.assignments.filter(koActive):[];
   koPopulateFilters();koRenderUnitChart();
   const unitCount=koBuildUnits().length,memberCount=koUnitMemberships.length;
-  koSetState(`${unitCount} unit · ${memberCount.toLocaleString("ms-MY")} rekod keahlian · ${koUnitAssignments.length} penugasan guru`);
- }catch(e){console.error("Kokurikulum Pengurusan Unit",e);koSetState("Data tidak dapat dibaca: "+(e.code||e.message),true);$("koUnitChart").innerHTML='<div class="ko-empty">Sambungan data Pengurusan Unit gagal. Semak Firestore Rules untuk bacaan awam bagi koleksi yang dibenarkan.</div>';$("koUnitDetail").hidden=true;}
+  koSetState(`${unitCount} unit · ${memberCount.toLocaleString("ms-MY")} rekod keahlian · ${koUnitAssignments.length} penugasan guru · Dataset diterbitkan`);
+ }catch(e){console.error("Kokurikulum Pengurusan Unit",e);koSetState("Dataset tidak dapat dibaca: "+(e.code||e.message),true);$("koUnitChart").innerHTML='<div class="ko-empty">Dataset belum diterbitkan atau akses bacaan awam belum dibenarkan.</div>';$("koUnitDetail").hidden=true;}
 }
 $("koUnitCategory")?.addEventListener("change",()=>{koUnitSelected="";$("koUnitSelect").value="";koRenderUnitChart();});
 $("koUnitSelect")?.addEventListener("change",e=>{koUnitSelected=e.target.value;koRenderUnitChart();});
 
 showAdmin(false);
 startVisitor();
-onAuthStateChanged(auth,user=>{
- if(user?.uid===PANITIA_ADMIN_UID){adminReady=false;showAdmin(false);setPublisherState("Sila sahkan kedua-dua projek Firebase");}
- else if(user){adminReady=false;showAdmin(false);}
-});
+// Admin state is controlled by the dual-project login/logout handlers above.
+
 
 // eRPH INSIGHT — read-only Google Sheets analytics
 
