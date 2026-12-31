@@ -422,6 +422,12 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
  .sidebar:not(.is-collapsed) .nav a{font-size:13px;min-height:50px}
 }
 
+
+.att-monthly-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.att-monthly-card{min-width:0;border:1px solid var(--line);border-radius:12px;padding:13px;background:#f8faff;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.att-monthly-card .att-note{width:100%;min-height:48px}
+@media(max-width:650px){.att-monthly-grid{grid-template-columns:1fr}.att-monthly-card .att-btn{width:100%}}
+
 </style></head><body>
 
 <div id="sageSplash" aria-label="SAGE INSIGHT sedang dimulakan">
@@ -704,6 +710,21 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
  <div class="att-note">Sumber: portal-8368 / student_unit_memberships dan teacher_unit_assignments. Pengunjung awam hanya membaca kokurikulum_analytics_public/2027; koleksi induk tidak dibuka kepada anonymous.</div><div class="att-msg" id="publisherMessage" role="status">Sambungan belum dimulakan.</div>
 </div>
 <div class="placeholder-note" style="margin-top:15px">Penerbitan mengemas kini satu dokumen dataset awam. Jalankan semula selepas perubahan keahlian atau penugasan guru.</div>
+
+<div class="att-live" id="monthlyAttendancePublisher" style="margin-top:15px">
+ <div class="att-live-head"><div><h3>Pusat Audit & Penerbitan Statistik Kehadiran</h3><p style="margin:5px 0 0">Audit dan penerbitan bulanan SAGESSA (murid) serta eHadir (guru) secara berasingan.</p></div><span class="pill" id="monthlyAttendanceState">Menunggu Super Admin</span></div>
+ <p>Gunakan sesi Super Admin yang sama. Pilih bulan operasi, jalankan audit, kemudian terbitkan setiap dataset yang telah disemak.</p>
+ <div class="att-live-actions">
+  <label style="font-size:11px">Bulan operasi <input id="attendancePublishMonth" type="month" style="padding:10px;border:1px solid var(--line);border-radius:8px"></label>
+  <button class="att-btn" id="auditMonthlyAttendanceBtn" disabled>Audit Kehadiran Bulanan</button>
+ </div>
+ <div class="att-monthly-grid">
+  <div class="att-monthly-card"><b>SAGESSA · Kehadiran Murid</b><div id="studentMonthlyAuditResult" class="att-note">Belum diaudit untuk bulan dipilih.</div><button class="att-btn" id="publishStudentAttendanceBtn" disabled>Terbitkan Kehadiran Murid</button></div>
+  <div class="att-monthly-card"><b>eHadir · Kehadiran Guru</b><div id="teacherMonthlyAuditResult" class="att-note">Belum diaudit untuk bulan dipilih.</div><button class="att-btn" id="publishTeacherAttendanceBtn" disabled>Terbitkan Kehadiran Guru</button></div>
+ </div>
+ <div class="att-msg" id="monthlyAttendanceMessage" role="status">Log masuk Super Admin untuk menjalankan audit kehadiran.</div>
+ <div class="att-note">Sumber: panitia-5be3a / attendance dan teacher_attendance. Dataset awam kekal berasingan: sage_insight_attendance_public/{tahun} dan sage_insight_teacher_attendance_public/{tahun}.</div>
+</div>
 <div class="att-live" id="schoolStructurePublisher" style="margin-top:15px">
  <div class="att-live-head"><div><h3>Pusat Penerbitan Statistik Enrolmen & Struktur Sekolah</h3><p style="margin:5px 0 0">Menerbitkan statistik agregat staf, murid dan kelas daripada Master Data portal-8368.</p></div><span class="pill" id="schoolPublisherState">Menunggu pengesahan</span></div>
  <p>Gunakan sesi Super Admin yang sama seperti Penerbitan Kokurikulum. Tiada nama atau maklumat individu diterbitkan.</p>
@@ -1256,22 +1277,34 @@ document.querySelectorAll('.sidebar .nav a').forEach(link=>link.addEventListener
 }));
 
 function attendanceMonthKey(value){const d=dateOf(value);return d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`:"";}
-function attendanceLatestPublishedMonth(kind){const docs=publicAttendanceCache[kind]||[];let latest=null;for(const item of docs){const d=dateOf(item.data?.publishedAt);if(d&&(!latest||d>latest))latest=d;}return latest?attendanceMonthKey(latest):"";}
+function attendanceLatestPublishedMonth(kind){
+ const docs=publicAttendanceCache[kind]||[];
+ let latest="";
+ for(const item of docs){
+  const explicit=String(item.data?.monthlyPublication?.month||"");
+  if(/^\d{4}-\d{2}$/.test(explicit)&&explicit>latest)latest=explicit;
+  for(const m of (Array.isArray(item.data?.publishedMonths)?item.data.publishedMonths:[]))if(/^\d{4}-\d{2}$/.test(String(m))&&String(m)>latest)latest=String(m);
+  if(!explicit&&!item.data?.publishedMonths?.length){
+   const d=dateOf(item.data?.publishedAt),legacy=d?attendanceMonthKey(d):"";
+   if(legacy>latest)latest=legacy;
+  }
+ }
+ return latest;
+}
 function attendanceReminderDue(now=new Date()){
- const current=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
- const previousDate=new Date(now.getFullYear(),now.getMonth()-1,1);
- const previous=`${previousDate.getFullYear()}-${String(previousDate.getMonth()+1).padStart(2,"0")}`;
- const latestStudent=attendanceLatestPublishedMonth("student"),latestTeacher=attendanceLatestPublishedMonth("teacher");
- const latest=(latestStudent&&latestTeacher)?(latestStudent<latestTeacher?latestStudent:latestTeacher):"";
- const lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
- // Jika bulan sebelumnya masih belum diterbitkan, peringatan dianggap lewat.
- if(latest && latest<previous)return true;
- // Audit bulan semasa hanya diminta pada hari terakhir bulan.
- return now.getDate()>=lastDay && (latest!==current || !latestStudent || !latestTeacher);
+ const current=attendanceMonthKey(now);
+ const latestStudent=attendanceLatestPublishedMonth("student");
+ const latestTeacher=attendanceLatestPublishedMonth("teacher");
+ return latestStudent<current||latestTeacher<current;
 }
 function showAttendanceReminder(){
  // Makluman ini untuk semua pelawat; tiada semakan akaun atau peranan pengguna.
  if(attendanceReminderDismissed||!attendanceReminderDue())return;
+ const month=attendanceMonthKey(new Date()),missing=[];
+ if(attendanceLatestPublishedMonth("student")<month)missing.push("Kehadiran Murid");
+ if(attendanceLatestPublishedMonth("teacher")<month)missing.push("Kehadiran Guru");
+ const p=$("attendanceReminderText");if(p)p.textContent=`Penerbitan statistik kehadiran ${month} masih belum lengkap: ${missing.join(" dan ")}. Sila jalankan audit serta penerbitan bulanan.`;
+ const meta=$("attendanceReminder")?.querySelector(".att-reminder-meta");if(meta)meta.innerHTML=missing.map(x=>`<span>${escHtml(x)} · Belum diterbitkan</span>`).join("");
  if($("attendanceReminder")?.classList.contains("show"))return;
  const modal=$("attendanceReminder");if(modal)modal.classList.add("show");
 }
@@ -1302,6 +1335,70 @@ document.querySelector(".topright select.year")?.addEventListener("change",e=>{
   const select=$(id);if(select){select.dataset.userChanged="";select.value=year;select.dispatchEvent(new Event("change"));}
  }
 }); 
+
+let monthlyAttendanceAuditCache={student:null,teacher:null,month:""};
+function attendanceMonthRows(rows,month){
+ return rows.filter(r=>{const dt=dateOf(r.data?.timestamp);return dt&&attendanceMonthKey(dt)===month;});
+}
+function attendanceAuditSummary(rows,kind,month){
+ const valid=attendanceMonthRows(rows,month),invalid=rows.filter(r=>!dateOf(r.data?.timestamp));
+ const byStatus={};for(const r of valid){const k=safeLabel(r.data?.status);byStatus[k]=(byStatus[k]||0)+1;}
+ const agg=aggregate(valid,kind).find(x=>x.year===month.slice(0,4))||blankYear(month.slice(0,4));
+ return {month,total:valid.length,invalid:invalid.length,duplicateGroups:agg.duplicateGroups,duplicateCandidates:agg.duplicateCandidates,statuses:byStatus,annual:aggregate(rows,kind).find(x=>x.year===month.slice(0,4))||blankYear(month.slice(0,4))};
+}
+function renderMonthlyAudit(kind,result){
+ const el=$(kind+"MonthlyAuditResult"),btn=$(kind==="student"?"publishStudentAttendanceBtn":"publishTeacherAttendanceBtn");
+ if(!el||!btn)return;
+ el.innerHTML=`<b>${result.total.toLocaleString("ms-MY")} rekod bulan ${escHtml(result.month)}</b><br>Rekod tanpa tarikh sah: ${result.invalid.toLocaleString("ms-MY")}<br>Kumpulan rekod berulang berpotensi: ${result.duplicateGroups.toLocaleString("ms-MY")} (${result.duplicateCandidates.toLocaleString("ms-MY")} rekod tambahan)<br>Status: ${escHtml(Object.entries(result.statuses).map(([k,v])=>`${k}: ${v}`).join(" · ")||"Tiada rekod")}`;
+ btn.disabled=!adminReady;
+}
+async function auditMonthlyAttendance(){
+ if(!adminReady||auth.currentUser?.uid!==PANITIA_ADMIN_UID){$("monthlyAttendanceMessage").textContent="Sesi Super Admin tidak sah.";return;}
+ const month=$("attendancePublishMonth").value;
+ if(!/^\d{4}-\d{2}$/.test(month)){ $("monthlyAttendanceMessage").textContent="Pilih bulan operasi yang sah.";return;}
+ const auditBtn=$("auditMonthlyAttendanceBtn");auditBtn.disabled=true;
+ $("monthlyAttendanceMessage").textContent="Membaca rekod kehadiran murid dan guru untuk audit…";
+ try{
+  const [students,teachers]=await Promise.all([readAll("attendance"),readAll("teacher_attendance")]);
+  monthlyAttendanceAuditCache={student:attendanceAuditSummary(students,"student",month),teacher:attendanceAuditSummary(teachers,"teacher",month),month};
+  renderMonthlyAudit("student",monthlyAttendanceAuditCache.student);
+  renderMonthlyAudit("teacher",monthlyAttendanceAuditCache.teacher);
+  $("monthlyAttendanceMessage").textContent=`Audit ${month} selesai. Semak kedua-dua ringkasan sebelum menerbitkan setiap dataset.`;
+  $("monthlyAttendanceState").textContent="Audit selesai";
+ }catch(e){
+  console.error("Audit kehadiran bulanan",e);
+  $("monthlyAttendanceMessage").textContent="Audit gagal: "+(e.code||e.message)+". Semak kebenaran baca koleksi attendance dan teacher_attendance.";
+ }finally{auditBtn.disabled=!adminReady;}
+}
+async function publishMonthlyAttendance(kind){
+ if(!adminReady||auth.currentUser?.uid!==PANITIA_ADMIN_UID){$("monthlyAttendanceMessage").textContent="Sesi Super Admin tidak sah.";return;}
+ const month=$("attendancePublishMonth").value;
+ const result=monthlyAttendanceAuditCache[kind];
+ if(!result||monthlyAttendanceAuditCache.month!==month){$("monthlyAttendanceMessage").textContent="Jalankan audit semula untuk bulan yang dipilih.";return;}
+ const collectionName=kind==="student"?"sage_insight_attendance_public":"sage_insight_teacher_attendance_public";
+ const sourceName=kind==="student"?"attendance":"teacher_attendance";
+ const button=$(kind==="student"?"publishStudentAttendanceBtn":"publishTeacherAttendanceBtn");
+ button.disabled=true;
+ try{
+  $("monthlyAttendanceMessage").textContent=`Menerbitkan statistik ${kind==="student"?"murid":"guru"} bagi ${month}…`;
+  const rows=await readAll(sourceName);
+  const annual=aggregate(rows,kind).find(x=>x.year===month.slice(0,4))||blankYear(month.slice(0,4));
+  const targetRef=doc(db,collectionName,month.slice(0,4));
+  const existing=await getDoc(targetRef);
+  const oldMonths=Array.isArray(existing.data()?.publishedMonths)?existing.data().publishedMonths:[];
+  const publishedMonths=[...new Set([...oldMonths,month])].sort();
+  const payload={...annual,year:month.slice(0,4),publishedMonths,monthlyPublication:{month,recordCount:result.total,duplicateGroups:result.duplicateGroups,duplicateCandidates:result.duplicateCandidates},publishedAt:serverTimestamp(),publishedByUid:auth.currentUser.uid,schemaVersion:2};
+  await setDoc(targetRef,payload);
+  $("monthlyAttendanceMessage").textContent=`Berjaya diterbitkan: ${kind==="student"?"kehadiran murid":"kehadiran guru"} ${month} (${result.total.toLocaleString("ms-MY")} rekod).`;
+  $("monthlyAttendanceState").textContent="Penerbitan dikemas kini";
+  await loadPublic();
+  attendanceReminderDismissed=false;showAttendanceReminder();
+ }catch(e){
+  console.error("Penerbitan kehadiran bulanan",e);
+  $("monthlyAttendanceMessage").textContent="Penerbitan gagal: "+(e.code||e.message)+". Semak Firestore Rules untuk "+collectionName+"/"+month.slice(0,4)+".";
+ }finally{button.disabled=!adminReady;}
+}
+
 async function startVisitor(){
  try{if(!auth.currentUser)await signInAnonymously(auth);setPublisherState("Portal awam · sesi tanpa login");await loadPublic();await loadKokurikulumUnitData();await loadSchoolStructurePublic($("schoolPublishYear")?.value||"2027");}
  catch(e){setPublisherState("Sambungan belum tersedia");console.error(e);msg("Pengesahan tanpa login gagal. Pastikan Anonymous Authentication diaktifkan.","error");}
@@ -1321,7 +1418,7 @@ $("publisherLoginBtn")?.addEventListener("click",async()=>{
    adminReady=false;showAdmin(false);setPublisherState("Akses ditolak");
    msg("UID akaun tidak sepadan dengan pentadbir yang dibenarkan bagi kedua-dua projek.","error");return;
   }
-  adminReady=true;showAdmin(true);setPublisherState("Pentadbir disahkan · 2 projek Firebase");
+  adminReady=true;showAdmin(true);$("auditMonthlyAttendanceBtn").disabled=false;setPublisherState("Pentadbir disahkan · 2 projek Firebase");
   msg("Pengesahan pentadbir berjaya untuk panitia-5be3a dan portal-8368.","good");
   await loadPublic();
   showAttendanceReminder();
@@ -1334,6 +1431,13 @@ $("publisherLoginBtn")?.addEventListener("click",async()=>{
 });
 $("publisherLogoutBtn")?.addEventListener("click",async()=>{adminReady=false;await Promise.allSettled([signOut(auth),signOut(portalAuth)]);showAdmin(false);setPublisherState("Sesi ditamatkan");await startVisitor();});
 $("publishSchoolStructureBtn")?.addEventListener("click",publishSchoolStructure);
+
+$("auditMonthlyAttendanceBtn")?.addEventListener("click",auditMonthlyAttendance);
+$("publishStudentAttendanceBtn")?.addEventListener("click",()=>publishMonthlyAttendance("student"));
+$("publishTeacherAttendanceBtn")?.addEventListener("click",()=>publishMonthlyAttendance("teacher"));
+const monthlyInput=$("attendancePublishMonth");
+if(monthlyInput){const now=new Date();monthlyInput.value=attendanceMonthKey(now);}
+
 $("schoolPublishYear")?.addEventListener("change",e=>loadSchoolStructurePublic(e.target.value));
 $("publishKokurikulumBtn")?.addEventListener("click",async()=>{
  if(!adminReady||auth.currentUser?.uid!==PANITIA_ADMIN_UID||portalAuth.currentUser?.uid!==PORTAL_ADMIN_UID){msg("Sesi Super Admin tidak sah. Log masuk semula menggunakan akaun yang dibenarkan dalam kedua-dua projek.","error");return;}
