@@ -831,7 +831,7 @@ async function publishSchoolStructure(){
    getDocs(collection(portalDb,"students")),
    getDocs(collection(portalDb,"classes"))
   ]);
-  const staff=staffSnap.docs.map(x=>x.data()).filter(x=>String(x.profileStatus||"active").toLowerCase()==="active");
+  const staff=staffSnap.docs.map(x=>x.data()).filter(x=>String(x.profileStatus||"active").toLowerCase()==="active"&&schoolNorm(schoolNameOf(x))!=="SK ABANG GESA");
   let staffMale=0,staffFemale=0,staffUnknown=[];
   for(const d of staff){
    const n=schoolNameOf(d),g=schoolGenderFromName(n);
