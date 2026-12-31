@@ -339,8 +339,10 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
 
 /* Mobile sidebar refinement */
 @media(max-width:720px){
+ .shell{position:relative;z-index:auto}
  .sidebar{
-  z-index:120;
+  position:fixed!important;
+  z-index:10002!important;
   width:68px;
   padding:14px 8px max(18px,env(safe-area-inset-bottom));
   height:100dvh;
@@ -350,6 +352,8 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
   transition:width .24s ease,padding .24s ease,box-shadow .24s ease;
   box-shadow:3px 0 16px rgba(5,15,35,.18);
  }
+ .sidebar,.sidebar *{opacity:1}
+ .sidebar{isolation:isolate;pointer-events:auto}
  .sidebar .sidebar-toggle{
   position:sticky;
   top:0;
@@ -404,7 +408,8 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
   content:"";
   position:fixed;
   inset:0;
-  z-index:110;
+  z-index:10001;
+  pointer-events:none;
   background:rgba(5,12,28,.52);
   backdrop-filter:blur(2px);
   -webkit-backdrop-filter:blur(2px);
@@ -1232,13 +1237,15 @@ const SAGE_SIDEBAR_KEY='sage_insight_sidebar_collapsed_v1';
 function setSidebarCollapsed(collapsed){if(!sageSidebar)return;sageSidebar.classList.toggle('is-collapsed',collapsed);document.body.classList.toggle('sage-mobile-menu-open',window.matchMedia('(max-width:720px)').matches&&!collapsed);if(sageSidebarToggle){sageSidebarToggle.innerHTML=collapsed?'<span>☰</span>':'<span>✕</span>';sageSidebarToggle.title=collapsed?'Kembangkan menu':'Kecilkan menu';sageSidebarToggle.setAttribute('aria-label',sageSidebarToggle.title);}document.querySelectorAll('.sidebar .nav a').forEach(a=>{if(!a.dataset.menuTitle)a.dataset.menuTitle=a.textContent.trim();a.title=collapsed?a.dataset.menuTitle:'';});try{localStorage.setItem(SAGE_SIDEBAR_KEY,collapsed?'1':'0')}catch(e){}}
 let sageSidebarCollapsed=true;try{sageSidebarCollapsed=localStorage.getItem(SAGE_SIDEBAR_KEY)!=='0'}catch(e){}
 setSidebarCollapsed(sageSidebarCollapsed);
-sageSidebarToggle?.addEventListener('click',()=>setSidebarCollapsed(!sageSidebar.classList.contains('is-collapsed')));
 function syncMobileSidebarState(){
  const isMobile=window.matchMedia('(max-width:720px)').matches;
  document.body.classList.toggle('sage-mobile-menu-open',isMobile&&!!sageSidebar&&!sageSidebar.classList.contains('is-collapsed'));
 }
 syncMobileSidebarState();
-sageSidebarToggle?.addEventListener('click',()=>requestAnimationFrame(syncMobileSidebarState));
+sageSidebarToggle?.addEventListener('click',()=>{
+ setSidebarCollapsed(sageSidebar.classList.contains('is-collapsed')?false:true);
+ syncMobileSidebarState();
+});
 window.addEventListener('resize',syncMobileSidebarState);
 document.addEventListener('click',event=>{
  if(!window.matchMedia('(max-width:720px)').matches||!sageSidebar||sageSidebar.classList.contains('is-collapsed'))return;
