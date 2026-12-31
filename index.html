@@ -336,6 +336,87 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
 .school-review-row span{font-size:12px;font-weight:600}
 .school-review-row select{min-width:145px;padding:7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#17233d}
 
+
+/* Mobile sidebar refinement */
+@media(max-width:720px){
+ .sidebar{
+  z-index:120;
+  width:68px;
+  padding:14px 8px max(18px,env(safe-area-inset-bottom));
+  height:100dvh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  transition:width .24s ease,padding .24s ease,box-shadow .24s ease;
+  box-shadow:3px 0 16px rgba(5,15,35,.18);
+ }
+ .sidebar .sidebar-toggle{
+  position:sticky;
+  top:0;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  margin:0 0 18px auto;
+  border:1px solid #ffffff25;
+  border-radius:12px;
+  background:#ffffff0d;
+  color:#fff;
+  font-size:20px;
+ }
+ .sidebar .brand{gap:10px;padding:4px 3px 17px;min-width:0}
+ .sidebar .logo{width:42px;height:42px}
+ .sidebar .brand>div:last-child,.sidebar .navlabel,
+ .sidebar .nav a span:not(.ico),.sidebar .sidefoot{display:none}
+ .sidebar .nav{padding-bottom:12px}
+ .sidebar .nav a{min-height:48px;justify-content:center;gap:12px;margin:4px 0;padding:11px 5px;border-radius:12px}
+ .sidebar .nav a.active{padding-left:2px}
+ .sidebar .ico{width:22px;flex:0 0 22px;font-size:18px}
+ .sidebar:not(.is-collapsed){
+  width:min(84vw,320px);
+  padding:13px 14px max(20px,env(safe-area-inset-bottom));
+  box-shadow:12px 0 35px rgba(3,10,28,.35);
+ }
+ .sidebar:not(.is-collapsed) .brand>div:last-child,
+ .sidebar:not(.is-collapsed) .navlabel,
+ .sidebar:not(.is-collapsed) .nav a span:not(.ico),
+ .sidebar:not(.is-collapsed) .sidefoot{display:block}
+ .sidebar:not(.is-collapsed) .brand{padding:8px 5px 20px}
+ .sidebar:not(.is-collapsed) .navlabel{margin:22px 8px 8px;font-size:10px}
+ .sidebar:not(.is-collapsed) .nav a{
+  justify-content:flex-start;
+  min-height:54px;
+  padding:11px 12px;
+  gap:14px;
+  font-size:14px;
+  line-height:1.3;
+  white-space:normal;
+ }
+ .sidebar:not(.is-collapsed) .nav a span:not(.ico){flex:1;min-width:0}
+ .sidebar:not(.is-collapsed) .nav a.active{padding-left:9px}
+ .sidebar:not(.is-collapsed) .sidefoot{margin:24px 7px 8px;padding-top:15px}
+ .sidebar:not(.is-collapsed) .nav-submenu{margin:4px 0 8px 34px;padding-left:9px;border-left:1px solid #ffffff30}
+ .sidebar:not(.is-collapsed) .nav-submenu button{justify-content:flex-start;font-size:11px;padding:9px 10px}
+ .sidebar:not(.is-collapsed) .nav-submenu button:before{content:none}
+ .main{margin-left:68px!important;width:calc(100% - 68px)!important}
+ body.sage-mobile-menu-open:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:110;
+  background:rgba(5,12,28,.52);
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+ }
+ body.sage-mobile-menu-open{overflow:hidden}
+}
+@media(max-width:390px){
+ .sidebar:not(.is-collapsed){width:min(88vw,310px)}
+ .sidebar:not(.is-collapsed) .brand b{font-size:15px}
+ .sidebar:not(.is-collapsed) .nav a{font-size:13px;min-height:50px}
+}
+
 </style></head><body>
 
 <div id="sageSplash" aria-label="SAGE INSIGHT sedang dimulakan">
@@ -1148,10 +1229,24 @@ async function loadPublic(){
 const sageSidebar=document.querySelector('.sidebar');
 const sageSidebarToggle=$('sidebarToggle');
 const SAGE_SIDEBAR_KEY='sage_insight_sidebar_collapsed_v1';
-function setSidebarCollapsed(collapsed){if(!sageSidebar)return;sageSidebar.classList.toggle('is-collapsed',collapsed);if(sageSidebarToggle){sageSidebarToggle.innerHTML=collapsed?'<span>☰</span>':'<span>✕</span>';sageSidebarToggle.title=collapsed?'Kembangkan menu':'Kecilkan menu';sageSidebarToggle.setAttribute('aria-label',sageSidebarToggle.title);}document.querySelectorAll('.sidebar .nav a').forEach(a=>{if(!a.dataset.menuTitle)a.dataset.menuTitle=a.textContent.trim();a.title=collapsed?a.dataset.menuTitle:'';});try{localStorage.setItem(SAGE_SIDEBAR_KEY,collapsed?'1':'0')}catch(e){}}
+function setSidebarCollapsed(collapsed){if(!sageSidebar)return;sageSidebar.classList.toggle('is-collapsed',collapsed);document.body.classList.toggle('sage-mobile-menu-open',window.matchMedia('(max-width:720px)').matches&&!collapsed);if(sageSidebarToggle){sageSidebarToggle.innerHTML=collapsed?'<span>☰</span>':'<span>✕</span>';sageSidebarToggle.title=collapsed?'Kembangkan menu':'Kecilkan menu';sageSidebarToggle.setAttribute('aria-label',sageSidebarToggle.title);}document.querySelectorAll('.sidebar .nav a').forEach(a=>{if(!a.dataset.menuTitle)a.dataset.menuTitle=a.textContent.trim();a.title=collapsed?a.dataset.menuTitle:'';});try{localStorage.setItem(SAGE_SIDEBAR_KEY,collapsed?'1':'0')}catch(e){}}
 let sageSidebarCollapsed=true;try{sageSidebarCollapsed=localStorage.getItem(SAGE_SIDEBAR_KEY)!=='0'}catch(e){}
 setSidebarCollapsed(sageSidebarCollapsed);
 sageSidebarToggle?.addEventListener('click',()=>setSidebarCollapsed(!sageSidebar.classList.contains('is-collapsed')));
+function syncMobileSidebarState(){
+ const isMobile=window.matchMedia('(max-width:720px)').matches;
+ document.body.classList.toggle('sage-mobile-menu-open',isMobile&&!!sageSidebar&&!sageSidebar.classList.contains('is-collapsed'));
+}
+syncMobileSidebarState();
+sageSidebarToggle?.addEventListener('click',()=>requestAnimationFrame(syncMobileSidebarState));
+window.addEventListener('resize',syncMobileSidebarState);
+document.addEventListener('click',event=>{
+ if(!window.matchMedia('(max-width:720px)').matches||!sageSidebar||sageSidebar.classList.contains('is-collapsed'))return;
+ if(!sageSidebar.contains(event.target))setSidebarCollapsed(true),syncMobileSidebarState();
+});
+document.querySelectorAll('.sidebar .nav a').forEach(link=>link.addEventListener('click',()=>{
+ if(window.matchMedia('(max-width:720px)').matches){setSidebarCollapsed(true);syncMobileSidebarState();}
+}));
 
 function attendanceMonthKey(value){const d=dateOf(value);return d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`:"";}
 function attendanceLatestPublishedMonth(kind){const docs=publicAttendanceCache[kind]||[];let latest=null;for(const item of docs){const d=dateOf(item.data?.publishedAt);if(d&&(!latest||d>latest))latest=d;}return latest?attendanceMonthKey(latest):"";}
