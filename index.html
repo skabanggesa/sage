@@ -953,9 +953,10 @@ function renderEnrolmentPublished(d){
  $("enrolmentGenderTotal").textContent=`Jumlah: ${total.toLocaleString("ms-MY")} murid`;
  const known=male+female,donut=$("enrolmentGenderDonut");
  donut.style.background=known?`conic-gradient(#4778c7 0 ${male/known*100}%,#d7a94d ${male/known*100}% 100%)`:"#e8edf4";
- const entries=Object.entries(d.studentsByClass||{}).sort((a,b)=>a[0].localeCompare(b[0],"ms",{numeric:true}));
- const max=Math.max(1,...entries.map(x=>Number(x[1])||0));
- $("enrolmentClassBars").innerHTML=entries.length?entries.map(([name,value])=>`<div class="barrow"><span>${schoolEscapeHtml(name)}</span><div class="bartrack"><div class="bar" style="width:${(Number(value)/max*100).toFixed(1)}%"></div></div><b>${Number(value).toLocaleString("ms-MY")}</b></div>`).join(""):'<div class="my-empty">Tiada pecahan kelas dalam dataset. Terbitkan semula statistik struktur sekolah.</div>';
+ const classGender=d.studentsByClassGender||{};
+ const entries=Object.entries(classGender).sort((a,b)=>a[0].localeCompare(b[0],"ms",{numeric:true}));
+ const max=Math.max(1,...entries.map(([,v])=>(Number(v.male)||0)+(Number(v.female)||0)));
+ $("enrolmentClassBars").innerHTML=entries.length?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 12px 121px;font-size:10px;color:var(--muted)"><span><i class="dot" style="background:#4778c7"></i> Lelaki</span><span><i class="dot" style="background:#d7a94d"></i> Perempuan</span></div>`+entries.map(([name,v])=>{const m=Number(v.male)||0,f=Number(v.female)||0,t=Number(v.total??(m+f+(Number(v.unknown)||0)))||0,known=m+f;const width=known/max*100,mw=known?m/known*100:0,fw=known?f/known*100:0;return `<div class="barrow"><span>${schoolEscapeHtml(name)}</span><div class="bartrack" style="height:22px;display:flex;background:#edf1f7"><div title="Lelaki: ${m}" style="height:100%;width:${width*mw/100}%;background:#4778c7;display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:700;min-width:${m?Math.min(100,mw):0}px">${m||""}</div><div title="Perempuan: ${f}" style="height:100%;width:${width*fw/100}%;background:#d7a94d;display:flex;align-items:center;justify-content:center;color:#30250e;font-size:10px;font-weight:700;min-width:${f?Math.min(100,fw):0}px">${f||""}</div></div><b>${t.toLocaleString("ms-MY")}</b></div>`}).join(""):'<div class="my-empty">Tiada pecahan jantina mengikut kelas dalam dataset. Super Admin perlu menjalankan Audit & Terbitkan Statistik semula.</div>';
  $("enrolmentUnknownNote").textContent=unknown?`${unknown.toLocaleString("ms-MY")} murid belum mempunyai klasifikasi jantina dalam data sumber.`:"Semua rekod murid mempunyai klasifikasi jantina.";
  $("enrolmentDataStatus").textContent=`Dataset ${d.year} · ${total.toLocaleString("ms-MY")} murid · diterbitkan ${d.publishedAt?.toDate?d.publishedAt.toDate().toLocaleString("ms-MY"):""}`;
 }
@@ -967,8 +968,8 @@ async function loadSchoolStructurePublic(year){
   if(!snap.exists())throw new Error("Dataset belum diterbitkan.");
   const data=snap.data();
   schoolRenderPublished(data);
-  if(!data.studentsByClass||typeof data.studentsByClass!=="object"){
-   $("enrolmentDataStatus").textContent=`Dataset ${selectedYear} ditemui, tetapi belum mengandungi pecahan kelas. Super Admin perlu menjalankan Audit & Terbitkan Statistik semula untuk tahun ${selectedYear}.`;
+  if(!data.studentsByClassGender||typeof data.studentsByClassGender!=="object"){
+   $("enrolmentDataStatus").textContent=`Dataset ${selectedYear} ditemui, tetapi belum mengandungi pecahan jantina mengikut kelas. Super Admin perlu menjalankan Audit & Terbitkan Statistik semula untuk tahun ${selectedYear}.`;
   }
  }catch(e){
   console.error("Statistik struktur sekolah",e);
@@ -1003,10 +1004,10 @@ async function publishSchoolStructure(){
   }
   const studentGender=new Map();
   studentsSnap.docs.forEach(x=>{
-   const d=x.data(),id=String(d.studentId||d.id_murid||d.uid||x.id).trim();
-   if(id)studentGender.set(id,schoolGenderOf(d));
+   const d=x.data(),g=schoolGenderOf(d);
+   [d.studentId,d.id_murid,d.student_id,d.uid,x.id].map(v=>String(v??"").trim()).filter(Boolean).forEach(id=>{if(!studentGender.has(id)||studentGender.get(id)==="U")studentGender.set(id,g);});
   });
-  const seen=new Set(),studentsByClass={};
+  const seen=new Set(),studentsByClass={},studentsByClassGender={};
   let studentMale=0,studentFemale=0,studentUnknown=0;
   const addPublishedStudent=(d,classOverride)=>{
    const id=String(d.studentId||d.id_murid||d.student_id||"").trim();
@@ -1015,7 +1016,11 @@ async function publishSchoolStructure(){
    const cls=safeLabel(classOverride||d.className||d.kelas,"Tidak ditetapkan");
    studentsByClass[cls]=(studentsByClass[cls]||0)+1;
    const g=studentGender.get(id)||"U";
-   if(g==="L")studentMale++;else if(g==="P")studentFemale++;else studentUnknown++;
+   if(!studentsByClassGender[cls])studentsByClassGender[cls]={male:0,female:0,unknown:0,total:0};
+   studentsByClassGender[cls].total++;
+   if(g==="L"){studentMale++;studentsByClassGender[cls].male++;}
+   else if(g==="P"){studentFemale++;studentsByClassGender[cls].female++;}
+   else{studentUnknown++;studentsByClassGender[cls].unknown++;}
   };
   if(year==="2026"){
    const nextYearSnap=await getDocs(query(collection(portalDb,"student_year_records"),where("year","==","2027")));
@@ -1030,7 +1035,7 @@ async function publishSchoolStructure(){
   });
   const payload={
    year,staffTotal:staff.length,staffMale,staffFemale,staffUnknown:staffUnknown.length,
-   studentTotal:seen.size,studentMale,studentFemale,studentUnknown,studentsByClass,classTotal:classes.length,
+   studentTotal:seen.size,studentMale,studentFemale,studentUnknown,studentsByClass,studentsByClassGender,classTotal:classes.length,
    staffUnknownNames:staffUnknown,publishedAt:serverTimestamp(),
    publishedByUid:portalAuth.currentUser.uid,schemaVersion:1
   };
