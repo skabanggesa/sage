@@ -465,11 +465,16 @@ button:not(:disabled):active{transform:translateY(0) scale(.98)}
 <main class="main" id="utama"><div class="topbar"><div class="crumb">SAGE INSIGHT / <b>Profil Sekolah</b></div><div class="topright"><span class="status">● DATA AUDIT portal-8368</span><label class="year-label" style="font-size:11px;color:var(--muted);font-weight:700">TAHUN OPERASI</label><select class="year" id="globalYearSelect" aria-label="Tahun operasi SAGE INSIGHT"><option value="2026">2026</option><option value="2027" selected>2027</option></select></div></div>
 
 <section class="page-view" id="page-enrolmen" data-view="enrolmen">
-<div class="sectionhead" id="enrolmen"><div><h2>Ringkasan Enrolmen 2027</h2><p>Data agregat daripada <b>enrolment_analytics</b> · Status: published</p></div><span class="pill">PORTAL-8368</span></div><section class="grid"><div class="metric"><div class="metric-top">Jumlah murid <span class="metric-icon">♙</span></div><strong>261</strong><small>Rekod enrolmen aktif</small></div><div class="metric"><div class="metric-top">Murid lelaki <span class="metric-icon">♂</span></div><strong>117</strong><small>44.8% daripada jumlah murid</small></div><div class="metric"><div class="metric-top">Murid perempuan <span class="metric-icon">♀</span></div><strong>144</strong><small>55.2% daripada jumlah murid</small></div><div class="metric"><div class="metric-top">Kelas berdaftar <span class="metric-icon">▤</span></div><strong>13</strong><small>Kelas yang mempunyai rekod enrolmen</small></div></section>
-<section class="split"><div class="panel"><h3>Taburan Murid Mengikut Kelas</h3><div class="sub">Bilangan murid berdasarkan rekod enrolmen 2027</div><div class="barlist">
-<div class="barrow"><span>1 Cemerlang</span><div class="bartrack"><div class="bar" style="width:81.5%"></div></div><b>22</b></div><div class="barrow"><span>1 Gemilang</span><div class="bartrack"><div class="bar" style="width:51.9%"></div></div><b>14</b></div><div class="barrow"><span>2 Cemerlang</span><div class="bartrack"><div class="bar" style="width:100%"></div></div><b>27</b></div><div class="barrow"><span>2 Gemilang</span><div class="bartrack"><div class="bar" style="width:88.9%"></div></div><b>24</b></div><div class="barrow"><span>3 Cemerlang</span><div class="bartrack"><div class="bar" style="width:92.6%"></div></div><b>25</b></div><div class="barrow"><span>3 Gemilang</span><div class="bartrack"><div class="bar" style="width:81.5%"></div></div><b>22</b></div><div class="barrow"><span>4 Cemerlang</span><div class="bartrack"><div class="bar" style="width:66.7%"></div></div><b>18</b></div><div class="barrow"><span>4 Gemilang</span><div class="bartrack"><div class="bar" style="width:66.7%"></div></div><b>18</b></div><div class="barrow"><span>5 Cemerlang</span><div class="bartrack"><div class="bar" style="width:63%"></div></div><b>17</b></div><div class="barrow"><span>5 Gemilang</span><div class="bartrack"><div class="bar" style="width:63%"></div></div><b>17</b></div><div class="barrow"><span>6 Cemerlang</span><div class="bartrack"><div class="bar" style="width:59.3%"></div></div><b>16</b></div><div class="barrow"><span>6 Gemilang</span><div class="bartrack"><div class="bar" style="width:59.3%"></div></div><b>16</b></div><div class="barrow"><span>PPKI</span><div class="bartrack"><div class="bar" style="width:92.6%"></div></div><b>25</b></div></div></div>
-<div class="panel"><h3>Komposisi Jantina</h3><div class="sub">Keseluruhan enrolmen 2027</div><div class="gender"><div class="donut"></div><div class="legend"><span><i class="dot" style="background:#4778c7"></i> Lelaki <b>117</b></span><span><i class="dot" style="background:#d7a94d"></i> Perempuan <b>144</b></span><small style="color:#8490a4">Jumlah: 261 murid</small></div></div><div style="margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.6">Nota: Dua kelas prasekolah dikenal pasti dalam koleksi <b>classes</b>, tetapi data enrolmen prasekolah belum tersedia dalam analitik ini.</div></div></section>
-
+<div class="sectionhead" id="enrolmen"><div><h2 id="enrolmentHeading">Ringkasan Enrolmen 2027</h2><p>Data agregat daripada <b>school_structure_analytics_public</b> · Status: published</p></div><span class="pill">PORTAL-8368</span></div>
+<section class="grid">
+<div class="metric"><div class="metric-top">Jumlah murid <span class="metric-icon">♙</span></div><strong id="enrolmentTotal">—</strong><small id="enrolmentTotalCaption">Menunggu dataset diterbitkan</small></div>
+<div class="metric"><div class="metric-top">Murid lelaki <span class="metric-icon">♂</span></div><strong id="enrolmentMale">—</strong><small id="enrolmentMalePct">—</small></div>
+<div class="metric"><div class="metric-top">Murid perempuan <span class="metric-icon">♀</span></div><strong id="enrolmentFemale">—</strong><small id="enrolmentFemalePct">—</small></div>
+<div class="metric"><div class="metric-top">Kelas berdaftar <span class="metric-icon">▤</span></div><strong id="enrolmentClassTotal">—</strong><small id="enrolmentClassCaption">Kelas aktif</small></div>
+</section>
+<section class="split"><div class="panel"><h3>Taburan Murid Mengikut Kelas</h3><div class="sub" id="enrolmentClassSubtitle">Bilangan murid mengikut kelas</div><div class="barlist" id="enrolmentClassBars"><div class="my-empty">Menunggu dataset diterbitkan.</div></div></div>
+<div class="panel"><h3>Komposisi Jantina</h3><div class="sub" id="enrolmentGenderSubtitle">Keseluruhan enrolmen</div><div class="gender"><div class="donut" id="enrolmentGenderDonut"></div><div class="legend"><span><i class="dot" style="background:#4778c7"></i> Lelaki <b id="enrolmentGenderMale">—</b></span><span><i class="dot" style="background:#d7a94d"></i> Perempuan <b id="enrolmentGenderFemale">—</b></span><small style="color:#8490a4" id="enrolmentGenderTotal">Jumlah: — murid</small></div></div><div id="enrolmentUnknownNote" style="margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.6">Statistik dikemas kini selepas penerbitan oleh Super Admin.</div></div></section>
+<div id="enrolmentDataStatus" class="att-msg" role="status" style="margin-top:10px">Menunggu statistik enrolmen yang telah diterbitkan.</div>
 </section>
 <section class="page-view active" id="page-profil" data-view="profil">
 <style>
@@ -920,8 +925,58 @@ function saveSchoolStaffGenderReviews(){
 function schoolNameOf(d){return d.name||d.nama||d.fullName||d.displayName||d.teacherName||d.studentName||d.NAMA||d["NAMA GURU"]||"";}
 function schoolGenderOf(d){const v=String(d.gender??d.jantina??d.GENDER??"").trim().toUpperCase();if(["L","LELAKI","MALE","M"].includes(v))return "L";if(["P","PEREMPUAN","FEMALE","F"].includes(v))return "P";return "U";}
 function schoolRenderBars(id,items){const el=$(id);if(!el)return;const max=Math.max(1,...items.map(x=>x.value));el.innerHTML=items.map(x=>`<div class="school-mini-row"><span>${x.label}</span><div class="school-mini-track"><div class="school-mini-fill" style="width:${(x.value/max*100).toFixed(1)}%"></div></div><b>${x.value}</b></div>`).join("");}
-function schoolRenderPublished(d){$("schoolStaffTotal").textContent=Number(d.staffTotal||0).toLocaleString("ms-MY");$("schoolStudentTotal").textContent=Number(d.studentTotal||0).toLocaleString("ms-MY");$("schoolClassTotal").textContent=Number(d.classTotal||0).toLocaleString("ms-MY");$("schoolStaffCaption").textContent=`Staf aktif · ${d.year}`;$("schoolStudentCaption").textContent=`Murid aktif · ${d.year}`;$("schoolClassCaption").textContent=`Kelas berdaftar · ${d.year}`;schoolRenderBars("schoolStaffChart",[{label:"Lelaki",value:Number(d.staffMale||0)},{label:"Perempuan",value:Number(d.staffFemale||0)},{label:"Semakan",value:Number(d.staffUnknown||0)}]);schoolRenderBars("schoolStudentChart",[{label:"Lelaki",value:Number(d.studentMale||0)},{label:"Perempuan",value:Number(d.studentFemale||0)},{label:"Semakan",value:Number(d.studentUnknown||0)}]);schoolRenderBars("schoolClassChart",[{label:"Kelas",value:Number(d.classTotal||0)}]);$("schoolStructureStatus").textContent=`Dataset ${d.year} · diterbitkan ${d.publishedAt?.toDate?d.publishedAt.toDate().toLocaleString("ms-MY"):""}`;}
-async function loadSchoolStructurePublic(year){try{if(!portalAuth.currentUser)await signInAnonymously(portalAuth);const snap=await getDoc(doc(portalDb,"school_structure_analytics_public",String(year)));if(!snap.exists())throw new Error("Dataset belum diterbitkan.");schoolRenderPublished(snap.data());}catch(e){console.error("Statistik struktur sekolah",e);$("schoolStructureStatus").textContent="Data tidak dapat dimuatkan. Dataset belum diterbitkan atau akses bacaan awam belum dibenarkan.";}}
+function schoolRenderPublished(d){
+ $("schoolStaffTotal").textContent=Number(d.staffTotal||0).toLocaleString("ms-MY");
+ $("schoolStudentTotal").textContent=Number(d.studentTotal||0).toLocaleString("ms-MY");
+ $("schoolClassTotal").textContent=Number(d.classTotal||0).toLocaleString("ms-MY");
+ $("schoolStaffCaption").textContent=`Staf aktif · ${d.year}`;
+ $("schoolStudentCaption").textContent=`Murid aktif · ${d.year}`;
+ $("schoolClassCaption").textContent=`Kelas berdaftar · ${d.year}`;
+ schoolRenderBars("schoolStaffChart",[{label:"Lelaki",value:Number(d.staffMale||0)},{label:"Perempuan",value:Number(d.staffFemale||0)},{label:"Semakan",value:Number(d.staffUnknown||0)}]);
+ schoolRenderBars("schoolStudentChart",[{label:"Lelaki",value:Number(d.studentMale||0)},{label:"Perempuan",value:Number(d.studentFemale||0)},{label:"Semakan",value:Number(d.studentUnknown||0)}]);
+ schoolRenderBars("schoolClassChart",[{label:"Kelas",value:Number(d.classTotal||0)}]);
+ $("schoolStructureStatus").textContent=`Dataset ${d.year} · diterbitkan ${d.publishedAt?.toDate?d.publishedAt.toDate().toLocaleString("ms-MY"):""}`;
+ renderEnrolmentPublished(d);
+}
+function renderEnrolmentPublished(d){
+ const total=Number(d.studentTotal||0),male=Number(d.studentMale||0),female=Number(d.studentFemale||0),unknown=Number(d.studentUnknown||0);
+ const pct=n=>total?(n/total*100).toFixed(1)+"% daripada jumlah murid":"0%";
+ $("enrolmentHeading").textContent=`Ringkasan Enrolmen ${d.year}`;
+ $("enrolmentTotal").textContent=total.toLocaleString("ms-MY");
+ $("enrolmentTotalCaption").textContent=`Rekod enrolmen ${d.year}`;
+ $("enrolmentMale").textContent=male.toLocaleString("ms-MY");$("enrolmentMalePct").textContent=pct(male);
+ $("enrolmentFemale").textContent=female.toLocaleString("ms-MY");$("enrolmentFemalePct").textContent=pct(female);
+ $("enrolmentClassTotal").textContent=Number(d.classTotal||0).toLocaleString("ms-MY");$("enrolmentClassCaption").textContent=`Kelas berdaftar · ${d.year}`;
+ $("enrolmentClassSubtitle").textContent=`Bilangan murid berdasarkan rekod enrolmen ${d.year}`;
+ $("enrolmentGenderSubtitle").textContent=`Keseluruhan enrolmen ${d.year}`;
+ $("enrolmentGenderMale").textContent=male.toLocaleString("ms-MY");$("enrolmentGenderFemale").textContent=female.toLocaleString("ms-MY");
+ $("enrolmentGenderTotal").textContent=`Jumlah: ${total.toLocaleString("ms-MY")} murid`;
+ const known=male+female,donut=$("enrolmentGenderDonut");
+ donut.style.background=known?`conic-gradient(#4778c7 0 ${male/known*100}%,#d7a94d ${male/known*100}% 100%)`:"#e8edf4";
+ const entries=Object.entries(d.studentsByClass||{}).sort((a,b)=>a[0].localeCompare(b[0],"ms",{numeric:true}));
+ const max=Math.max(1,...entries.map(x=>Number(x[1])||0));
+ $("enrolmentClassBars").innerHTML=entries.length?entries.map(([name,value])=>`<div class="barrow"><span>${schoolEscapeHtml(name)}</span><div class="bartrack"><div class="bar" style="width:${(Number(value)/max*100).toFixed(1)}%"></div></div><b>${Number(value).toLocaleString("ms-MY")}</b></div>`).join(""):'<div class="my-empty">Tiada pecahan kelas dalam dataset. Terbitkan semula statistik struktur sekolah.</div>';
+ $("enrolmentUnknownNote").textContent=unknown?`${unknown.toLocaleString("ms-MY")} murid belum mempunyai klasifikasi jantina dalam data sumber.`:"Semua rekod murid mempunyai klasifikasi jantina.";
+ $("enrolmentDataStatus").textContent=`Dataset ${d.year} · ${total.toLocaleString("ms-MY")} murid · diterbitkan ${d.publishedAt?.toDate?d.publishedAt.toDate().toLocaleString("ms-MY"):""}`;
+}
+async function loadSchoolStructurePublic(year){
+ const selectedYear=String(year||"2027");
+ try{
+  if(!portalAuth.currentUser)await signInAnonymously(portalAuth);
+  const snap=await getDoc(doc(portalDb,"school_structure_analytics_public",selectedYear));
+  if(!snap.exists())throw new Error("Dataset belum diterbitkan.");
+  const data=snap.data();
+  schoolRenderPublished(data);
+  if(!data.studentsByClass||typeof data.studentsByClass!=="object"){
+   $("enrolmentDataStatus").textContent=`Dataset ${selectedYear} ditemui, tetapi belum mengandungi pecahan kelas. Super Admin perlu menjalankan Audit & Terbitkan Statistik semula untuk tahun ${selectedYear}.`;
+  }
+ }catch(e){
+  console.error("Statistik struktur sekolah",e);
+  const message=`Data ${selectedYear} tidak dapat dimuatkan. Dataset belum diterbitkan atau akses bacaan awam belum dibenarkan.`;
+  $("schoolStructureStatus").textContent=message;
+  if($("enrolmentDataStatus"))$("enrolmentDataStatus").textContent=message;
+ }
+}
 async function publishSchoolStructure(){
  const year=String($("schoolPublishYear").value||"2027");
  const btn=$("publishSchoolStructureBtn"),status=$("schoolPublisherMessage");
@@ -951,26 +1006,31 @@ async function publishSchoolStructure(){
    const d=x.data(),id=String(d.studentId||d.id_murid||d.uid||x.id).trim();
    if(id)studentGender.set(id,schoolGenderOf(d));
   });
-  const seen=new Set();
+  const seen=new Set(),studentsByClass={};
   let studentMale=0,studentFemale=0,studentUnknown=0;
-  yearSnap.docs.forEach(x=>{
-   const d=x.data();
-   if(String(d.status||"active").toLowerCase()!=="active")return;
+  const addPublishedStudent=(d,classOverride)=>{
    const id=String(d.studentId||d.id_murid||d.student_id||"").trim();
    if(!id||seen.has(id))return;
    seen.add(id);
+   const cls=safeLabel(classOverride||d.className||d.kelas,"Tidak ditetapkan");
+   studentsByClass[cls]=(studentsByClass[cls]||0)+1;
    const g=studentGender.get(id)||"U";
-   if(g==="L")studentMale++;
-   else if(g==="P")studentFemale++;
-   else studentUnknown++;
-  });
+   if(g==="L")studentMale++;else if(g==="P")studentFemale++;else studentUnknown++;
+  };
+  if(year==="2026"){
+   const nextYearSnap=await getDocs(query(collection(portalDb,"student_year_records"),where("year","==","2027")));
+   nextYearSnap.docs.forEach(x=>{const d=x.data();if(String(d.status||"").toLowerCase()!=="active")return;const current=safeLabel(d.className||d.kelas,"Tidak ditetapkan").toUpperCase();let previous=current;const m=current.match(/^(\d+)\s+(.+)$/);if(m){const level=Number(m[1]);previous=level===1?`PRA ${m[2].trim()}`:`${level-1} ${m[2].trim()}`;}addPublishedStudent(d,previous);});
+   yearSnap.docs.forEach(x=>{const d=x.data();if(String(d.status||"").toLowerCase()==="archived")addPublishedStudent(d,d.className||d.kelas);});
+  }else{
+   yearSnap.docs.forEach(x=>{const d=x.data();if(String(d.status||"active").toLowerCase()==="active")addPublishedStudent(d,d.className||d.kelas);});
+  }
   const classes=classesSnap.docs.filter(x=>{
    const d=x.data();
    return d.status===undefined||["active","aktif"].includes(String(d.status).toLowerCase());
   });
   const payload={
    year,staffTotal:staff.length,staffMale,staffFemale,staffUnknown:staffUnknown.length,
-   studentTotal:seen.size,studentMale,studentFemale,studentUnknown,classTotal:classes.length,
+   studentTotal:seen.size,studentMale,studentFemale,studentUnknown,studentsByClass,classTotal:classes.length,
    staffUnknownNames:staffUnknown,publishedAt:serverTimestamp(),
    publishedByUid:portalAuth.currentUser.uid,schemaVersion:1
   };
@@ -979,6 +1039,7 @@ async function publishSchoolStructure(){
   await setDoc(doc(portalDb,"school_structure_analytics_public",year),payload);
   status.textContent=`Berjaya diterbitkan untuk ${year}: ${staff.length} staf, ${seen.size} murid dan ${classes.length} kelas.`;
   schoolRenderPublished(payload);
+  if($("globalYearSelect")?.value===year)renderEnrolmentPublished(payload);
  }catch(e){
   console.error("Penerbitan statistik struktur",e);
   status.textContent="Penerbitan gagal: "+(e.code||e.message)+". Semak Rules sumber dan write access school_structure_analytics_public/"+year;
@@ -1400,7 +1461,7 @@ async function publishMonthlyAttendance(kind){
 }
 
 async function startVisitor(){
- try{if(!auth.currentUser)await signInAnonymously(auth);setPublisherState("Portal awam · sesi tanpa login");await loadPublic();await loadKokurikulumUnitData();await loadSchoolStructurePublic($("schoolPublishYear")?.value||"2027");}
+ try{if(!auth.currentUser)await signInAnonymously(auth);setPublisherState("Portal awam · sesi tanpa login");await loadPublic();await loadKokurikulumUnitData();await loadSchoolStructurePublic($("globalYearSelect")?.value||"2027");}
  catch(e){setPublisherState("Sambungan belum tersedia");console.error(e);msg("Pengesahan tanpa login gagal. Pastikan Anonymous Authentication diaktifkan.","error");}
 }
 $("publisherLoginBtn")?.addEventListener("click",async()=>{
@@ -1439,6 +1500,11 @@ const monthlyInput=$("attendancePublishMonth");
 if(monthlyInput){const now=new Date();monthlyInput.value=attendanceMonthKey(now);}
 
 $("schoolPublishYear")?.addEventListener("change",e=>loadSchoolStructurePublic(e.target.value));
+$("globalYearSelect")?.addEventListener("change",e=>{
+ const year=String(e.target.value||"2027");
+ if($("schoolPublishYear"))$("schoolPublishYear").value=year;
+ loadSchoolStructurePublic(year);
+});
 $("publishKokurikulumBtn")?.addEventListener("click",async()=>{
  if(!adminReady||auth.currentUser?.uid!==PANITIA_ADMIN_UID||portalAuth.currentUser?.uid!==PORTAL_ADMIN_UID){msg("Sesi Super Admin tidak sah. Log masuk semula menggunakan akaun yang dibenarkan dalam kedua-dua projek.","error");return;}
  const btn=$("publishKokurikulumBtn");btn.disabled=true;
